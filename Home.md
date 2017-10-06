@@ -10,24 +10,24 @@ The Contiki-NG code is documented with Doxygen.
 This documentation is available at:
 * [Contiki-NG Doxygen page](https://sics-iot.github.io/ngdoc)
 
-The documentation of a number of key modules is available at:
-* https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
-* https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
-* https://github.com/sics-iot/contiki/wiki/Orchestra
-* https://github.com/sics-iot/contiki/wiki/IPv6
-* https://github.com/sics-iot/contiki/wiki/IPv6-multicast
-* https://github.com/sics-iot/contiki/wiki/IP64
+The documentation of a number of key modules can be found below:
+* [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH)
+* [6TiSCH 6top sublater](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
+* [6TiSCH Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
+* [IPv6](https://github.com/sics-iot/contiki/wiki/IPv6)
+* [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/IPv6-multicast)
+* [IP64](https://github.com/sics-iot/contiki/wiki/IP64)
 
-The Contiki-NG platforms are documented at:
-* https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk
-* https://github.com/sics-iot/contiki/wiki/Platform-cooja
-* https://github.com/sics-iot/contiki/wiki/Platform-jn516x
-* https://github.com/sics-iot/contiki/wiki/Platform-native
-* https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk
-* https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538
-* https://github.com/sics-iot/contiki/wiki/Platform-sky
-* https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx
-* https://github.com/sics-iot/contiki/wiki/Platform-zoul
+The Contiki-NG platforms are documented below:
+* [cc2538dk](https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk)
+* [cooja](https://github.com/sics-iot/contiki/wiki/Platform-cooja)
+* [jn516x](https://github.com/sics-iot/contiki/wiki/Platform-jn516x)
+* [native](https://github.com/sics-iot/contiki/wiki/Platform-native)
+* [nrd52dk](https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk)
+* [openmote-cc2538](https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538)
+* [sky](https://github.com/sics-iot/contiki/wiki/Platform-sky)
+* [srf06-cc26xx](https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx)
+* [zoul](https://github.com/sics-iot/contiki/wiki/Platform-zoul)
 
 # Tutorials
 
@@ -36,10 +36,6 @@ The Contiki-NG platforms are documented at:
 # Getting started with Contiki-NG
 
 Contiki-NG is designed to run on many different platforms. It is also possible to compile and build both the Contiki-NG system and Contiki-NG applications on many different development platforms.
-
-# Low-Power IPv6 Networking
-
-One of the main features of Contiki-NG is a resource-efficient IPv6 network stack designed for lossy and low-power networks. The network stack comprises protocols such as IPv6, TCP, UDP, DNS, RPL, CoAP, LWM2M, and Websockets. Beneath the IPv6 stack, Contiki-NG supports IEEE 802.15.4 wireless communication with Time-Slotted Channel Hopping (TSCH).
 
 # Application Development
 
