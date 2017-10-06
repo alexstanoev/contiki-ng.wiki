@@ -5,6 +5,6 @@ One of the main features of Contiki-NG is a resource-efficient IPv6 network stac
 Module-specific documentation below:
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH)
 * [6TiSCH 6top sublater](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
-* [6TiSCH Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
+* [6TiSCH scheduler Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
 * [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/IPv6-multicast)
-* [IP64](https://github.com/sics-iot/contiki/wiki/IP64)
+* [IP64: NAT64 implementation](https://github.com/sics-iot/contiki/wiki/IP64)
