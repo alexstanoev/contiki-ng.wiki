@@ -1,1 +1,1 @@
-This platform is a virtual platform, used by the Cooja platform to run Contiki as 'Cooja motes'.
+This platform is a virtual platform, used by the Cooja platform to run Contiki-NG as 'Cooja motes'.
