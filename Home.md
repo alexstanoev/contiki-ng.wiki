@@ -12,7 +12,7 @@ Contiki-NG is designed to run on many different platforms. It is also possible t
 
 The Contiki-NG build system is designed to make it easy to compile Contiki-NG applications for either to a hardware platform or into a simulation platform by simply supplying different parameters to the make command, without having to edit makefiles or modify the application code.
 
-See The Contiki-NG build system
+See [the Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 
 # Low-Power IPv6 Networking
 
