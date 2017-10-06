@@ -19,15 +19,15 @@ The documentation of a number of key modules can be found below:
 * [IP64: NAT64 implementation](https://github.com/sics-iot/contiki/wiki/IP64)
 
 The Contiki-NG platforms are documented below:
-* [cc2538dk](https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk)
-* [cooja](https://github.com/sics-iot/contiki/wiki/Platform-cooja)
-* [jn516x](https://github.com/sics-iot/contiki/wiki/Platform-jn516x)
-* [native](https://github.com/sics-iot/contiki/wiki/Platform-native)
-* [nrd52dk](https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk)
-* [openmote-cc2538](https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538)
-* [sky](https://github.com/sics-iot/contiki/wiki/Platform-sky)
-* [srf06-cc26xx](https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx)
-* [zoul](https://github.com/sics-iot/contiki/wiki/Platform-zoul)
+* [cc2538dk: TI cc2538 development kit](https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk)
+* [cooja: Cooja native motes platform](https://github.com/sics-iot/contiki/wiki/Platform-cooja)
+* [jn516x: NXP jn516x series](https://github.com/sics-iot/contiki/wiki/Platform-jn516x)
+* [native: Contiki-NG as a native process](https://github.com/sics-iot/contiki/wiki/Platform-native)
+* [nrf52dk: Nordic Semiconductor nRF52 development kit](https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk)
+* [openmote-cc2538: OpenMote cc2538](https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538)
+* [sky: Tmote Sky / TelosB](https://github.com/sics-iot/contiki/wiki/Platform-sky)
+* [srf06-cc26xx: TI cc26xx and cc13xx platforms](https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx)
+* [zoul: Zolertia Zoul platforms: Firefly, RE-mote and Orion](https://github.com/sics-iot/contiki/wiki/Platform-zoul)
 
 # Getting Started
 
