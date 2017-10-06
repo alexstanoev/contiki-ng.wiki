@@ -29,18 +29,9 @@ The Contiki-NG platforms are documented below:
 * [srf06-cc26xx](https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx)
 * [zoul](https://github.com/sics-iot/contiki/wiki/Platform-zoul)
 
-# Tutorials
+# Getting Started
 
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
-
-# Getting started with Contiki-NG
-
-Contiki-NG is designed to run on many different platforms. It is also possible to compile and build both the Contiki-NG system and Contiki-NG applications on many different development platforms.
-
-# Application Development
-
-Applications in Contiki-NG are implemented using processes, which are based on a programming abstraction called Protothreads. Protothreads is essentially a lightweight stackless thread-like construct, allowing highly efficient context switching.
-
-A process is scheduled by an event-driven kernel after an event has been sent to the process, either from the kernel of from another process. Such events can be the result of a timer expiring, a sensor value changing, or a network packet having been received. Once scheduled, each process is responsible for yielding control back to the scheduler without executing for too long, which is typically done by waiting for an event. Alternatively, applications can also use the Multi-threading library, which supports a more traditional thread model with one stack per thread.
-
-An example code style file can ba found at https://github.com/sics-iot/contiki/wiki/Code-style
+* [Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
+* [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
+* [Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
