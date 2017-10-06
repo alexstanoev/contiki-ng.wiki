@@ -1,0 +1,1 @@
+This platform is Contiki's historical default platform. It is still in Contiki-NG, mostly for emulation purposes with MSPSim in Cooja. Documentation available at: http://www.eecs.harvard.edu/~konrad/projects/shimmer/references/tmote-sky-datasheet.pdf
