@@ -4,15 +4,19 @@ In 2017, Contiki-NG started as a fork of the Contiki operating system with the p
 
 Most of Contiki-NG is written in the standard C programming language, with the exception of some architecture-specific code that may use compiler extensions and assembly language. The source code is available as open source with a 3-clause BSD license.
 
+# Code documentation
+
+The Contiki-NG code is documented with Doxygen.
+This documentation is available at:
+* https://sics-iot.github.io/ngdoc
+
+# Tutorials
+
+* [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
+
 # Getting started with Contiki-NG
 
 Contiki-NG is designed to run on many different platforms. It is also possible to compile and build both the Contiki-NG system and Contiki-NG applications on many different development platforms.
-
-# Building the Contiki-NG system and its applications
-
-The Contiki-NG build system is designed to make it easy to compile Contiki-NG applications for either to a hardware platform or into a simulation platform by simply supplying different parameters to the make command, without having to edit makefiles or modify the application code.
-
-See [the Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 
 # Low-Power IPv6 Networking
 
@@ -28,7 +32,7 @@ An example code style file can ba found at https://github.com/sics-iot/contiki/w
 
 # More documentation
 
-* Code documentation https://sics-iot.github.io/ngdoc
+
 * https://github.com/sics-iot/contiki/wiki/IPv6-multicast
 * https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
 * https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
