@@ -14,6 +14,7 @@ The documentation of a number of key modules is available at:
 * https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
 * https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
 * https://github.com/sics-iot/contiki/wiki/Orchestra
+* https://github.com/sics-iot/contiki/wiki/IPv6
 * https://github.com/sics-iot/contiki/wiki/IPv6-multicast
 * https://github.com/sics-iot/contiki/wiki/IP64
 
