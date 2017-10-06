@@ -1,6 +1,3 @@
-Zolertia Firefly Revision A platform
-============================================
-
 ![Zolertia Firefly Revision A breakout board][firefly-reva]
 
 The Firefly is a breakout board designed to inspire.
