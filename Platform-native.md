@@ -1,0 +1,1 @@
+This platform enables running Contiki-NG as a native process, that is, a Linux, OSX or Windows.
