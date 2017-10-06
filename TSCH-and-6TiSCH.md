@@ -16,7 +16,9 @@ It was developped by:
 This implementation is presented in depth and evaluated in our paper: [*TSCH and 6TiSCH for Contiki: Challenges, Design and Evaluation*](http://www.simonduquennoy.net/papers/duquennoy17tsch.pdf), IEEE DCOSS'17.
 The scheduler Orchestra is detailled in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
 
-The 6top sub-layer is documented at https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
+More documentation on:
+* [Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
+* [The 6top sub-layer](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
 
 ## Features
 
