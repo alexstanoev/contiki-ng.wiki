@@ -28,6 +28,7 @@ An example code style file can ba found at https://github.com/sics-iot/contiki/w
 
 # More documentation
 
+* Code documentation https://sics-iot.github.io/ngdoc
 * https://github.com/sics-iot/contiki/wiki/IPv6-multicast
 * https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
 * https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
