@@ -6,9 +6,10 @@ Most of Contiki-NG is written in the standard C programming language, with the e
 
 # Documentation
 
-The Contiki-NG code is documented with Doxygen.
-This documentation is available at:
+The Contiki-NG code is documented here:
 * [Contiki-NG Doxygen page](https://sics-iot.github.io/ngdoc/modules.html)
+* [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
+* [TODO The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system)
 
 The documentation of a number of key modules can be found below:
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH)
@@ -31,8 +32,6 @@ The Contiki-NG platforms are documented below:
 
 # Getting Started
 
-* [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
-* [TODO The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system)
 * [Hands-on Contiki tutorial](http://www.simonduquennoy.net/resources/contiki-tutorial.pdf)
 * [TODO OR REMOVE Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
 * [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
