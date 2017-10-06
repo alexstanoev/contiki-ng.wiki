@@ -1,4 +1,4 @@
-# [EXPERIMENTAL] 6TiSCH Operation Sublayer (6top)
+# 6TiSCH Operation Sublayer (6top)
 
 ## Overview
 
