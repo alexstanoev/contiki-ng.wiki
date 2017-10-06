@@ -32,7 +32,7 @@ The Contiki-NG platforms are documented below:
 # Getting Started
 
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
-* [Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
 * [Hands-on Contiki tutorial](http://www.simonduquennoy.net/resources/contiki-tutorial.pdf)
+* [TODO OR REMOVE Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
 * [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
 * [Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
