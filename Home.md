@@ -42,8 +42,8 @@ Platforms:
 * https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538
 * https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx
 * https://github.com/sics-iot/contiki/wiki/Platform-zoul
-** https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly
-** https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly-Revision-A
-** https://github.com/sics-iot/contiki/wiki/Zolertia-Orion-Erhernet-Router
-** https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-A)
-** https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
+  * https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly
+  * https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly-Revision-A
+  * https://github.com/sics-iot/contiki/wiki/Zolertia-Orion-Erhernet-Router
+  * https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-A)
+  * https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
