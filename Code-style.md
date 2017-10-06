@@ -1,3 +1,5 @@
+Below is an example .c files that complies with the Contiki-NG code style:
+
 ```
 /**
  * \defgroup coding-style Coding style
