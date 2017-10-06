@@ -4,21 +4,21 @@ In 2017, Contiki-NG started as a fork of the Contiki operating system with the p
 
 Most of Contiki-NG is written in the standard C programming language, with the exception of some architecture-specific code that may use compiler extensions and assembly language. The source code is available as open source with a 3-clause BSD license.
 
-#Getting started with Contiki-NG
+# Getting started with Contiki-NG
 
 Contiki-NG is designed to run on many different platforms. It is also possible to compile and build both the Contiki-NG system and Contiki-NG applications on many different development platforms.
 
-#Building the Contiki-NG system and its applications
+# Building the Contiki-NG system and its applications
 
 The Contiki-NG build system is designed to make it easy to compile Contiki-NG applications for either to a hardware platform or into a simulation platform by simply supplying different parameters to the make command, without having to edit makefiles or modify the application code.
 
 See The Contiki-NG build system
 
-#Low-Power IPv6 Networking
+# Low-Power IPv6 Networking
 
 One of the main features of Contiki-NG is a resource-efficient IPv6 network stack designed for lossy and low-power networks. The network stack comprises protocols such as IPv6, TCP, UDP, DNS, RPL, CoAP, LWM2M, and Websockets. Beneath the IPv6 stack, Contiki-NG supports IEEE 802.15.4 wireless communication with Time-Slotted Channel Hopping (TSCH).
 
-#Application Development
+# Application Development
 
 Applications in Contiki-NG are implemented using processes, which are based on a programming abstraction called Protothreads. Protothreads is essentially a lightweight stackless thread-like construct, allowing highly efficient context switching.
 
