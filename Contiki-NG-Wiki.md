@@ -4,11 +4,29 @@ In 2017, Contiki-NG started as a fork of the Contiki operating system with the p
 
 Most of Contiki-NG is written in the standard C programming language, with the exception of some architecture-specific code that may use compiler extensions and assembly language. The source code is available as open source with a 3-clause BSD license.
 
-# Code documentation
+# Documentation
 
 The Contiki-NG code is documented with Doxygen.
 This documentation is available at:
-* https://sics-iot.github.io/ngdoc
+* [Contiki-NG Doxygen page](https://sics-iot.github.io/ngdoc)
+
+The documentation of a number of key modules is available at:
+* https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
+* https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
+* https://github.com/sics-iot/contiki/wiki/Orchestra
+* https://github.com/sics-iot/contiki/wiki/IPv6-multicast
+* https://github.com/sics-iot/contiki/wiki/IP64
+
+The Contiki-NG platforms are documented at:
+* https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk
+* https://github.com/sics-iot/contiki/wiki/Platform-cooja
+* https://github.com/sics-iot/contiki/wiki/Platform-jn516x
+* https://github.com/sics-iot/contiki/wiki/Platform-native
+* https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk
+* https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538
+* https://github.com/sics-iot/contiki/wiki/Platform-sky
+* https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx
+* https://github.com/sics-iot/contiki/wiki/Platform-zoul
 
 # Tutorials
 
@@ -29,25 +47,3 @@ Applications in Contiki-NG are implemented using processes, which are based on a
 A process is scheduled by an event-driven kernel after an event has been sent to the process, either from the kernel of from another process. Such events can be the result of a timer expiring, a sensor value changing, or a network packet having been received. Once scheduled, each process is responsible for yielding control back to the scheduler without executing for too long, which is typically done by waiting for an event. Alternatively, applications can also use the Multi-threading library, which supports a more traditional thread model with one stack per thread.
 
 An example code style file can ba found at https://github.com/sics-iot/contiki/wiki/Code-style
-
-# More documentation
-
-
-* https://github.com/sics-iot/contiki/wiki/IPv6-multicast
-* https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH
-* https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
-* https://github.com/sics-iot/contiki/wiki/Orchestra
-* https://github.com/sics-iot/contiki/wiki/IP64
-
-Platforms:
-* https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk
-* https://github.com/sics-iot/contiki/wiki/Platform-jn516x
-* https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk
-* https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538
-* https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx
-* https://github.com/sics-iot/contiki/wiki/Platform-zoul
-  * https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly
-  * https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly-Revision-A
-  * https://github.com/sics-iot/contiki/wiki/Zolertia-Orion-Erhernet-Router
-  * https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-A)
-  * https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
