@@ -1,6 +1,3 @@
-Zolertia Orion Ethernet Router
-============================================
-
 ![Zolertia Orion Ethernet Router][zolertia-orion-router]
 
 The Zolertia Orion Ethernet Router allows to create IoT applications out-of-the-box, connecting any IPv4/IPv6 service or application to 6LoWPAN wireless networks.
