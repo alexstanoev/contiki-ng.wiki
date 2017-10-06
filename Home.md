@@ -34,3 +34,16 @@ An example code style file can ba found at https://github.com/sics-iot/contiki/w
 * https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer
 * https://github.com/sics-iot/contiki/wiki/Orchestra
 * https://github.com/sics-iot/contiki/wiki/IP64
+
+Platforms:
+* https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk
+* https://github.com/sics-iot/contiki/wiki/Platform-jn516x
+* https://github.com/sics-iot/contiki/wiki/Platform-nrf52dk
+* https://github.com/sics-iot/contiki/wiki/Platform-openmote-cc2538
+* https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx
+* https://github.com/sics-iot/contiki/wiki/Platform-zoul
+** https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly
+** https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly-Revision-A
+** https://github.com/sics-iot/contiki/wiki/Zolertia-Orion-Erhernet-Router
+** https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-A)
+** https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
