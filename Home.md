@@ -45,4 +45,4 @@ The Contiki-NG platforms are documented below:
 # Developer Resources
 
 * [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
-* [Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
+* [TODO Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
