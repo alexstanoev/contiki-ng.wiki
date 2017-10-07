@@ -13,7 +13,7 @@ The Contiki-NG code is documented here:
 
 The documentation of a number of key modules can be found below:
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/TSCH-and-6TiSCH)
-* [6TiSCH 6top sublater](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
+* [6TiSCH 6top sublayer](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
 * [IPv6 networking stack](https://github.com/sics-iot/contiki/wiki/IPv6)
 * [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/IPv6-multicast)
