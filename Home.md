@@ -32,7 +32,7 @@ The Contiki-NG platforms are documented below:
 
 # Tutorials
 
-* [TODO Hello-world](https://github.com/sics-iot/contiki/wiki/Tutorial-hello-world)
+* [TODO Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial-hello-world)
 * [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial-logging)
 * [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial-shell)
 * [TODO Ping](https://github.com/sics-iot/contiki/wiki/Tutorial-ping)
