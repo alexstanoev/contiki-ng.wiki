@@ -2,7 +2,7 @@ Contiki-NG is an operating system for resource-constrained devices in the Intern
 
 Most of Contiki-NG is written in the standard C programming language, with the exception of some architecture-specific code that may use compiler extensions and assembly language. The source code is available as open source with a 3-clause BSD license.
 
-Read [more about Contiki-NG, its history and differences with Contiki classic.](https://github.com/sics-iot/contiki/wiki/More-about-Contiki-NG)
+Read [TODO more about Contiki-NG, its history and differences with Contiki classic.](https://github.com/sics-iot/contiki/wiki/More-about-Contiki-NG)
 
 # Documentation
 
