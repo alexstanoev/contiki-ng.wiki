@@ -33,6 +33,8 @@ The Contiki-NG platforms are documented below:
 # Getting Started
 
 * [Hands-on Contiki tutorial](http://www.simonduquennoy.net/resources/contiki-tutorial.pdf)
-* [TODO OR REMOVE Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
+* [TODO Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
+* [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Cooja)
+* [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Renode)
 * [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
 * [Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
