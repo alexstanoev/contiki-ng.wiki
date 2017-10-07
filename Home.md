@@ -30,11 +30,20 @@ The Contiki-NG platforms are documented below:
 * [srf06-cc26xx: TI cc26xx and cc13xx platforms](https://github.com/sics-iot/contiki/wiki/Platform-srf06-cc26xx)
 * [zoul: Zolertia Zoul platforms: Firefly, RE-mote and Orion](https://github.com/sics-iot/contiki/wiki/Platform-zoul)
 
-# Getting Started
+# Tutorials
 
-* [Hands-on Contiki tutorial](http://www.simonduquennoy.net/resources/contiki-tutorial.pdf)
+* [TODO Hello-world](https://github.com/sics-iot/contiki/wiki/Tutorial-hello-world)
+* [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial-logging)
+* [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial-shell)
+* [TODO Ping](https://github.com/sics-iot/contiki/wiki/Tutorial-ping)
+* [TODO RPL](https://github.com/sics-iot/contiki/wiki/Tutorial-rpl)
+* [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial-6tisch)
+* [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial-coap)
 * [TODO Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
 * [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Cooja)
 * [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Renode)
+
+# Developer Resources
+
 * [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
 * [Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
