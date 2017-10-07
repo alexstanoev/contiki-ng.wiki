@@ -32,16 +32,15 @@ The Contiki-NG platforms are documented below:
 
 # Tutorials
 
-* [TODO Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial-hello-world)
-* [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial-logging)
-* [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial-shell)
-* [TODO Ping](https://github.com/sics-iot/contiki/wiki/Tutorial-ping)
-* [TODO RPL](https://github.com/sics-iot/contiki/wiki/Tutorial-rpl)
-* [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial-6tisch)
-* [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial-coap)
-* [TODO Application development](https://github.com/sics-iot/contiki/wiki/Application-development)
-* [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Cooja)
-* [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Running-Contiki-in-Renode)
+* [TODO Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
+* [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
+* [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
+* [TODO Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-Ping)
+* [TODO RPL](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
+* [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial:-6TiSCH)
+* [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial:-CoAP)
+* [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Cooja)
+* [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Renode)
 
 # Developer Resources
 
