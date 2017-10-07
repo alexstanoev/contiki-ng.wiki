@@ -45,5 +45,6 @@ The Contiki-NG platforms are documented below:
 
 # Developer Resources
 
-* [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
+* [TPDP Release cycle](https://github.com/sics-iot/contiki/wiki/Release-cycle)
 * [TODO Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
+* [Code style](https://github.com/sics-iot/contiki/wiki/Code-style)
