@@ -1,5 +1,3 @@
-README file for Contiki's IPv6 multicast core
-
 Author: George Oikonomou
 
 What does it do
