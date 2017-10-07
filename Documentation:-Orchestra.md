@@ -1,6 +1,4 @@
-# Orchestra
-
-## Overview
+# Overview
 
 Orchestra is an autonomous scheduling solution for TSCH, where nodes maintain
 their own schedule solely based on their local RPL state. There is no centralized
@@ -9,13 +7,13 @@ Orchestra rules can be used out-of-box in any RPL network, reducing contention
 to a low level. Orchestra is described and evaluated in
 [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
 
-## Requirements
+# Requirements
 
 Orchestra requires a system running TSCH and RPL.
 For sender-based unicast slots (`ORCHESTRA_UNICAST_SENDER_BASED`), it requires
 RPL with downwards routing enabled (relies on DAO).
 
-## Getting Started
+# Getting Started
 
 To use Orchestra, add a couple global definitions, e.g in your `project-conf.h` file.
 
@@ -43,7 +41,7 @@ Finally:
 * start Orchestra by calling `orchestra_init()` from your application, after
 including `#include "orchestra.h"`.
 
-## Configuration
+# Configuration
 
 Orchestra comes with a number of pre-installed rules, `orchestra-rule-*.c`.
 You can define your own by using any of these as a template.
