@@ -1,6 +1,4 @@
-# IEEE 802.15.4-2015 TSCH and IETF 6TiSCH
-
-## Overview
+# Overview
 
 Time Slotted Channel Hopping (TSCH) is a MAC layer of the [IEEE 802.15.4e-2012 amendment][ieee802.15.4e-2012],
 currently being integrated as part of the new IEEE 802.15.4-2015.
@@ -20,7 +18,7 @@ More documentation on:
 * [Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
 * [The 6top sub-layer](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
 
-## Features
+# Features
 
 This implementation includes:
   * Standard IEEE 802.15.4e-2012 frame version 2
@@ -57,7 +55,7 @@ We have designed this implementation with IPv6 and RPL in mind, but the code is 
 from upper layers (with the exception of the optional `tsch-rpl.[ch]`), and has been
 also tested with Rime (currently only with 64-bit link-layer addresses).
 
-## Code structure
+# Code structure
 
 The IEEE 802.15.4e-2012 frame format is implemented in:
 * `os/net/mac/frame802154.[ch]`: handling of frame version 2
@@ -85,7 +83,7 @@ rank -> join priority) as defined in the 6TiSCH minimal configuration.
 Orchestra is implemented in:
 * `apps/orchestra`: see `apps/orchestra/README.md` for more information.
 
-## Using TSCH
+# Using TSCH
 
 A simple TSCH+RPL example is included under `examples/ipv6/rpl-tsch`.
 To use TSCH, first make sure your platform supports it.
@@ -108,7 +106,7 @@ If you are running with RPL, it is recommended to enable the `tsch-rpl` module w
 
 To configure TSCH, see the macros in `.h` files under `os/net/mac/tsch/` and redefine your own in your `project-conf.h`.
 
-## Using TSCH with Security
+# Using TSCH with Security
 
 To include TSCH standard-compliant security, set the following:
 ```
@@ -133,7 +131,7 @@ When associating, nodes with security included can join both secured or non-secu
 Set `TSCH_CONF_JOIN_SECURED_ONLY` to force joining secured networks only.
 Likewise, set `TSCH_JOIN_MY_PANID_ONLY` to force joining networks with a specific PANID only.
 
-## TSCH Scheduling
+# TSCH Scheduling
 
 By default (see `TSCH_SCHEDULE_WITH_6TISCH_MINIMAL`), our implementation runs a 6TiSCH minimal schedule, which emulates an always-on link on top of TSCH.
 The schedule consists in a single shared slot for all transmissions and receptions, in a slotframe of length `TSCH_SCHEDULE_DEFAULT_LENGTH`.
@@ -144,12 +142,12 @@ See `apps/orchestra/README.md` for more information.
 
 Finally, one can also implement his own scheduler, centralized or distributed, based on the scheduling API provides in `os/net/mac/tsch/tsch-schedule.h`.
 
-## Porting TSCH to a new platform
+# Porting TSCH to a new platform
 
 Porting TSCH to a new platform requires a few new features in the radio driver, a number of timing-related configuration paramters.
 The easiest is probably to start from one of the existing port: `jn516x`, `sky`, `z1`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`.
 
-### Radio features required for TSCH
+## Radio features required for TSCH
 
 The main new feature required for TSCH is the so-called *poll mode*, a new Rx mode for Contiki radio drivers.
 In poll mode, radio interrupts are disabled, and the radio driver never calls upper layers.
@@ -167,7 +165,7 @@ TSCH will check when initializing (in `tsch_init`) that the radio driver support
 * optionally: get last packet RSSI with `RADIO_PARAM_LAST_RSSI`
 * optionally: get last packet LQI with `RADIO_PARAM_LAST_LQI`
 
-### Timing macros required for TSCH
+## Timing macros required for TSCH
 
 The following macros must be provided:
 * `US_TO_RTIMERTICKS(US)`: converts micro-seconds to rtimer ticks
@@ -177,7 +175,7 @@ The following macros must be provided:
 * optionally, `TSCH_CONF_DEFAULT_TIMESLOT_LENGTH`: the default TSCH timeslot length, useful i.e. for platforms
 too slow for the default 10ms timeslots.
 
-## Additional documentation
+# Additional documentation
 
 1. [IEEE 802.15.4e-2012 ammendment][ieee802.15.4e-2012]
 2. [IETF 6TiSCH Working Group][ietf-6tisch-wg]
