@@ -20,7 +20,7 @@ A non-exhaustive list of new features and changes to Contiki is provided below:
 # Getting Around
 If you are coming from Contiki, this is what you need to know:
 * Documentation and tutorials are available at https://github.com/sics-iot/contiki/wiki. We still use Doxygen, but most of the content has moved to the wiki. Only code APIs are left as doxygen documentation, available at https://sics-iot.github.io/ngdoc/modules.html
+* The former directory `core` is renamed `os`. `apps` are moved to `os`. The top-level `dev`, `cpu` and `platform` are under a new top-level directory `arch`.
 * Examples are still under the top-level `examples` directory
 * The configuration system, in particular how the network stack is set up, has changed significantly. Read https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system
 * The build system is almost unchanged. It is documented at https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system
-* The former directory `core` is renamed `os`. `apps` are moved to `os`. The top-level `dev`, `cpu` and `platform` are under a new top-level directory `arch`.
