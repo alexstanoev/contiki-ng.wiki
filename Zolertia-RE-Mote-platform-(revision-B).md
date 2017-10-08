@@ -34,7 +34,7 @@ The external WDT with battery monitor allows a robust and resilience operation f
 Zoul pin-out
 =============
 
-![RE-Mote pin-out (front)][remote-pinout-front]
-![RE-Mote pin-out (back)][remote-pinout-back]
+![RE-Mote pin-out (front)][https://sics-iot.github.io/images/remote-revb-pinout-front]
+![RE-Mote pin-out (back)][https://sics-iot.github.io/images/remote-revb-pinout-back]
 
 
