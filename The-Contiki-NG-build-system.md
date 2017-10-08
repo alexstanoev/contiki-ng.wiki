@@ -11,7 +11,7 @@ First, the name of the application is defined as `CONTIKI_PROJECT`. Second, the 
 
 By running `make` from this directory, the `hello-world` system will be build for the default target: `native`. The `native` target is a special platform that builds Contiki-NG as a program able to run on the development system (e.g. Linux). Just run the file `hello-world.native` after compiling it.
 
-To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=cc2538dk`. To avoid having to type `TARGET=` every time make is run, it is possible to run `make TARGET=sky savetarget` (a file called `Makefile.target` will be created in the project's directory). On some platforms, an additional `BOARD` is necessary to further specify what board Contiki-NG is to be deployed on.
+To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=cc2538dk`. On some platforms, an additional `BOARD` is necessary to further specify the target. To avoid having to specify `TARGET` and `BOARD` every time make is run, it is possible to run e.g. `make TARGET=zoul BOARD=remote-revb savetarget`. The target and board will then be saved under `Makefile.target` and used for every subsequent runs of make.
 
 # Makefiles used in the Contiki-NG build system
 
