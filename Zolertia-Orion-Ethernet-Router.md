@@ -37,5 +37,5 @@ Orion Ethernet Router pin-out
 
 ![Zolertia Orion Ethernet Router pin-out][zolertia-orion-pinout]
 
-[zolertia-orion-pinout]: ../images/orion-pinout.png "Zolertia Orion Router pin-out"
-[zolertia-orion-router]: ../images/orion-router-front.png "Zolertia Orion Ethernet Router"
+[zolertia-orion-pinout]: https://sics-iot.github.io/images/orion-pinout.png "Zolertia Orion Router pin-out"
+[zolertia-orion-router]: https://sics-iot.github.io/images/orion-router-front.png "Zolertia Orion Ethernet Router"
