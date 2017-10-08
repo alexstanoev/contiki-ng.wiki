@@ -1,10 +1,8 @@
-The Contiki-NG build system is designed to make it easy to compile Contiki-NG applications for either to a hardware platform or into a simulation platform by simply supplying different parameters to the make command, without having to edit makefiles or modify the application code.
+The Contiki-NG build system is designed to compile a full system image to a variety of hardware platforms. The system image includes both the application code and the Contiki-NG Operating System code.
 
-The file example project in `examples/hello-world/` shows how the Contiki-NG build system works. The `hello-world.c` application can be built into a complete Contiki-NG system by running make in the `examples/hello-world/` directory. Running make without parameters will build a Contiki-NG system using the `native` target. The `native` target is a special Contiki-NG platform that builds an entire Contiki-NG system as a program that runs on the development system. After compiling the application for the native target it is possible to run the Contiki-NG system with the application by running the file `hello-world.native`.
+The example project in `examples/hello-world/` shows how the Contiki-NG build system works. By running `make` from this directory, the `hello-world` system will be build for the default target: `native`. The `native` target is a special platform that builds Contiki-NG as a program able to run on the development system (e.g. Linux). Just run the file `hello-world.native` after compiling it.
 
-To compile the hello-world application into a stand-alone executable that can be loaded into a running Contiki-NG system, the command `make hello-world.ce` is used. To build an executable file for the Sky platform, `make TARGET=sky hello-world.sky` is run.
-
-To avoid having to type `TARGET=` every time make is run, it is possible to run `make TARGET=sky savetarget` to save the selected target as the default target platform for subsequent invocations of make. A file called `Makefile.target` containing the currently saved target is saved in the project's directory.
+To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=cc2538dk`. To avoid having to type `TARGET=` every time make is run, it is possible to run `make TARGET=sky savetarget` to save the selected target as the default target platform for subsequent invocations of make. A file called `Makefile.target` containing the currently saved target is saved in the project's directory. On some platforms, an additional `BOARD` is necessary to further specify what board Contiki-NG is to be deployed on.
 
 # Makefiles used in the Contiki-NG build system
 
