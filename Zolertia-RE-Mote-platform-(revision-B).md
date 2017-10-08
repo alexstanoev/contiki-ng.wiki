@@ -30,11 +30,3 @@ The most prominent feature of the RE-Mote is its ultra low-power implementation,
 The RE-Mote features an optional custom-made enclosure to fit most scenarios, allowing to easily connect sensors, actuators and rechargeable LiPo batteries.  Its on-board RP-SMA antenna eliminates the need to mechanize an external antenna, allowing to alternatively use either a sub-1GHz or 2.4GHz antenna, or a multiband one.  For dual band applications it is possible to use both sub-GHz and 2.4GHz interfaces simultaneously.
 
 The external WDT with battery monitor allows a robust and resilience operation for most critical applications.
-
-Zoul pin-out
-=============
-
-![RE-Mote pin-out (front)][https://sics-iot.github.io/images/remote-revb-pinout-front]
-![RE-Mote pin-out (back)][https://sics-iot.github.io/images/remote-revb-pinout-back]
-
-
