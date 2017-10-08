@@ -18,11 +18,11 @@ To support per-module logging, a module must define its own flag, e.g. `LOG_CONF
 #define LOG_LEVEL LOG_LEVEL_RPL
 ```
 
-The first line includes the logging module. The second line defines the string used as a prefix to all logs of this module. The log level is then set to `LOG_LEVEL_RPL`. Is is perfectly possible, while in a debug process, to override the last line with a different log level, for per-file log level.
+The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module. The log level is then set to `LOG_LEVEL_RPL`. It is perfectly possible, while in a debug process, to override the last line with a different log level, for per-file log level.
 
-A basic log is issued as follows:
+To issue a log, use:
 ```
-LOG_ERR("some error message\n")
+LOG_ERR("some error code (%u)\n", 42)
 LOG_WARN("some warning\n")
 LOG_INFO("some information\n")
 LOG_DBG("some debug message\n")
@@ -30,7 +30,7 @@ LOG_DBG("some debug message\n")
 
 At run-time, when the log level is set to e.g. LOG_LEVEL_ERR, this results in:
 ```
-[ ERR: RPL] some error message
+[ ERR: RPL] some error code (42)
 ```
 
 To append a string to the current line, use the variant of the macros that are suffixed with `_`. For instance:
