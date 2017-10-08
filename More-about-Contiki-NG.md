@@ -4,3 +4,12 @@ In 2017, Contiki-NG started as a fork of the Contiki operating system with the f
 * Modernize the structure, configuration, logging and platforms, to match the goals above;
 * Improve the documentation, both code API, module description, and tutorials;
 * Implement a more agile development process, with easier inclusion of new features, and with periodic releases.
+
+# New features / improvements
+A non-exhaustive list of changes is provided below:
+* Network stack: the former RDC and MAC layers are now merged as a single layer, MAC, to better match how standard protocols are defined. The LLSEC layer no longer exists -- link-layer security is implemented by the MAC instead. The NET layer has a more extensive API, with output function and callback. The legacy Rime and IPv4 stacks are gone. NullNet was added, for non-IPv6 networking.
+* New structure: all apps are moved as module inside Contiki-NG's main system directory: `os`. All hardware-specific code, i.e. `dev`, `cpu` and `platform` is moved under a top-level directory `arch`. More restructuring was done, mostly with `os/net` and `os/services`. Cooja is now moved as a separate repository, to cleanly segregate development of both projects.
+* RPL-lite: a lightweight implementation of RPL tailored for reliable end-to-end delivery. RPL-lite was validated experimentally in testbeds of all scales and densities, achieving up to 99.999% delivery in downwards routing.
+* 6top: the sublayer defined by IETF 6TiSCH to interface IEEE 802.15.4 TSCH with 6LoWPAN. 6top was successfully tested for inter-operability with other implementations including OpenWSN at the ETSI Plugtest in Prague, July 2017.
+* Shell: a new shell, tailored for IPv6 node administration, debugging and interop-testing.
+* Documentation: we cleaned up the Doxygen documentation, which had lost its clean structure as years passed by. This wiki contains a lot of new content, both documentation and tutorials.
