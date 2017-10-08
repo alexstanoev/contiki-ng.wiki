@@ -2,11 +2,12 @@ The Contiki-NG build system is designed to compile a full system image to a vari
 
 The example project in `examples/hello-world/` shows how the Contiki-NG build system works. The Makefile is shown below:
 ```
+CONTIKI_PROJECT = hello-world
+all: $(CONTIKI_PROJECT)
 CONTIKI = ../..
-all: hello-world
 include $(CONTIKI)/Makefile.include
 ```
-First, the location of the Contiki-NG source code tree is given by defining the `CONTIKI` variable. Next, the name of the application is defined. Finally, the system-wide `Makefile.include` is included.
+First, the name of the application is defined as `CONTIKI_PROJECT`. Second, the location of the Contiki-NG source code tree is given by defining the `CONTIKI` variable. Finally, the system-wide `Makefile.include` is included.
 
 By running `make` from this directory, the `hello-world` system will be build for the default target: `native`. The `native` target is a special platform that builds Contiki-NG as a program able to run on the development system (e.g. Linux). Just run the file `hello-world.native` after compiling it.
 
