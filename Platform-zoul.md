@@ -288,6 +288,6 @@ Main contributor: Antonio Lignan <alinan@zolertia.com> <antonio.lignan@gmail.com
 [pandoc]: http://johnmacfarlane.net/pandoc/ "Pandoc - a universal document converter"
 [hackster]: https://www.hackster.io/zolertia "Zolertia Hackster Channel"
 [zoul]: https://sics-iot.github.io/images/zoul-front.png "Zolertia Zoul Module"
-[zoul-pinout-front]: images/zoul-pinout-front.png "Zoul pin-out (front)"
-[zoul-pinout-back]: images/zoul-pinout-back.png "Zoul pin-out (back)"
+[zoul-pinout-front]: https://sics-iot.github.io/images/zoul-pinout-front.png "Zoul pin-out (front)"
+[zoul-pinout-back]: https://sics-iot.github.io/images/zoul-pinout-back.png "Zoul pin-out (back)"
 [IoT5days]: https://github.com/alignan/IPv6-WSN-book "IoT in Five days online book"
