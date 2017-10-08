@@ -39,7 +39,7 @@ Zoul pin-out
 ![RE-Mote pin-out (front)][remote-pinout-front]
 ![RE-Mote pin-out (back)][remote-pinout-back]
 
-[remote-front]: https://sics-iot.github.io/images/remote-front.png "Zolertia RE-Mote development platform"
-[remote-back]: https://sics-iot.github.io/images/remote-back.png "Zolertia RE-Mote development platform"
-[remote-pinout-front]: https://sics-iot.github.io/images/remote-pinout-front.png "RE-Mote pin-out (front)"
-[remote-pinout-back]: https://sics-iot.github.io/images/remote-pinout-back.png "RE-Mote pin-out (back)"
+[remote-front]: https://sics-iot.github.io/images/remote-reva-front.png "Zolertia RE-Mote development platform"
+[remote-back]: https://sics-iot.github.io/images/remote-reva-back.png "Zolertia RE-Mote development platform"
+[remote-pinout-front]: https://sics-iot.github.io/images/remote-reva-pinout-front.png "RE-Mote pin-out (front)"
+[remote-pinout-back]: https://sics-iot.github.io/images/remote-reva-pinout-back.png "RE-Mote pin-out (back)"
