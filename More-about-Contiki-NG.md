@@ -15,8 +15,8 @@ A non-exhaustive list of new features and changes to Contiki is provided below:
 * Native platform a networking interface: we restored the long-lost ability to run the protocol stack as a native process. Now, it is possible to ping a Contiki-NG native process, to interact with CoAP etc. Most useful for development.
 * Logging: a new logging system, with per-module log levels, configurable both at compile-time and run-time.
 * Shell: a new shell, tailored for IPv6 node administration, debugging and interop-testing.
-* General cleanup: We removed legacy platforms, modules and protocols. This includes the 8-bit platforms, most 16-bit platforms, the Contiki GUI, non-standard MAC layers, dead code etc. The cleanup made repository-wide changes a lot easier to operate. A lot of complexity could simply be removed as the configuration space shrank.
 * Documentation: we cleaned up the Doxygen documentation, which had lost its clean structure as years passed by. This wiki contains a lot of new content, both documentation and tutorials.
+* General cleanup: We removed legacy platforms, modules and protocols. This includes the 8-bit platforms, most 16-bit platforms, the Contiki GUI, non-standard MAC layers, dead code etc. The cleanup made repository-wide changes a lot easier to operate. A lot of complexity could simply be removed as the configuration space shrank.
 
 # Getting Around
 If you are coming from Contiki, this is what you need to know:
