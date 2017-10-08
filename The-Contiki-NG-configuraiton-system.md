@@ -23,4 +23,10 @@ To select a NET layer, set the Make variable `MAKE_NET` with one of the followin
 Regardless of the flag above, the `.h` file can specify their own implementation of the NET via the flag `NETSTACK_CONF_NET`. This enables alternative implementations of NullNet or IPv6. When `MAKE_NET_OTHER` is set, `NETSTACK_CONF_NET` is mandatory.
 
 # System configuration
+All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`.
 
+There are a number of different `.h` files included in the following order:
+* `project-conf.h`: Project-specific configuration. Comes first, i.e., can set flags to any value.
+* `contiki-conf.h`. This is a platform-specific configuration file. Often also includes CPU-specific `.h` files. Comes second, i.e., will set a number of platform-specific flags that match what the project needs.
+* `contiki-default-conf.h`. This comes third, and defines defaults for a number of Contiki-NG parameters. This is also useful as a reference of common configuration flags.
+* Module-specific `.h` files: These, such as for instance `uip.h`, come last, i.e., they set default values for parameters not defined in any of the above files.
