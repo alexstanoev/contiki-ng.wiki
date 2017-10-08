@@ -19,8 +19,8 @@ The documentation of a number of key modules can be found below:
 * [IPv6 networking stack](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6)
 * [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6-multicast)
 * [IP64: NAT64 implementation](https://github.com/sics-iot/contiki/wiki/Documentation:-IP64)
-* [The RPL routing protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-RPL)
-* [The CoAP applicatoin-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
+* [TODO The RPL routing protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-RPL)
+* [TODO The CoAP applicatoin-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
 * [TODO IPv6-less networking with NullNet](https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet)
 
 The Contiki-NG platforms are documented below:
