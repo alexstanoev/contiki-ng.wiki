@@ -36,7 +36,7 @@ The Contiki-NG platforms are documented below:
 
 # Tutorials
 
-* [TODO Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
+* [Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
 * [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
 * [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
 * [TODO IPv6 Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
