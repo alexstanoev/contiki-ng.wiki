@@ -49,7 +49,7 @@ The Contiki-NG platforms are documented below:
 * [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Cooja)
 * [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Renode)
 
-# Developer Resources
+# Releases, contributions
 
 * [TODO Release cycle](https://github.com/sics-iot/contiki/wiki/Release-cycle)
 * [TODO Contributing](https://github.com/sics-iot/contiki/wiki/Contributing)
