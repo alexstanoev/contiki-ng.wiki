@@ -1,4 +1,4 @@
-A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, visit our [programming pages](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming).
+A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, visit our [Contiki-NG Programming documentation](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming).
 
 # Running the example
 
