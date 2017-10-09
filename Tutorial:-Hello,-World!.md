@@ -10,6 +10,22 @@ make TARGET=native
 ./hello-world.native
 ```
 
+To run it on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
+
+```shell
+make TARGET=zoul hello-world.upload login
+```
+
+This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port.
+
+To connect to a specific serial port (e.g., `/dev/ttyUSB3`, change the above command to
+
+```shell
+make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
+```
+
+When running the example, you should first see the Contiki-NG boot messages and then a line with the string "Hello, world". After that, the system will continue to run, but you will not receive any user application output, as typically only the network stack will continue to generate any system activity, and will not print anything unless debugging has been enabled.
+
 # Examining the implementation
 
 The whole Hello-World application can be written in the C programming language as follows.
