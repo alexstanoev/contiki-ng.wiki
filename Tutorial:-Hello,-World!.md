@@ -18,7 +18,7 @@ make TARGET=zoul hello-world.upload login
 
 This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port.
 
-To connect to a specific serial port (e.g., `/dev/ttyUSB3`, change the above command to
+To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
 ```shell
 make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
