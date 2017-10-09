@@ -1,4 +1,5 @@
-In this tutorial, we will go show how to create a Contiki-NG application that simply prints "Hello, World!" to the serial port. This tutorial illustrates how processes are defined, and how to make sure that the operating system automatically starts them after booting up.
+A number of example applications for Contiki-NG are provided under `examples` in the root directory.
+In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up.
 
 The whole Hello-World application can be written in the C programming language as follows.
 
@@ -22,6 +23,25 @@ PROCESS_THREAD(hello_world_process, ev, data)
 
 Applications in Contiki-NG are implemented using processes, which are based on a programming abstraction called Protothreads. Protothreads is essentially a lightweight stackless thread-like construct, allowing highly efficient context switching.
 
-A process is scheduled by an event-driven kernel after an event has been sent to the process, either from the kernel of from another process. Such events can be the result of a timer expiring, a sensor value changing, or a network packet having been received. Once scheduled, each process is responsible for yielding control back to the scheduler without executing for too long, which is typically done by waiting for an event. Alternatively, applications can also use the Multi-threading library, which supports a more traditional thread model with one stack per thread.
+A process is first declared as follows.
 
-A number of example applications are provided under `examples` in the root directory.
+```c
+PROCESS(hello_world_process, "Hello world process");
+```
+
+In the declaration, the identifier `hello_world_process` will be used to refer to the process in the source code. The string "Hello world process" is used to describe the process, for instance in a process list output. Once the process has been declared, it has to be started either automatically at boot time, or manually through a call to the `process_start()` function. In our example, we will start it automatically by defining an autostart list of processes, in this case containing just our hello-world process:
+
+```c
+AUTOSTART_PROCESSES(&hello_world_process)
+```
+
+After declaring our processes and putting it in the autostart list, it is time to move to the actual implementation of the process, which at the top level consists of a process thread. The following line marks the start of the process.
+
+```c
+PROCESS_THREAD(hello_world_process, ev, data)
+```
+
+The `PROCESS_THREAD` macro takes three arguments: 1) The process identifier, 2) An event identifier, and 3) a pointer to an opaque argument for the event. The name of the first argument can be changed to reflect the process that is being implemented, whereas the `ev` and `data` variable names are typically kept for each process implementation,
+partly because some code has historically depended on these names being the same.
+
+A process is scheduled by an event-driven kernel after an event has been sent to the process, either from the kernel of from another process. Such events can be the result of a timer expiring, a sensor value changing, or a network packet having been received. Once scheduled, each process is responsible for yielding control back to the scheduler without executing for too long, which is typically done by waiting for an event. Alternatively, applications can also use the Multi-threading library, which supports a more traditional thread model with one stack per thread.
