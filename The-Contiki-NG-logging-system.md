@@ -59,5 +59,5 @@ Note the final `LOG_INFO_("\n");`, needed to end the line as none of the `LOG_` 
 ```
 or, with `LOG_CONF_WITH_COMPACT_ADDR` enabled:
 ```
-[INFO: RPL] adding global IP address 6L-dddd
+[INFO: RPL] adding global IP address 6G-dddd
 ```
