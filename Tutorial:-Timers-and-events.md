@@ -1,0 +1,1 @@
+should show simple main examples that loop, and do something periodically and/or wait for event, e.g. maybe inspired from section 2 of http://www.simonduquennoy.net/resources/contiki-tutorial.pdf
