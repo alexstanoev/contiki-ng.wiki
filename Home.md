@@ -14,6 +14,7 @@ General documentation about Contiki-NG:
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system)
 * [The Contiki-NG logging system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-logging-system)
+* [The Contiki-NG timers](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers)
 
 More documentation of key modules and services:
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH)
@@ -40,6 +41,7 @@ The Contiki-NG platforms are documented below:
 # Tutorials
 
 * [Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
+* [TODO Timers](https://github.com/sics-iot/contiki/wiki/Tutorial:-Timers)
 * [TODO Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
 * [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
 * [TODO IPv6 Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
