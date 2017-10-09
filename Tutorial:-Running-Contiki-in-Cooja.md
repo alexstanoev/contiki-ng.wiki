@@ -1,0 +1,1 @@
+TODO show how to create and run simple simulations, both cooja motes and sky motes
