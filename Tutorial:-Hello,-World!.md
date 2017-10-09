@@ -2,7 +2,7 @@ In this tutorial, we will go show how to create a Contiki-NG application that si
 
 The whole Hello-World application can be written in the C programming language as follows.
 
-<syntaxhighlight lang="C" line='line'>
+```c
 #include "contiki.h"
 
 #include <stdio.h> /* For printf() */
@@ -18,7 +18,7 @@ PROCESS_THREAD(hello_world_process, ev, data)
 
   PROCESS_END();
 }
-</syntaxhighlight>
+```
 
 Applications in Contiki-NG are implemented using processes, which are based on a programming abstraction called Protothreads. Protothreads is essentially a lightweight stackless thread-like construct, allowing highly efficient context switching.
 
