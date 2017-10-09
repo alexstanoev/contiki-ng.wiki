@@ -1,7 +1,7 @@
 A number of example applications for Contiki-NG are provided under `examples` in the root directory.
 In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up.
 
-=== Running the example
+===Running the example===
 
 Type the following commands in a shell to run the example in native mode, i.e., directly in on your workstation.
 
@@ -10,7 +10,7 @@ make TARGET=native
 ./hello-world.native
 ```
 
-=== Examining the implementation
+===Examining the implementation===
 
 The whole Hello-World application can be written in the C programming language as follows.
 
