@@ -24,7 +24,7 @@ To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above co
 make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
 
-When running the example, you should first see the Contiki-NG boot messages and then a line with the string "Hello, world". After that, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled.
+The block below shows the output of the example when running in native mode. You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
 
     Contiki-3.x-3638-gc1a917a started with IPV6, RPL
     Contiki started with address 1.2.3.4.5.6.7.8
