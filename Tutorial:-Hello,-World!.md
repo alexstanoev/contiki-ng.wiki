@@ -25,3 +25,12 @@ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
 
 When running the example, you should first see the Contiki-NG boot messages and then a line with the string "Hello, world". After that, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled.
+
+    Contiki-3.x-3638-gc1a917a started with IPV6, RPL
+    Contiki started with address 1.2.3.4.5.6.7.8
+    Warning: failed to open tun device (you may be lacking permission). Running without network.
+    MAC nullmac NETWORK tun6
+    Tentative link-local IPv6 address fe80:0000:0000:0000:0302:0304:0506:0708
+    IPv6 addresses: fd00::302:304:506:708
+    fe80::302:304:506:708
+    Hello, world
