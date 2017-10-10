@@ -1,17 +1,30 @@
 The Contiki-NG build system is designed to compile a full system image to a variety of hardware platforms. The resulting binary includes both the application code and the Contiki-NG Operating System code.
 
-The example project in `examples/hello-world/` shows how the Contiki-NG build system works. The Makefile is shown below:
+A simple example project Makefile can be found in `examples/hello-world/`:
 ```
 CONTIKI_PROJECT = hello-world
 all: $(CONTIKI_PROJECT)
 CONTIKI = ../..
 include $(CONTIKI)/Makefile.include
 ```
-First, the name of the application is defined as `CONTIKI_PROJECT`. Second, the location of the Contiki-NG source code tree is given by defining the `CONTIKI` variable. Finally, the system-wide `Makefile.include` is included.
+After defining the project name and Contiki-NG path, the common makefile is simply included. By running `make` from this directory, the `hello-world` system will be build for the default target: `native`. The `native` target is a special platform that builds Contiki-NG as a program able to run on the development system (e.g. Linux). Just run the file `hello-world.native` after compiling it.
 
-By running `make` from this directory, the `hello-world` system will be build for the default target: `native`. The `native` target is a special platform that builds Contiki-NG as a program able to run on the development system (e.g. Linux). Just run the file `hello-world.native` after compiling it.
+To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=zoul`. On some platforms, an additional `BOARD` is necessary to further specify the target.
 
-To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=cc2538dk`. On some platforms, an additional `BOARD` is necessary to further specify the target. To avoid having to specify `TARGET` and `BOARD` every time make is run, it is possible to run e.g. `make TARGET=zoul BOARD=remote-revb savetarget`. The target and board will then be saved under `Makefile.target` and used for every subsequent runs of make.
+# More options
+
+The following `make` target are provided:
+* `viewconf`: shows the value of important Make and C constants, for inspection of the Contiki-NG configuration
+* `targets`: shows the list of supported `TARGET`
+* `boards`: shows the list of supported `BOARD` for the current `TARGET`
+* `savetarget`: saves the current `TARGET` and `BOARD` under `Makefile.target`, for use in subsequent runs of make
+* `savedefines`: saves the current `DEFINES` flags for subsequent runs of make
+* `%.o`: produces an object file from a given source file
+* `%.e`: produces the pre-processed version of a given source file
+* `%.s`: produces an assembly file from a given source file
+* `%.ramprof`: shows a RAM profile of a given firmware
+* `%.flashprof`: shows a Flash/ROM profile of a given firmware
+* `usage`: shows a brief help
 
 # Makefiles used in the Contiki-NG build system
 
