@@ -8,7 +8,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 
 General documentation about Contiki-NG:
 * [Introduction to Contiki-NG Programming](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming)
-* [TODO ADD NEW MAKE COMMANDS The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
+* [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system)
 * [The Contiki-NG logging system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-logging-system)
 * [TODO The Contiki-NG timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
