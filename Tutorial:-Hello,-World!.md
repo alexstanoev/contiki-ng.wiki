@@ -10,7 +10,18 @@ make TARGET=native
 ./hello-world.native
 ```
 
-To run it on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
+You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
+
+    Contiki-3.x-3638-gc1a917a started with IPV6, RPL
+    Contiki started with address 1.2.3.4.5.6.7.8
+    Warning: failed to open tun device (you may be lacking permission). Running without network.
+    MAC nullmac NETWORK tun6
+    Tentative link-local IPv6 address fe80:0000:0000:0000:0302:0304:0506:0708
+    IPv6 addresses: fd00::302:304:506:708
+    fe80::302:304:506:708
+    Hello, world
+
+To run the same project on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
 
 ```shell
 make TARGET=zoul hello-world.upload login
@@ -23,14 +34,3 @@ To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above co
 ```shell
 make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
-
-The block below shows the output of the example when running in native mode. You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
-
-    Contiki-3.x-3638-gc1a917a started with IPV6, RPL
-    Contiki started with address 1.2.3.4.5.6.7.8
-    Warning: failed to open tun device (you may be lacking permission). Running without network.
-    MAC nullmac NETWORK tun6
-    Tentative link-local IPv6 address fe80:0000:0000:0000:0302:0304:0506:0708
-    IPv6 addresses: fd00::302:304:506:708
-    fe80::302:304:506:708
-    Hello, world
