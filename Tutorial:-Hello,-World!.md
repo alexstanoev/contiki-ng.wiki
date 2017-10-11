@@ -1,4 +1,4 @@
-A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, visit our [Contiki-NG Programming documentation](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming).
+A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, see [doc:programming].
 
 # Running the example
 
@@ -34,3 +34,5 @@ To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above co
 ```shell
 $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
+
+[doc:programming]: https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming
