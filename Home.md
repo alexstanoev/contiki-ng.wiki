@@ -6,7 +6,8 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 
 # Documentation
 
-## General documentation about Contiki-NG:
+## Programming Contiki-NG
+
 * [Introduction to Contiki-NG Programming](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming)
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system)
@@ -14,7 +15,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [TODO The Contiki-NG timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
 * We also provide API documentation, albeit partial, via [Doxygen](https://sics-iot.github.io/ngdoc/modules.html)
 
-## Key networking modules and services:
+## Key networking modules and services
 
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/sics-iot/contiki/wiki/Documentation:-6TiSCH-6top-sub-layer)
