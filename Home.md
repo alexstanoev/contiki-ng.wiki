@@ -42,7 +42,7 @@ The Contiki-NG platforms are documented below:
 * [Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
 * [IPv6 Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
 * [IPv6 Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
-* [TODO RPL](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
+* [RPL](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
 * [TODO RPL with border router](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
 * [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial:-6TiSCH)
 * [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial:-CoAP)
