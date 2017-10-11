@@ -36,4 +36,4 @@ The Contiki-NG build system is composed of a number of Makefiles. These are:
 * `Makefile.$(CPU)` (where `$(CPU)` is the name of the CPU/MCU): rules for the CPU architecture, located in the CPU architecture's subdirectory in `arch/cpu/`.
 * `Makefile.$(MODULE)` (where `$(MODULE)` is the name of a module in the `os` directory): optional, module-specific makefile rules.
 
-[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system
+[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
