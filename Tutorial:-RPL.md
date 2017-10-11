@@ -2,7 +2,7 @@ We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look
 
 Using the shell, set the node as border router with `rpl-set-root`:
 ```
-rpl-set-root 1
+> rpl-set-root 1
 Setting as DAG root with prefix fd00::/64
 ```
 
