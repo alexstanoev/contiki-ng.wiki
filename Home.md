@@ -41,7 +41,7 @@ The Contiki-NG platforms are documented below:
 * [Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
 * [TODO Timers and Events](https://github.com/sics-iot/contiki/wiki/Tutorial:-Timers-and-events)
 * [Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
-* [TODO Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
+* [IPv6 Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
 * [TODO IPv6 Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
 * [TODO RPL](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
 * [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial:-6TiSCH)
