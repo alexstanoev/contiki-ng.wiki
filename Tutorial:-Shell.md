@@ -34,14 +34,17 @@ Available commands:
 '> routes': Shows the route entries
 ```
 
-Try `ip-aadr`:
+Note that depending on your compile-time configuration, different commands might show. For instance, 6TiSCH will come with its own shell commands. With the `log` command, if you enable logging for some modules (see [tutorial:logging]), you will have the ability to change the log level at run-time on a per-module basis, with e.g. `>log rpl 2`.
+
+Try `ip-addr`:
 ```
 0012.4b00.0616.0fcc> ip-addr
 Node IPv6 addresses:
 -- fe80::212:4b00:616:fcc
 ```
 
-Awesome, our node already has an IPv6 address! This is a link-local (prefix `fe80`). We will get started with IPv6 communication in [tutorial:ipv6-ping].
+Awesome, our node already has an IPv6 address! This is a link-local address (prefix `fe80`), auto-configured from the node's MAC address through EUI-64. We will get started with IPv6 communication in [tutorial:ipv6-ping].
 
 [tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
+[tutorial:logging]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging
 [tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
