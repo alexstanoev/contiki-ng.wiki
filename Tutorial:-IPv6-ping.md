@@ -40,6 +40,13 @@ You may wonder how the node found out one another's MAC address.
 By default `UIP_ND6_AUTOFILL_NBR_CACHE` is enabled (try the make `viewconf` command, [doc:configuration]), which lets the node derive the MAC address from the EUI-64 contained in the IPv6 address.
 Contiki-NG enables this feature by default, but one can also run IPv6 Neighbor Discovery instead by enabling `UIP_ND6_SEND_NS"`.
 
+You can inspect a node's neighbor table at any time with the shell command `ip-nbr`:
+```
+> ip-nbr
+Node IPv6 neighbors:
+-- fe80::212:4b00:616:fc4 <-> 0012.4b00.0616.0fc4, router 0, state Reachable 
+```
+
 [doc:ipv6]: https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6
 [doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
 [tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
