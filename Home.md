@@ -20,7 +20,6 @@ More documentation of key modules and services:
 * [6TiSCH scheduler Orchestra](https://github.com/sics-iot/contiki/wiki/Documentation:-Orchestra)
 * [IPv6 networking stack](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6)
 * [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6-multicast)
-* [IP64: NAT64 implementation](https://github.com/sics-iot/contiki/wiki/Documentation:-IP64)
 * [TODO The RPL routing protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-RPL)
 * [TODO The CoAP applicatoin-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
 * [TODO IPv6-less networking with NullNet](https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet)
