@@ -8,7 +8,7 @@ RPL supports different directions of traffic:
 
 All upward routing handled by having each node on the path toward the root forwarding traffic through a preferred parent. Downward routing can be handled with two different types of modes: non-storing and storing mode. For non-storing mode, IPv6 source routing is employed, which means that nodes do not have to store routing tables for nodes below them in the DODAG. On the other hand, packets can get large if many hops are along the path, whose addresses would then need to be embedded in the source routing header. For storing node, routing tables are stored on each node, which can impose a significant memory footprint in large networks and be hard to maintain consistently, but there is on the other hand no need for potentially large source routing headers in the IPv6 packets.
 
-Contiki-NG provides two implementations of RPL: _RPL Classic_ and _RPL Lite_.
+Contiki-NG provides two implementations of RPL with different attributes: _RPL Classic_ and _RPL Lite_.
 
 # RPL Classic
 
