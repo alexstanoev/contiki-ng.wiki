@@ -6,7 +6,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 
 # Documentation
 
-General documentation about Contiki-NG:
+## General documentation about Contiki-NG:
 * [Introduction to Contiki-NG Programming](https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming)
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system)
@@ -14,7 +14,8 @@ General documentation about Contiki-NG:
 * [TODO The Contiki-NG timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
 * We also provide API documentation, albeit partial, via [Doxygen](https://sics-iot.github.io/ngdoc/modules.html)
 
-More documentation of key modules and services:
+## Key networking modules and services:
+
 * [TSCH and 6TiSCH](https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/sics-iot/contiki/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/sics-iot/contiki/wiki/Documentation:-Orchestra)
@@ -24,7 +25,12 @@ More documentation of key modules and services:
 * [TODO The CoAP applicatoin-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
 * [TODO IPv6-less networking with NullNet](https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet)
 
-The Contiki-NG platforms are documented below:
+## Storage systems
+* [TODO Coffee File System](https://github.com/sics-iot/contiki/wiki/Documentation:-Coffee)
+* [TODO Antelope database management system](https://github.com/sics-iot/contiki/wiki/Documentation:-Antelope)
+
+## The Contiki-NG platforms
+
 * [cc2538dk: TI cc2538 development kit](https://github.com/sics-iot/contiki/wiki/Platform-cc2538dk)
 * [cooja: Cooja native motes platform](https://github.com/sics-iot/contiki/wiki/Platform-cooja)
 * [jn516x: NXP jn516x series](https://github.com/sics-iot/contiki/wiki/Platform-jn516x)
