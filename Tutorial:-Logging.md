@@ -1,6 +1,6 @@
-Contiki-NG provides per-module, per-level logging, documented here: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-logging-system.
+Contiki-NG provides per-module, per-level logging, documented here: [doc:logging].
 
-First, we will customize the configuration of the `hello-world` example. As described in https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system, create a file called `project-conf.h` in the project directory. In this file, define a number of log levels, such as:
+First, we will customize the configuration of the `hello-world` example. As described in [doc:configuration], create a file called `project-conf.h` in the project directory. In this file, define a number of log levels, such as:
 ```
 #define LOG_CONF_LEVEL_IPV6                        LOG_LEVEL_DBG
 #define LOG_CONF_LEVEL_RPL                         LOG_LEVEL_DBG
@@ -10,7 +10,7 @@ First, we will customize the configuration of the `hello-world` example. As desc
 #define LOG_CONF_LEVEL_FRAMER                      LOG_LEVEL_DBG
 ```
 
-After compiling and logging in to the node (see https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!), you will get logs such as:
+After compiling and logging in to the node (see [tutorial:hello-world]), you will get logs such as:
 ```
 [INFO: RPL       ] sending a DIS to ff02::1a
 [INFO: ICMPv6    ] Sending ICMPv6 packet to ::, type 155, code 0, len 2
@@ -32,4 +32,9 @@ After compiling and logging in to the node (see https://github.com/sics-iot/cont
 
 This particular example shows the journey of an outgoing RPL DIS packet, down the stack. You can then edit your `project-conf.h` to set different log levels for each module (see `os/sys/log-conf.h` for a list of options).
 
-You will see in https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell that it is also possible to change the log level on-the-fly using the shell.
+You will see in [tutorial:shell] that it is also possible to change the log level on-the-fly using the shell.
+
+[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
+[doc:logging]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-logging-system
+[tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
+[tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
