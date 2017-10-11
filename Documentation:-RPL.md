@@ -6,7 +6,7 @@ Contiki-NG provides two implementations of RPL, an IPv6 routing protocol for los
 
 # RPL Classic
 
-RPL Classic is the continuation of the original Contiki's RPL implementation. This implementation started already in 2009, while the standard was still under development. Over the years, it has gotten a lot of functionality that has been added to the RPL RFC and related RFCs, such as support for multiple instances and DODAGs, storing and non-storing mode, multicasting, and more. Hence, at the price of supporting a lot of functionality from standards and Internet drafts, the implementation has become complex and thus has gotten a large ROM footprint.
+RPL Classic is the continuation of the original Contiki's RPL implementation: [ContikiRPL](http://www.diva-portal.org/smash/get/diva2:1042739/FULLTEXT01.pdf). This implementation was created as early as 2009, while the RPL standard was still under development. Over the years, it has gotten a lot of functionality that has been added to the RPL RFC and related RFCs, such as support for multiple instances and DODAGs, storing and non-storing mode, multicasting, and more. Hence, at the price of supporting a lot of functionality from standards and Internet drafts, the implementation has become complex and thus has gotten a large ROM footprint.
 
 # RPL Lite
 
