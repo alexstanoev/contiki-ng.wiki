@@ -1,4 +1,4 @@
-We will continue here from our `hello-world` example (see [tutorial:hello-world]) with shell enabled (see [tutorial:shell]). You will need two nodes. Compile the project and upload it to both nodes (either by not specifying `MOTES` at all, which will upload to all, or by listing both tty devices e.g. with `MOTES=/dev/ttyUSB0 /dev/ttyUSB1`).
+We will continue here from our `hello-world` example (see [tutorial:hello-world]) with shell enabled (see [tutorial:shell]). We will look at IPv6 communication (see [doc:ipv6]). You will need two nodes. Compile the project and upload it to both nodes (either by not specifying `MOTES` at all, which will upload to all, or by listing both tty devices e.g. with `MOTES=/dev/ttyUSB0 /dev/ttyUSB1`).
 
 Log in to one node (e.g. `make TARGET=zoul MOTES=/dev/ttyUSB0`) and get its link-local IPv6 address via the shell:
 ```
@@ -40,6 +40,7 @@ You may wonder how the node found out one another's MAC address.
 By default `UIP_ND6_AUTOFILL_NBR_CACHE` is enabled (try the make `viewconf` command, [doc:configuration]), which lets the node derive the MAC address from the EUI-64 contained in the IPv6 address.
 Contiki-NG enables this feature by default, but one can also run IPv6 Neighbor Discovery instead by enabling `UIP_ND6_SEND_NS"`.
 
+[doc:ipv6]: https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6
 [doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
 [tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
 [tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
