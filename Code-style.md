@@ -25,7 +25,7 @@ Below is an example .c files that complies with the Contiki-NG code style:
  * \file
  *         A brief description of what this file is.
  * \author
- *         Adam Dunkels <adam@dunkels.com>
+ *         <Author's name> <Author's e-mail address>
  *
  *         Every file that is part of a documented module has to have
  *         a \file block, else it will not show up in the Doxygen
