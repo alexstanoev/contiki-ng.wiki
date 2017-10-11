@@ -1,10 +1,14 @@
-Contiki-NG provides two implementations of RPL, an IPv6 routing protocol for lossy and low-power networks specified in [RFC 6550](https://tools.ietf.org/html/rfc6550). RPL builds and maintains a Destination-Oriented Directed Acyclic Graph (DODAG) topology that is originates at a designated RPL root node, which is typically also serving as a border router to the Internet. Routing information is disseminated through broadcast beacons aperiodically using [Trickle timers](https://tools.ietf.org/html/rfc6206). The topology is built according to a certain goal by an objective function, such as the Estimated Transmission Count (ETX). RPL supports different directions of traffic:
+RPL is an IPv6 routing protocol for lossy and low-power networks specified in [RFC 6550](https://tools.ietf.org/html/rfc6550), which is implemented in Contiki-NG's IPv6 network stack. RPL builds and maintains a Destination-Oriented Directed Acyclic Graph (DODAG) topology that is originates at a designated RPL root node, which is typically also serving as a border router to the Internet. Routing information is disseminated through broadcast beacons aperiodically using [Trickle timers](https://tools.ietf.org/html/rfc6206). The topology is built according to a certain goal by an objective function. Such a goal can be to minimize the Estimated Transmission Count (ETX) on the path from the node to the RPL root, as is done by one of our implementations of the [Minimum Rank with Hysteresis Objective Function (MRHOF)](https://tools.ietf.org/html/rfc6719). 
 
+
+RPL supports different directions of traffic:
 * Upward routing: from any node to a toward a root.
 * Downward routing: from the root to any node.
 * Any-to-any routing: where traffic flows between arbitrary pairs of nodes in the DODAG by routing upwards to their closest common ancestor in the DODAG, and then downward to the destination node.
 
 All upward routing handled by having each node on the path toward the root forwarding traffic through a preferred parent. Downward routing can be handled with two different types of modes: non-storing and storing mode. For non-storing mode, IPv6 source routing is employed, which means that nodes do not have to store routing tables for nodes below them in the DODAG. On the other hand, packets can get large if many hops are along the path, whose addresses would then need to be embedded in the source routing header. For storing node, routing tables are stored on each node, which can impose a significant memory footprint in large networks and be hard to maintain consistently, but there is on the other hand no need for potentially large source routing headers in the IPv6 packets.
+
+Contiki-NG provides two implementations of RPL: _RPL Classic_ and _RPL Lite_.
 
 # RPL Classic
 
