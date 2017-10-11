@@ -30,10 +30,10 @@ The following `make` target are provided:
 
 The Contiki-NG build system is composed of a number of Makefiles. These are:
 
-* `Makefile`: the project's makefile, located in the project directory.  This Makefile can define the `MODULES` variable, a list of modules that should be included. It can also configure the Contiki-NG networking stack (see https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system), as well as any other standard Makefile rules and flags.
+* `Makefile`: the project's makefile, located in the project directory.  This Makefile can define the `MODULES` variable, a list of modules that should be included. It can also configure the Contiki-NG networking stack (see [doc:configuration]), as well as any other standard Makefile rules and flags.
 * `Makefile.include`: the system-wide makefile, located in the root of the source tree. When make is run, `Makefile.include` includes the `Makefile.$(TARGET)` as well as all makefiles for the modules in the `MODULES` list (which is specified by the project's Makefile).
 * `Makefile.$(TARGET)` (where `$(TARGET)` is the name of the platform): rules for the specific platform, located in the platform's subdirectory in `arch/platform`. It contains the list of C files (`CONTIKI_TARGET_SOURCEFILES`) that the platform adds to the Contiki-NG system. The `Makefile.$(TARGET)` also includes the `Makefile.$(CPU)` from the `arch/cpu/$(CPU)/` directory.
 * `Makefile.$(CPU)` (where `$(CPU)` is the name of the CPU/MCU): rules for the CPU architecture, located in the CPU architecture's subdirectory in `arch/cpu/`.
 * `Makefile.$(MODULE)` (where `$(MODULE)` is the name of a module in the `os` directory): optional, module-specific makefile rules.
 
-
+[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system
