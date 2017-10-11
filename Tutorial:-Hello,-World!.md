@@ -27,7 +27,7 @@ To run the same project on an IoT device such as the Zolertia RE-Mote, you can i
 $ make TARGET=zoul hello-world.upload login
 ```
 
-This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port.
+This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`).
 
 To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
