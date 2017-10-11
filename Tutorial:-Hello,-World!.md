@@ -5,9 +5,9 @@ A number of example applications for Contiki-NG are provided under `examples` in
 Type the following commands in a shell to run the example in native mode, i.e., directly in on your workstation.
 
 ```shell
-cd examples/hello-world
-make TARGET=native
-./hello-world.native
+$ cd examples/hello-world
+$ make TARGET=native
+$ ./hello-world.native
 ```
 
 You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
@@ -24,7 +24,7 @@ You first see the Contiki-NG boot messages and then a line with the string "Hell
 To run the same project on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
 
 ```shell
-make TARGET=zoul hello-world.upload login
+$ make TARGET=zoul hello-world.upload login
 ```
 
 This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port.
@@ -32,5 +32,5 @@ This will first program the IoT device with the compiled system firmware, and th
 To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
 ```shell
-make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
+$ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
