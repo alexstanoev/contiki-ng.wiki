@@ -18,7 +18,6 @@ uses of a file system. The table below lists the available functions, which are 
 |`int cfs_write(int fd, const void *buf, unsigned int len)`         | Write data to an open file.         |
 |`cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence)`   | Move to a position in an open file. |
 |`int cfs_remove(const char *name)`                                 | Remove a file.                      |
----
 |`int cfs_opendir(struct cfs_dir *dirp, const char *name)`          | Open a directory.                   |
 |`int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent)` | Read a directory entry.             |
 |`void cfs_closedir(struct cfs_dir *dirp)`                          | Close an open directory.            |
@@ -154,7 +153,6 @@ The Coffee implementation in `os/storage/cfs/cfs-coffee.c` is purely implementat
 |COFFEE_WRITE(buf, size, offset) | A platform-defined write function.                         |
 |COFFEE_READ(buf, size, offset)  | A platform-defined read function.                          |
 |COFFEE_ERASE(sector)            | A platform-defined erase function.                         |
-|--------------------------------|------------------------------------------------------------|
 |COFFEE_SECTOR_SIZE              | The logical sector size.                                   |
 |COFFEE_PAGE_SIZE                | The logical page size.                                     |
 |COFFEE_START                    | The start offset of the file system.                       |
