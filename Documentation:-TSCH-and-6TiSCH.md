@@ -12,7 +12,7 @@ It was developped by:
 * Atis Elsts, Univ. Bristol, atis.elsts@bristol.ac.uk, github user: [atiselsts](https://github.com/atiselsts)
 
 This implementation is presented in depth and evaluated in our paper: [*TSCH and 6TiSCH for Contiki: Challenges, Design and Evaluation*](http://www.simonduquennoy.net/papers/duquennoy17tsch.pdf), IEEE DCOSS'17.
-The scheduler Orchestra is detailled in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
+The scheduler Orchestra is detailed in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
 
 More documentation on:
 * [Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
@@ -129,7 +129,7 @@ Finally, one can also implement his own scheduler, centralized or distributed, b
 
 # Porting TSCH to a new platform
 
-Porting TSCH to a new platform requires a few new features in the radio driver, a number of timing-related configuration paramters.
+Porting TSCH to a new platform requires a few new features in the radio driver, a number of timing-related configuration parameters.
 The easiest is probably to start from one of the existing port: `jn516x`, `sky`, `z1`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`.
 
 ## Radio features required for TSCH
@@ -162,7 +162,7 @@ too slow for the default 10ms timeslots.
 
 # Per-slot logging
 
-When setting the log level to `LOG_LEVEL_DBG`, or simply by directly enabling `TSCH_LOG_PER_SLOT`, one can get detailled logs. In fact, one (or two) line(s) for each slot in which a transmission (tx) or reception (rx) takes place. We detail the main types of logs here:
+When setting the log level to `LOG_LEVEL_DBG`, or simply by directly enabling `TSCH_LOG_PER_SLOT`, one can get detailed logs. In fact, one (or two) line(s) for each slot in which a transmission (tx) or reception (rx) takes place. We detail the main types of logs here:
 ```
 [INFO: TSCH-LOG  ] {asn-0.24c07 link-0-7-0-0 ch-20} bc-0-0 rx LL-0fcc->LL-NULL, len 35, seq 237, dr -1, edr 1
 ```
