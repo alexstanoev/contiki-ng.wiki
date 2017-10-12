@@ -28,19 +28,19 @@ uses of a file system. The table below lists the available functions, which are 
 
 Every open file is represented by a unique file descriptor. The file descriptor is of type `int` and is provided as an argument to all CFS functions that deal with a file.
 
-Files are opened by calling `cfs_open` with a filename and a set of flags as arguments. The flags are `CFS_READ`, `CFS_WRITE`, and `CFS_APPEND`. Multiple flags can be set by using the logical OR operator. `CFS_READ` specifies that the file should be opened for reading, whereas `CFS_WRITE` enables file writing. The `CFS_WRITE` flag causes different actions depending on whether `CFS_APPEND` is set. If `CFS_WRITE` is set, but `CFS_APPEND` is not set, the file is truncated to a size of 0. If both `CFS_WRITE` and `CFS_APPEND`, then the file is preserved and the file offset is set to point at the byte offset immediately after the end of the file. Setting `CFS_APPEND` implicitly means that `CFS_WRITE` is set. `cfs_open` returns -1 if the file could not be opened, or a value above or equal to 0 if the file was opened.
+Files are opened by calling `cfs_open()` with a filename and a set of flags as arguments. The flags are `CFS_READ`, `CFS_WRITE`, and `CFS_APPEND`. Multiple flags can be set by using the logical OR operator. `CFS_READ` specifies that the file should be opened for reading, whereas `CFS_WRITE` enables file writing. The `CFS_WRITE` flag causes different actions depending on whether `CFS_APPEND` is set. If `CFS_WRITE` is set, but `CFS_APPEND` is not set, the file is truncated to a size of 0. If both `CFS_WRITE` and `CFS_APPEND`, then the file is preserved and the file offset is set to point at the byte offset immediately after the end of the file. Setting `CFS_APPEND` implicitly means that `CFS_WRITE` is set. `cfs_open()` returns -1 if the file could not be opened, or a value above or equal to 0 if the file was opened.
 
-When an open file is no longer needed, the application should close it by using `cfs_close`. By closing a file, the file system can deallocate its internal resources held for the file, and possibly commit any cached data to permanent storage.
+When an open file is no longer needed, the application should close it by using `cfs_close()`. By closing a file, the file system can deallocate its internal resources held for the file, and possibly commit any cached data to permanent storage.
 
-Files can be removed in CFS-POSIX and Coffee by calling `cfs_remove`, which takes the name of the file as a parameter. `cfs_remove` returns 0 if the file was removed, or -1 if the file could not be removed or is nonexistent.
+Files can be removed in CFS-POSIX and Coffee by calling `cfs_remove()`, which takes the name of the file as a parameter. `cfs_remove()` returns 0 if the file was removed, or -1 if the file could not be removed or is nonexistent.
 
 ## Using Files
 
-After opening a file and thereby obtaining a file descriptor for it, the file can be used according to the flags that the were specified to `cfs_open`. `cfs_read` fills `buf` with at most `len` bytes, starting from the current position in the file that is stored in the file descriptor. It returns the amount of bytes read, or -1 if an error occurs.
+After opening a file and thereby obtaining a file descriptor for it, the file can be used according to the flags that the were specified to `cfs_open()`. `cfs_read()` fills `buf` with at most `len` bytes, starting from the current position in the file that is stored in the file descriptor. It returns the amount of bytes read, or -1 if an error occurs.
 
-`cfs_write` writes `len` bytes from the memory buffer `buf` into the file, starting from the current position in the file descriptor. The file must have been opened with the `CFS_WRITE` flag. It returns the amount of bytes written, or -1 if an error occurred.
+`cfs_write()` writes `len` bytes from the memory buffer `buf` into the file, starting from the current position in the file descriptor. The file must have been opened with the `CFS_WRITE` flag. It returns the amount of bytes written, or -1 if an error occurred.
 
-Note that neither `cfs_write` nor `cfs_read` are guaranteed to write and read the full amount of bytes requested in one call.
+Note that neither `cfs_write()` nor `cfs_read()` are guaranteed to write and read the full amount of bytes requested in one call.
 
 ```c
 int fd;
@@ -61,25 +61,9 @@ read back the message. Error checking is omitted for brevity.}
   \label{fig:part2:cfs:file-example}
 \end{example}
 
-\f{cfs\_seek} moves the current file position to the position determined
-by the combination of the \var{offset} and the \var{whence}.
-CFS\_SEEK\_SET tells \f{cfs\_seek} to compute the offset from the
-beginning of the file, i.e., as an absolute offset. CFS\_SEEK\_CUR
-specifies that the offset should be compute relative to the current
-position of the file position. Similarly, CFS\_SEEK\_END computes the
-offset in relation to the end of the file, and can be used to move
-beyond the end if the file system implementation allows it. Negative
-offset values are accepted by both CFS\_SEEK\_CUR and CFS\_SEEK\_END, if
-the program wishes to move the file position backwards from the base
-that is indicated by the \var{whence} parameter. \f{cfs\_seek} returns
-the new absolute file position upon success, or -1 if the file pointer
-could not be moved to the requested position.
+`cfs_seek()` moves the current file position to the position determined by the combination of the `offset` and the `whence`. `CFS_SEEK_SET` tells `cfs_seek()` to compute the offset from the beginning of the file, i.e., as an absolute offset. `CFS_SEEK_CUR` specifies that the offset should be compute relative to the current position of the file position. Similarly, `CFS_SEEK_END` computes the offset in relation to the end of the file, and can be used to move beyond the end if the file system implementation allows it. Negative offset values are accepted by both `CFS_SEEK_CUR` and `CFS_SEEK_END`, if the program wishes to move the file position backwards from the base that is indicated by the `whence` parameter. `cfs_seek()` returns the new absolute file position upon success, or -1 if the file pointer could not be moved to the requested position.
 
-Note that the length of the file can be retrieved by calling
-\f{cfs\_seek} with CFS\_SEEK\_END as the \var{whence} value, and 0 as the
-\var{offset}. The return value of \f{cfs\_seek} is the file length, or -1
-if the operation failed or is not supported. An immediate \f{cfs\_read}
-from the position will not return a positive value.
+Note that the length of the file can be retrieved by calling `cfs_seek()` with `CFS_SEEK_END` as the `whence` value, and 0 as the `offset`. The return value of `cfs_seek()` is the file length, or -1 if the operation failed or is not supported. An immediate `cfs_read()` from the position will not return a positive value.
 
 In Example~\ref{fig:part2:cfs:file-example} we show a simple example of
 how CFS can be used to write some data to a file and read the
@@ -87,24 +71,9 @@ written data after moving the file position to the start.
 
 ## Listing Directory Contents
 
-In the CFS implementations that support multiple files (e.g., CFS-POSIX
-and Coffee), programs can retrieve directory contents by using a combination
-of three functions. \f{cfs\_opendir} opens the directory \var{name} and
-fills in an opaque handle pointed to by \var{dirp}. The contents of this
-handle is unspecified and is only for use internally by CFS
-implementations. If \f{cfs\_opendir} fails to open the directory, for
-example if the CFS implementation does not support directories, the
-function returns -1. Upon a successful directory opening,
-\f{cfs\_opendir} return 0. A directory that has been opened must be
-closed after being used by calling \f{cfs\_closedir} with the \var{dirp}
-handle supplied as an argument.
+Applications can retrieve directory contents by using a combination of three functions. `cfs_opendir()` opens the directory `name` and fills in an opaque handle pointed to by `dirp`. The contents of this handle is unspecified and is only for use internally by Coffee. If `cfs_opendir()` fails to open the directory, the function returns -1. Upon a successful directory opening, `cfs_opendir()` return 0. A directory that has been opened must be closed after being used by calling `cfs_closedir()` with the `dirp` handle supplied as an argument.
 
-The directory contents can be read, one entry at a time, with the
-\f{cfs\_readdir} function. \f{cfs\_readdir} takes two arguments, the
-directory handle \var{dirp} and a \var{dirent} object. \f{cfs\_readdir}
-requires that the \var{dirent} object is preallocated by the function
-caller. \var{dirent} is of type \dt{struct cfs\_dirent}, which is
-defined in Figure~\ref{fig:part2:cfs:struct-dirent}.
+The directory contents can be read, one entry at a time, with the `cfs_readdir()` function. `cfs_readdir()` takes two arguments, the directory handle `dirp` and a `dirent` object. `cfs_readdir()` requires that the `dirent` object is preallocated by the function caller. `dirent` is of type `struct cfs_dirent`, which is defined below. It simply contains the name and the size of the file.
 
 ```c
 struct cfs_dirent {
@@ -112,16 +81,8 @@ struct cfs_dirent {
   cfs_offset_t size;
 };
 ```
-\end{lstlisting}
-  \caption{The directory entry structure contains the filename and the size of the file.}
-  \label{fig:part2:cfs:struct-dirent}
-\end{figure}
 
-If a directory entry can be retrieved by \f{cfs\_readdir}, it
-writes the directory entry into the space pointed to by \var{dirent}
-and returns 0. If no more entries were found, \f{cfs\_readdir} returns
--1. In Example~\ref{fig:part2:cfs:dir-example}We show how the directory
-contents can be printed to standard output.
+If a directory entry can be retrieved by `cfs_readdir()`, it writes the directory entry into the space pointed to by `dirent` and returns 0. If no more entries were found, `cfs_readdir()` returns -1. In the following example, we show how the directory contents can be printed to standard output.
 
 ```c
 struct cfs_dir dir;
@@ -135,10 +96,6 @@ if(cfs_opendir(&dir, "/") == 0) {
   cfs_closedir(&dir);
 }
 ```
-\end{lstlisting}
-  \caption{Print the name and the size of each file in the root directory.}
-  \label{fig:part2:cfs:dir-example}
-\end{example}
 
 ## Coffee extensions of CFS
 
@@ -192,7 +149,7 @@ likely to match the page size of the storage device. Like
 \f{cfs\_coffee\_reserve}, \f{cfs\_coffee\_configure\_log} must be called
 before the file has been created.
 
-\subsection{Files}
+## Files
 
 As we mentioned, Coffee files have the physical layout of an extent,
 possibly coupled with a micro log. Each ordinary file consists of a
@@ -237,7 +194,7 @@ problem, we recommend that the program ensures that the last written
 byte is always non-null, or that the program appends the null values if
 it can determine that they are missing.
 
-\subsection{Garbage Collection}
+## Garbage Collection
 
 Removing a file from a Coffee file system is a two-step process with the
 first step being initiated by the external user, and the second step
@@ -259,7 +216,7 @@ remaining pages into isolated pages that belong to no file. The isolated
 pages are treated in the same way as obsolete pages when they are
 processed by the garbage collector.
 
-\subsection{The Root Directory}
+## The Root Directory
 
 Coffee has a flat directory structure that is obtained implicitly by
 scanning for the ordinary file extents. When calling \f{cfs\_opendir} on
@@ -270,7 +227,7 @@ jump over large spaces of free memory. The iterative process may take a
 longer time, however, if there are many small files--either allocated or
 marked as obsolete--in the file system.
 
-\subsection{Porting Coffee}
+## Porting Coffee
 
 The Coffee implementation in \file{core/cfs/cfs-coffee.c} is purely
 implementation-independent. It relies on a set of macro definitions to
