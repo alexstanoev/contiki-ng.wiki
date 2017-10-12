@@ -110,24 +110,27 @@ The function to use for tuning a micro log is called `cfs_coffee_configure_log()
 
 As we mentioned, Coffee files have the physical layout of an extent, possibly coupled with a micro log. Each ordinary file consists of a header and a data area, whereas each micro log file substitutes a log index table and a log entry table with the data area. Micro logs are handled transparently by Coffee so that programs are presented with the logical contents of a file directly through the `cfs_write()` and `cfs_read()` functions. All types of files in Coffee have a preset maximum size that is defined in a number of platform-defined pages.
 
-\begin{figure}[tb]
-\begin{center}
-\includegraphics[width=1\goldenfigurewidth]{part2/figures/coffee-structure.eps}
-\end{center}
-\caption{File descriptors contain temporary information that is relevant
-to their holders only. The file descriptors have a N:1 relation with
-file structures, which contain cached metadata for specific
-files.}
-\label{fig:part2:coffee:structure}
-\end{figure}
+When first opening a file after the system start, Coffee has to scan the storage device sequentially to find the right extent. Thus there is a slight warm-up delay for Coffee, but subsequent file openings will use a small internal cache of `struct file` objects, as shown in  the code listing below. File descriptors that point to the same file share a common `struct file` object, thereby ensuring consistency when the same file has been opened by multiple programs.
 
-When first opening a file after the system start, Coffee has to scan the
-storage device sequentially to find the right extent. Thus there is a
-slight warm-up delay for Coffee, but subsequent file openings will use a
-small internal cache of `struct file` objects, as shown in
-Figure~\ref{fig:part2:coffee:structure}. File descriptors that point to
-the same file share a common `struct file` object, thereby ensuring
-consistency when the same file has been opened by multiple programs.
+```c
+/* The structure of cached file objects. */
+struct file {
+  cfs_offset_t end;
+  coffee_page_t page;
+  coffee_page_t max_pages;
+  int16_t record_count;
+  uint8_t references;
+  uint8_t flags;
+};
+
+/* The file descriptor structure. */
+struct file_desc {
+  cfs_offset_t offset;
+  struct file *file;
+  uint8_t flags;
+  uint8_t io_flags;
+};
+```
 
 Another characteristic of Coffee that occurs when opening a file for the first time is that its end of file position must be found. Coffee does not store this data in the header, since the end of file position is often highly volatile, and flash devices do not allow repeated modifications in the same flash memory address. Coffee uses a brute force scan backwards from the end of the extent to find the first non-null byte. This induces a semantic consequence on files in which the last written byte was a 0: it will not be accounted for when reopening the file after a system start. Coffee will cache the end of file position in the `struct file` object though, which removes the problem in files that are cached and reopened. In order to avoid this problem, we recommend that the program ensures that the last written
 byte is always non-null, or that the program appends the null values if it can determine that they are missing.
