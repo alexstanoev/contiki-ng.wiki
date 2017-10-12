@@ -10,7 +10,7 @@ This will configure the system for TSCH, and if IPv6 and RPL is enabled (which i
 Compile and program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
 ```
 > tsch-set-coordinator 1
-Setting as TSCH coordinator
+Setting as TSCH coordinator (non-secured)
 ```
 
 The node will create a TSCH network and start advertising it through Enhanced Beacons (EBs). The other node should be scanning on all active channels. Once it receives an EB, it should join the network. Note that this can take a while, depending on the EB period (see `TSCH_EB_PERIOD` and `TSCH_MAX_EB_PERIOD`) and the channel hopping sequence (see `TSCH_DEFAULT_HOPPING_SEQUENCE` and `` TSCH_JOIN_HOPPING_SEQUENCE`). In the default settings, it can take up to a few minutes.
@@ -31,8 +31,34 @@ TSCH status:
 
 Nodes should now be able to ping one another, as in [tutorial:ipv6-ping].  You can enable TSCH logs from the shell to find out more about how TSCH operates. When setting the log level to the maximum (`LOG_LEVEL_DBG`, or `4`), TSCH will output detailed per-log slots. These come from the `tsch-log.[ch]` module, which saves key information in every slot and dumps it over serial as soon as it can do so without interfering with TSCH timings. From the shell, simply type `log mac 4`. To intepret the logs, read [doc:tsch-logs].
 
+## Enabling link-layer security
 
+Our implementation supports standard link-layer security as per IEEE 802.15.4-2015 and 6TiSCH minimal configuration. To include security support in the firmware, add the following to your `project-conf.h`:
+```
+#define LLSEC802154_CONF_ENABLED 1
+```
 
+When starting a node as coordinator via `tsch-set-coordinator`, use the second (optional) argument to enable/disable security:
+```
+> tsch-set-coordinator 1 1
+Setting as TSCH coordinator (secured)
+```
+
+After joining, try `tsch-status` and check that the PAN is secured:
+```
+> tsch-status
+TSCH status:
+-- Is coordinator: 0
+-- Is associated: 1
+-- PAN ID: 0xabcd
+-- Is PAN secured: 1
+-- Join priority: 1
+-- Time source: 0012.4b00.0616.0fcc
+-- Last synchronized: 5 seconds ago
+-- Drift w.r.t. coordinator: 0 ppm
+```
+
+With security enabled, all EBs are authenticated, and all data traffic is both encrypted and authenticated. To force a node to only join secure networks, set `TSCH_CONF_JOIN_SECURED_ONLY`.
 
 [doc:tsch]: https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH
 [doc:tsch-logs]: https://github.com/sics-iot/contiki/wiki/Documentation%3A-TSCH-and-6TiSCH/_edit#per-slot-logging
