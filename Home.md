@@ -23,7 +23,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [IPv6 networking stack](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6)
 * [(TODO: the page should say what works with rpl-classic/rpl-lite)IPv6 multicast](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-RPL)
-* [TODO The CoAP applicatoin-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
+* [TODO The CoAP application-layer protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-CoAP)
 * [TODO IPv6-less networking with NullNet](https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet)
 
 ## Storage systems
