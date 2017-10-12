@@ -29,18 +29,13 @@ TSCH status:
 -- Drift w.r.t. coordinator: 4 ppm
 ```
 
-Nodes should now be able to ping one another, as in [tutorial:ipv6-ping].  You can enable TSCH logs from the shell to find out more about how TSCH operates. When setting the log level to the maximum (`LOG_LEVEL_DBG`, or `4`), TSCH will output detailed per-log slots. These come from the `tsch-log.[ch]` module, which saves key information in every slot and dumps it over serial as soon as it can do so without interfering with TSCH timings. Try:
-```
-log mac 4
-```
-
-You will get many more logs, in fact, one or two line(s) for each active slot. To intepret the logs, red [doc:tsch-logs].
+Nodes should now be able to ping one another, as in [tutorial:ipv6-ping].  You can enable TSCH logs from the shell to find out more about how TSCH operates. When setting the log level to the maximum (`LOG_LEVEL_DBG`, or `4`), TSCH will output detailed per-log slots. These come from the `tsch-log.[ch]` module, which saves key information in every slot and dumps it over serial as soon as it can do so without interfering with TSCH timings. From the shell, simply type `log mac 4`. To intepret the logs, read [doc:tsch-logs].
 
 
 
 
 [doc:tsch]: https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH
-[doc-tsch-logs]: https://github.com/sics-iot/contiki/wiki/Documentation%3A-TSCH-and-6TiSCH/_edit#per-slot-logging
+[doc:tsch-logs]: https://github.com/sics-iot/contiki/wiki/Documentation%3A-TSCH-and-6TiSCH/_edit#per-slot-logging
 [tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
 [tutorial:logging]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging
 [tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
