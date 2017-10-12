@@ -1,6 +1,6 @@
-Coffee~\cite{tsiftes09enabling} is a minimalistic, yet fully functional file system that operates with the peculiar characteristics of flash memories and EEPROM. One of the design principles of Coffee is that its implementation size must be very small in order to be enabled by default in sensor devices running Contiki. To fulfill this goal, Coffee is designed to make the file structure simple by using extents, leading to a significantly reduced need for storing metadata in RAM.
+Coffee is a minimalistic, yet fully functional file system that operates with the peculiar characteristics of flash memories and EEPROM [[Tsiftes et al. '09](http://ieeexplore.ieee.org/abstract/document/5211918/)]. One of the design principles of Coffee is that its implementation size must be very small in order to be enabled by default in sensor devices running Contiki. To fulfill this goal, Coffee is designed to make the file structure simple by using extents, leading to a significantly reduced need for storing metadata in RAM.
 
-Flash memory make file modifications more complicated to handle than magnetic disks do. The common trait of flash memories is that bits can be toggled from 1 to 0, but not toggled back from 0 to 1 without doing an expensive erase operation on a large number of bits. To accommodate file modifications, Coffee introduces a file structure called a micro log. When file data is first about to be overwritten, Coffee creates a new invisible file that is linked to the original file. The invisible file is a small log structure within a regular file, belonging to the original file and containing the most recently written data in the logical file. Although this concept is similar to log structuring~\cite{rosenblum91lfs}, a popular technique in flash file systems, Coffee's micro logs differs from log structuring because it requires very little metadata in RAM, and allows optimization on a per-file basis. When the micro log eventually fills up, Coffee transparently merges the content of the original file and the micro log into a new file, and deletes the two former files.
+Flash memory make file modifications more complicated to handle than magnetic disks do. The common trait of flash memories is that bits can be toggled from 1 to 0, but not toggled back from 0 to 1 without doing an expensive erase operation on a large number of bits. To accommodate file modifications, Coffee introduces a file structure called a micro log. When file data is first about to be overwritten, Coffee creates a new invisible file that is linked to the original file. The invisible file is a small log structure within a regular file, belonging to the original file and containing the most recently written data in the logical file. Although this concept is similar to log structuring [[Rosenblum & Ousterhout '91](https://dl.acm.org/citation.cfm?id=121137)], a popular technique in flash file systems, Coffee's micro logs differs from log structuring because it requires very little metadata in RAM, and allows optimization on a per-file basis. When the micro log eventually fills up, Coffee transparently merges the content of the original file and the micro log into a new file, and deletes the two former files.
 
 Coffee can be programmed by using the CFS Programming Interface, along with some Coffee-specific extensions. We describe the details of the programming interface below, as well as explain some special characteristics of Coffee that programmers should take into account.
 
@@ -26,49 +26,21 @@ uses of a file system. The table below lists the available functions, which are 
 
 ## Opening and Closing Files
 
-Every open file is represented by a unique file descriptor. The file
-descriptor is of type \dt{int} and is provided as an argument to all
-CFS functions that deal with a file.
+Every open file is represented by a unique file descriptor. The file descriptor is of type `int` and is provided as an argument to all CFS functions that deal with a file.
 
-Files are opened by calling \f{cfs\_open} with a filename and a set of
-flags as arguments. The flags are CFS\_READ, CFS\_WRITE, and CFS\_APPEND.
-Multiple flags can be set by using the logical OR operator. CFS\_READ
-specifies that the file should be opened for reading, whereas CFS\_WRITE
-enables file writing. The CFS\_WRITE flag causes different actions
-depending on whether CFS\_APPEND is set. If CFS\_WRITE is set, but
-CFS\_APPEND is not set, the file is truncated to a size of 0. If both
-CFS\_WRITE and CFS\_APPEND, then the file is preserved and the file
-offset is set to point at the byte offset immediately after the end of
-the file. Setting CFS\_APPEND implicitly means that CFS\_WRITE is set.
-\f{cfs\_open} returns -1 if the file could not be opened, or a value
-above or equal to 0 if the file was opened.
+Files are opened by calling `cfs_open` with a filename and a set of flags as arguments. The flags are `CFS_READ`, `CFS_WRITE`, and `CFS_APPEND`. Multiple flags can be set by using the logical OR operator. `CFS_READ` specifies that the file should be opened for reading, whereas `CFS_WRITE` enables file writing. The `CFS_WRITE` flag causes different actions depending on whether `CFS_APPEND` is set. If `CFS_WRITE` is set, but `CFS_APPEND` is not set, the file is truncated to a size of 0. If both `CFS_WRITE` and `CFS_APPEND`, then the file is preserved and the file offset is set to point at the byte offset immediately after the end of the file. Setting `CFS_APPEND` implicitly means that `CFS_WRITE` is set. `cfs_open` returns -1 if the file could not be opened, or a value above or equal to 0 if the file was opened.
 
-When an open file is no longer needed, the application should close it
-by using \f{cfs\_close}. By closing a file, the file system can
-deallocate its internal resources held for the file, and possibly commit
-any cached data to permanent storage.
+When an open file is no longer needed, the application should close it by using `cfs_close`. By closing a file, the file system can deallocate its internal resources held for the file, and possibly commit any cached data to permanent storage.
 
-Files can be removed in CFS-POSIX and Coffee by calling \f{cfs\_remove},
-which takes the name of the file as a parameter. \f{cfs\_remove} returns
-0 if the file was removed, or -1 if the file could not be removed or is
-nonexistent.
+Files can be removed in CFS-POSIX and Coffee by calling `cfs_remove`, which takes the name of the file as a parameter. `cfs_remove` returns 0 if the file was removed, or -1 if the file could not be removed or is nonexistent.
 
 ## Using Files
 
-After opening a file and thereby obtaining a file descriptor for it, the
-file can be used according to the flags that the were specified to
-\f{cfs\_open}. \f{cfs\_read} fills \var{buf} with at most \var{len}
-bytes, starting from the current position in the file that is stored in
-the file descriptor. It returns the amount of bytes read, or -1 if
-an error occurs.
+After opening a file and thereby obtaining a file descriptor for it, the file can be used according to the flags that the were specified to `cfs_open`. `cfs_read` fills `buf` with at most `len` bytes, starting from the current position in the file that is stored in the file descriptor. It returns the amount of bytes read, or -1 if an error occurs.
 
-\f{cfs\_write} writes \var{len} bytes from the memory buffer \var{buf}
-into the file, starting from the current position in the file descriptor.
-The file must have been opened with the CFS\_WRITE flag. It returns the
-amount of bytes written, or -1 if an error occurred.
+`cfs_write` writes `len` bytes from the memory buffer `buf` into the file, starting from the current position in the file descriptor. The file must have been opened with the `CFS_WRITE` flag. It returns the amount of bytes written, or -1 if an error occurred.
 
-Note that neither \f{cfs\_write} nor \f{cfs\_read} are guaranteed to
-write and read the full amount of bytes requested in one call.
+Note that neither `cfs_write` nor `cfs_read` are guaranteed to write and read the full amount of bytes requested in one call.
 
 ```c
 int fd;
