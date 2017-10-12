@@ -94,13 +94,13 @@ if(cfs_opendir(&dir, "/") == 0) {
 Coffee extends the CFS API with three functions that are shown below. These functions are declared in
 `os/storage/cfs/cfs-coffee.h`.
 
-|Function                                                                                  | Purpose                 |
-|------------------------------------------------------------------------------------------|-------------------------|
-int cfs_coffee_configure_log(const char *file, unsigned log_size, unsigned log_entry_size) | Configure a micro log file. |
-int cfs_coffee_format(void)                                                                | Format the storage area assigned to Coffee. |
-int cfs_coffee_reserve(const char *name, cfs\_offset\_t size)                              | Reserve space for a file. |
+|Function                                                              | Purpose                                     |
+|----------------------------------------------------------------------|---------------------------------------------|
+|`int cfs_coffee_configure_log(const char *file, unsigned log_size, unsigned log_entry_size)` | Configure a micro log file. |
+|`int cfs_coffee_format(void)`                                         | Format the storage area assigned to Coffee. |
+|`int cfs_coffee_reserve(const char *name, cfs_offset_t size)`         | Reserve space for a file.                   |
 
-`cfs_coffee_format` must be called before using Coffee for the first time on a storage device. When the storage device is a flash memory, this operation is likely to run for several seconds because all sectors must be erased. The function returns 0 if it is successful, or -1 if it fails. The most plausible reason for failing is that Coffee is configured incorrectly.
+`cfs_coffee_format()` must be called before using Coffee for the first time on a storage device. When the storage device is a flash memory, this operation is likely to run for several seconds because all sectors must be erased. The function returns 0 if it is successful, or -1 if it fails. The most plausible reason for failing is that Coffee is configured incorrectly.
 
 `cfs_coffee_reserve()` preallocates an extent of the specified size. This function is not necessary for using Coffee, but it optimizes Coffee's handling of the file if the file size is known beforehand. If `cfs_coffee_reserve()` is not called before opening a file for the first time with `CFS_WRITE` set, Coffee creates an extent with a default size that is device dependent. The function returns 0 if it successfully allocated an extent, or -1 if it failed to do so.
 
