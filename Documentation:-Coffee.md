@@ -10,19 +10,18 @@ Applications access file systems by using the Contiki File System (CFS) API. Eac
 uses of a file system. The table below lists the available functions, which are declared in `os/storage/cfs/cfs.h`.
 
 
-| Function                                                        | Purpose                             |
-|---------------------------------------------------------------- |-------------------------------------|
-|int cfs_open(const char *name, int flags)                        | Open a file.                        |
-|void cfs_close(int fd)                                           | Close an open file.                 |
-|int cfs_read(int fd, void *buf, unsigned int len)                | Read data from an open file.        |
-|int cfs_write(int fd, const void *buf, unsigned int len)         | Write data to an open file.         |
-|cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence)   | Move to a position in an open file. |
-|int cfs_remove(const char *name)                                 | Remove a file.                      |
-|-----------------------------------------------------------------|-------------------------------------|
-|int cfs_opendir(struct cfs\_dir *dirp, const char *name)         | Open a directory.                   |
-|int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent) | Read a directory entry.             |
-|void cfs_closedir(struct cfs_dir *dirp)                          | Close an open directory.            |
-|-----------------------------------------------------------------|-------------------------------------|
+| Function                                                          | Purpose                             |
+|------------------------------------------------------------------ |-------------------------------------|
+|`int cfs_open(const char *name, int flags)`                        | Open a file.                        |
+|`void cfs_close(int fd)`                                           | Close an open file.                 |
+|`int cfs_read(int fd, void *buf, unsigned int len)`                | Read data from an open file.        |
+|`int cfs_write(int fd, const void *buf, unsigned int len)`         | Write data to an open file.         |
+|`cfs_offset_t cfs_seek(int fd, cfs_offset_t offset, int whence)`   | Move to a position in an open file. |
+|`int cfs_remove(const char *name)`                                 | Remove a file.                      |
+|-------------------------------------------------------------------|-------------------------------------|
+|`int cfs_opendir(struct cfs_dir *dirp, const char *name)`          | Open a directory.                   |
+|`int cfs_readdir(struct cfs_dir *dirp, struct cfs_dirent *dirent)` | Read a directory entry.             |
+|`void cfs_closedir(struct cfs_dir *dirp)`                          | Close an open directory.            |
 
 ## Opening and Closing Files
 
