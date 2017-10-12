@@ -50,7 +50,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [NG shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
 * [IPv6 ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
 * [RPL basics](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
-* [TODO RPL with border router](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
+* [TODO RPL with border router](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router)
 * [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial:-6TiSCH)
 * [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial:-CoAP)
 * [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Cooja)
