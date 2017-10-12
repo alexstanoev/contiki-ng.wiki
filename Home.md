@@ -27,7 +27,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [TODO IPv6-less networking with NullNet](https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet)
 
 ## Storage systems
-* [TODO Coffee File System](https://github.com/sics-iot/contiki/wiki/Documentation:-Coffee)
+* [Coffee File System](https://github.com/sics-iot/contiki/wiki/Documentation:-Coffee)
 * [TODO Antelope database management system](https://github.com/sics-iot/contiki/wiki/Documentation:-Antelope)
 
 ## The Contiki-NG platforms
