@@ -175,7 +175,7 @@ When setting the log level to `LOG_LEVEL_DBG`, or simply by directly enabling `T
 
 All TSCH logs are prefixed by information within `{}`. First comes the ASN (Absolute Slot Number). Then some information about the TSCH link: slotframe handle, slotframe length, time offset, channel offset. Last comes the physical channel (here, 20).
 
-What follows is specific to slots where a reception (rx) happen: `bc/uc` stands for broadcast/unicast. The next bit indicates if this was a data packet or an EB. The next bit indicates if the packet was secured or not. Then comes 'rx' to indicate a reception. Then come, in a compact form, the source and destination addresses for this packet. Then follow the length of the packet and its MAC sequence number. Finally, `dr` indicates the drift correction that was applied when receiving, in rtimer ticks, and `edr` is the opposite of `dr`.
+What follows is specific to slots where a reception (rx) happen: `bc/uc` stands for broadcast/unicast. The next bit indicates if this was a data packet or an EB. The next integer indicates the security level (0 means no security). Then comes 'rx' to indicate a reception. Then come, in a compact form, the source and destination addresses for this packet. Then follow the length of the packet and its MAC sequence number. Finally, `dr` indicates the drift correction that was applied when receiving, in rtimer ticks, and `edr` is the opposite of `dr`.
 
 Let's look at a transmission:
 ```
