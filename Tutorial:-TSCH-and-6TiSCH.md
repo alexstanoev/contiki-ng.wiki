@@ -31,6 +31,8 @@ TSCH status:
 
 Nodes should now be able to ping one another, as in [tutorial:ipv6-ping].  You can enable TSCH logs from the shell to find out more about how TSCH operates. When setting the log level to the maximum (`LOG_LEVEL_DBG`, or `4`), TSCH will output detailed per-log slots. These come from the `tsch-log.[ch]` module, which saves key information in every slot and dumps it over serial as soon as it can do so without interfering with TSCH timings. From the shell, simply type `log mac 4`. To intepret the logs, read [doc:tsch-logs].
 
+You can run TSCH transparently with RPL ([tutorial:rpl] and [tutotiral:rpl-border-router]). Note than whenever a node is set as RPL root, it will automatically become a TSCH coordinator.
+
 ## Enabling link-layer security
 
 Our implementation supports standard link-layer security as per IEEE 802.15.4-2015 and 6TiSCH minimal configuration. To include security support in the firmware, add the following to your `project-conf.h`:
@@ -65,3 +67,5 @@ With security enabled, all EBs are authenticated, and all data traffic is both e
 [tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
 [tutorial:logging]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging
 [tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
+[tutorial:rpl]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL
+[tutotiral:rpl-border-router]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router
