@@ -45,11 +45,11 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 # Tutorials
 
 * [Hello, World!](https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!)
-* [TODO Timers and Events](https://github.com/sics-iot/contiki/wiki/Tutorial:-Timers-and-events)
+* [TODO timers and events](https://github.com/sics-iot/contiki/wiki/Tutorial:-Timers-and-events)
 * [Logging](https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging)
-* [IPv6 Shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
-* [IPv6 Ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
-* [RPL](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
+* [NG shell](https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell)
+* [IPv6 ping](https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping)
+* [RPL basics](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
 * [TODO RPL with border router](https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL)
 * [TODO 6TiSCH](https://github.com/sics-iot/contiki/wiki/Tutorial:-6TiSCH)
 * [TODO CoAP](https://github.com/sics-iot/contiki/wiki/Tutorial:-CoAP)
