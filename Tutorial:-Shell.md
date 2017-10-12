@@ -1,15 +1,8 @@
 Contiki-NG provides a shell that enables interactive IPv6 host inspection and maintenance. 
 
-To enable the shell in your project, first add it to the module list in your Makefile:
+To enable the shell in your project, simply add it to the module list in your Makefile:
 ```
 MODULES += os/services/shell
-```
-
-Then, in your process, make sure the shell is initialized:
-```
-#include "serial-shell.h"
-...
-serial_shell_init();
 ```
 
 Now compile the firmware, flash a node, and connect to its serial interface (see [tutorial:hello-world]). Press enter to get a prompt:
