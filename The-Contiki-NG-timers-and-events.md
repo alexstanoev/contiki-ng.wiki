@@ -12,26 +12,9 @@ The ctimer library provides callback timers and are used to schedule calls to ca
 
 The rtimer library provides scheduling of real-time tasks. The rtimer library pre-empt any running Contiki-NG process in order to let the real-time tasks execute at the scheduled time. The real-time tasks are used in time critical code such as MAC implementations, where the radio needs to be turned on or off at scheduled times without delay.
 
-## The Clock Module}
+## The Clock Module
 
-The clock module provides functions for handling system time.
-
-The API for the Contiki clock module is shown in
-Table~\ref{table:part2:timers:clock:api}. The function `clock_time()`
-returns the current system time in clock ticks. The number of clock
-ticks per second is platform dependent and is specified with the
-constant `CLOCK_SECOND`. The system time is specified as the
-platform dependent type `clock_time_t` and in most platforms
-this is a limited unsigned value which wraps around when getting to
-large. The clock module also provides a function `clock_seconds()`
-for getting the system time in seconds as an unsigned long and this
-time value can become much larger before it wraps after around 136 years
-on MSP430 based platforms). The system time starts from zero when the
-Contiki-NG system starts.
-
-The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
-
-The function `clock_init()` is called by the system during the boot-up procedure to initialize the clock module.
+The clock module provides functions for handling system time. The API for the clock module is shown in the following table.
 
 | Function                              | Purpose                                    |
 |---------------------------------------|--------------------------------------------|
@@ -41,6 +24,12 @@ The function `clock_init()` is called by the system during the boot-up procedure
 |`void clock_wait(int delay)`           | Delay the CPU for a number of clock ticks. |
 |`void clock_init(void)`                | Initialize the clock module.               |
 |`CLOCK_SECOND`                         | The number of ticks per second.            |
+
+The function `clock_time()` returns the current system time in clock ticks. The number of clock ticks per second is platform dependent and is specified with the constant `CLOCK_SECOND`. The system time is specified as the platform dependent type `clock_time_t` and in most platforms this is a limited unsigned value which wraps around when getting to large. The clock module also provides a function `clock_seconds()` for getting the system time in seconds as an unsigned long and this time value can become much larger before it wraps after around 136 years on MSP430 based platforms). The system time starts from zero when the Contiki-NG system starts.
+
+The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
+
+The function `clock_init()` is called by the system during the boot-up procedure to initialize the clock module.
 
 ### Porting the Clock Module
 
@@ -69,7 +58,7 @@ The function `timer_expired()` is used to determine if the timer has expired and
 The timer library can safely be used from interrupts. The following example shows how a timer can be used to detect timeouts in an interrupt.
 
 ```c
-#include ``sys/timer.h''
+#include "sys/timer.h"
 
 static struct timer rxtimer;
 
@@ -132,9 +121,8 @@ once per second.
 
 The etimer library can not safely be used from interrupts.
 
-\begin{example}[bt]
-  \begin{lstlisting}
-#include ``sys/etimer.h''
+```c
+#include "sys/etimer.h"
 
 PROCESS_THREAD(example_process, ev, data)
 {
@@ -152,83 +140,38 @@ PROCESS_THREAD(example_process, ev, data)
   }
   PROCESS_END();
 }
-  \end{lstlisting}
-  \caption{Setup an event timer to let a process execute once per second.}
-  \label{fig:part2:timers:etimer:setup-example}
-\end{example}
+```
 
-\subsection{Porting the Etimer Library}
+### Porting the Etimer Library
 
-The etimer library implementation in \file{core/sys/etimer.c} is
-platform independent but requires callback to \f{etimer\_request\_poll}
-for handling the event timers. This allows the etimer library to
-wakeup the system from low power mode when an event timer expires. The
-etimer library provides three functions for this:
+The etimer library implementation in `os/sys/etimer.c` is platform-independent, but requires a callback to `etimer_request_poll()` for handling the event timers. This allows the etimer library to wakeup the system from low power mode when an event timer expires. The etimer library provides three functions for this:
 
-\f{etimer\_pending} Check if there are any non-expired event timers.
+* `etimer_pending()` Check if there are any non-expired event timers.
+* `etimer_next_expiration_time()` Get the next event timer expiration time.
+* `etimer_request_poll()` Inform the etimer library that the system clock has changed and that an etimer might have expired. This function is safe to call from interrupts.
 
-\f{etimer\_next\_expiration\_time} Get the next event timer
-expiration time.
+The implementation of the clock module usually also handles the callbacks to the etimer library since the module already handles the system time. This can be implemented simply by calling `etimer_request_poll()` periodically, or by taking advantage of `etimer_next_expiration_time()` and only notify the etimer library when needed.
 
-\f{etimer\_request\_poll} Inform the etimer library that the
-system clock has changed and that an etimer might have expired. This
-function is safe to call from interrupts.
+## The Ctimer Library
 
-The implementation of the clock module usually also handles the
-callbacks to the etimer library since the module already handles
-the system time. This can be implemented simply by calling
-\f{etimer\_request\_poll} periodically, or by taking advantage of
-\f{etimer\_next\_expiration\_time} and only notify the etimer library
-when needed.
+The Contiki-NG ctimer library provides a timer mechanism that calls a specified function when a callback timer expires. The ctimer library use `clock_time()` in the clock module to get the current system time.
 
-\section{The Ctimer Library}
+The API for the Contiki ctimer library is shown below.
 
-The Contiki ctimer library provides a timer mechanism that calls a
-specified function when a callback timer expires. The ctimer library
-use \f{clock\_time} in the clock module to get the current system time.
+|Function                                | Purpose                                                                   |
+|----------------------------------------|---------------------------------------------------------------------------|
+|`void ctimer\_set(struct ctimer *t, clock_time_t interval, void (*callback)(void *), void *ptr)` | Start the timer. |
+|`void ctimer_reset(struct ctimer *t)`   | Restart the timer from the previous expire time.                          |
+|`void ctimer_restart(struct ctimer *t)` | Restart the timer from current time.                                      |
+|`void ctimer_stop(struct ctimer *t)`    | Stop the timer.                                                           |
+|`int ctimer_expired(struct ctimer *t)`  | Check if the timer has expired.                                           |
 
-The API for the Contiki ctimer library is shown in
-Table~\ref{table:part2:timers:ctimer:api} and is similar to the etimer
-library. The difference is that \f{ctimer\_set} takes a callback
-function pointer and a data pointer as arguments. When a ctimer
-expires, it will call the callback function with the data pointer as
-argument. Example~\ref{fig:part2:timers:ctimer:setup-example} shows a
-simple example how a ctimer can be used to schedule a callback to a
-function once per second.
+This API is similar to the etimer library, with the main difference being that `ctimer_set()` takes a callback function pointer and a data pointer as arguments. When a ctimer expires, it will call the callback function with the data pointer as argument.
 
-Note that although the callback timers are calling a specified
-callback function, the process context for the callback is set to the
-process used to schedule the ctimer. Do not assume any specific
-process context in the callback unless you are sure about how the
-callback timers are scheduled.
+The example below shows a how a ctimer can be used to schedule a callback to a function once per second.
 
-The ctimer library can not safely be used from interrupts.
-
-\begin{table}[tb]
-\label{table:part2:timers:ctimer:api}
-\topcaption{The Ctimer Library API}
-\small
-\begin{center}
-\begin{tabular}{|l|l|}
-\hline
-Function & Purpose \\
-\hline
-void ctimer\_set(struct ctimer *t, clock\_time\_t interval, & Start the
-timer. \\
-\hspace{2cm} void (*callback)(void *), void *ptr); & \\
-void ctimer\_reset(struct ctimer *t) & Restart the timer from the previous \\
-& expire time. \\
-void ctimer\_restart(struct ctimer *t) & Restart the timer from current time. \\
-void ctimer\_stop(struct ctimer *t) & Stop the timer. \\
-int ctimer\_expired(struct ctimer *t) & Check if the timer has expired. \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-\begin{example}[bt]
-  \begin{lstlisting}
-#include ``sys/ctimer.h''
+```c
+#include "sys/ctimer.h"
 static struct ctimer timer;
 
 static void
@@ -243,97 +186,47 @@ init(void)
 {
   ctimer_set(&timer, CLOCK_SECOND, callback, NULL);
 }
-  \end{lstlisting}
-  \caption{Setup a ctimer to call a function once per second.}
-  \label{fig:part2:timers:ctimer:setup-example}
-\end{example}
+```
 
-\subsection{Porting the Ctimer Library}
-The ctimer library is implemented using the etimer library and no
-further porting is needed.
+Note that although the callback timers are calling a specified callback function, the process context for the callback is set to the process used to schedule the ctimer. Do not assume any specific process context in the callback unless you are sure about how the callback timers are scheduled.
 
-\section{The Rtimer Library}
+The ctimer library can not safely be used from interrupts.
 
-The Contiki rtimer library provides scheduling and execution of
-real-time tasks (with predictable execution times). The rtimer library
-uses its own clock module for scheduling to allow higher clock
-resolution. The function \f{rtimer\_time} is used to get the current
-system time in ticks and \var{RTIMER\_SECOND} specifies the number of
-ticks per second.
+### Porting the Ctimer Library
 
-Unlike the other timer libraries in Contiki, the real-time tasks
-pre-empt normal execution for the task to execute immediately. This
-sets some constraints for what can be done in real-time tasks because
-most functions do not handle pre-emption. Interrupt-safe functions such
-as \f{process\_poll} are always safe to use in real-time tasks but
-anything that might conflict with normal execution must be
-synchronized.
+The ctimer library is implemented using the etimer library and no further porting is needed.
 
-There are two types of real-time tasks: hard and soft. The hard
-real-time tasks have priority over the soft that will be delayed when
-needed to allow the hard real-time tasks to execute on time.
+## The Rtimer Library
 
-A maximal execution time (duration) must be specified when scheduling
-real-time tasks. This is needed for the scheduler to determine when it
-is safe to schedule soft real-time tasks. A real-time task can use the
-function \f{rtimer\_last\_duration} to retrieve the execution time
-required when the task was executed last time.
+The Contiki rtimer library provides scheduling and execution of real-time tasks (with predictable execution times). The rtimer library uses its own clock module for scheduling to allow higher clock resolution. The function `rtimer_time()` is used to get the current system time in ticks and `RTIMER_SECOND` specifies the number of ticks per second.
 
-The API for the Contiki rtimer library is shown in
-Table~\ref{table:part2:timers:rtimer:api}. A real time task is always
-initialized by a call to the function \f{rtimer\_setup} which sets the
-type (hard or soft), callback function pointer, and data pointer. The
-rtimer can then be scheduled to expire after a specified time using
-\f{rtimer\_schedule}. After a rtimer has expired, it can also be
-rescheduled using \f{rtimer\_reschedule}. The difference between
-\f{rtimer\_reschedule} and \f{rtimer\_schedule} is that the former
-schedules the timer from previous expiration time while the latter
-schedules the timer from current time thus allowing time drift. Note
-that \f{rtimer\_reschedule} will fail if the next scheduled expire
-time has already passed due to a real time task being late and it is
-important to always check the return code. Once scheduled, real-time
-tasks can not be rescheduled until they have expired. When a rtimer
-expires, it calls a callback function with a pointer to the expired
-rtimer, a pre-set data pointer, and a status as arguments. The status
-is \var{RTIMER\_ONTIME} in the normal case and \var{RTIMER\_DELAYED}
-if the real-time task by some reason failed to execute on
-time. Example~\ref{fig:part2:timers:rtimer:setup-example} shows a
-simple example how a real-time task can be setup to execute four times
-per second.
+Unlike the other timer libraries in Contiki, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle pre-emption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
 
-The rtimer library can be safely used from interrupts.
+There are two types of real-time tasks: hard and soft. The hard real-time tasks have priority over the soft that will be delayed when needed to allow the hard real-time tasks to execute on time.
 
-Function & Purpose \\
-\hline
-void rtimer\_setup(struct rtimer *task, int type, & Setup the
-real-time task. \\
-\hspace{2cm} rtimer\_callback\_t func, void *ptr) & \\
-int rtimer\_schedule(struct rtimer *task, &
-Schedule the real-time task after the specified \\
-\hspace{2cm} rtimer\_clock\_t delay, & delay. \\
-\hspace{2cm} rtimer\_clock\_t duration) & \\
-int rtimer\_reschedule(struct rtimer *task, & Schedule the real-time
-task based on its current \\
-\hspace{2cm} rtimer\_clock\_t delta\_time, & time plus delta. \\
-\hspace{2cm} rtimer\_clock\_t duration) & \\
-rtimer\_schedule\_time(task) & Get the scheduled time for the
-real-time task \\
-& (or last scheduled time). \\
-rtimer\_last\_duration(task) & Get the task execution duration \\
-& for last execution. \\
-rtimer\_time() & Get the current time. \\
-RTIMER\_CLOCK\_LT(now,t0,t1) & Check if the time \var{t0} is less than the
-time \var{t1} with \\
-& respect to the current time \var{now}. \\
-RTIMER\_SECOND & The number of ticks per second. \\
-\hline
-void rtimer\_init(void) & Initialize the rtimer library. \\
-void rtimer\_run\_next(void) & Called by the rtimer scheduler \\
-& to run next real-time task. \\
+A maximal execution time (duration) must be specified when scheduling real-time tasks. This is needed for the scheduler to determine when it is safe to schedule soft real-time tasks. A real-time task can use the function `rtimer_last_duration()` to retrieve the execution time required when the task was executed last time.
 
-\begin{example}[bt]
-  \begin{lstlisting}
-#include ``sys/rtimer.h''
+The API for the Contiki rtimer library is shown in the following table.
+
+| Function | Purpose |
+|------------------------------------------------|-------------------------------------------------------------------------|
+|`void rtimer_set(struct rtimer *task, timer_clock_t time, rtimer_clock_t duration, rtimer_callback_t func, void *ptr)` | Setup a real-time task. |
+|`int rtimer_schedule(struct rtimer *task, rtimer\_clock\_t delay, rtimer\_clock\_t duration)` | Schedule the real-time task after the specified delay. |
+|`int rtimer_reschedule(struct rtimer *task, rtimer_clock_t delta_time, rtimer_clock_t duration)` | Schedule the real-time task based on its current time plus delta. |
+|`rtimer_schedule_time(task)`                    | Get the scheduled time for the real-time task (or last scheduled time). |
+|`rtimer_last_duration(task)`                    | Get the task execution duration for last execution. |
+|`rtimer_time()`                                 | Get the current time. |
+|`RTIMER_CLOCK_LT(now,t0,t1)`                    | Check if the time `t0` is less than the time `t1` with respect to the current time `now`. |
+|`RTIMER_SECOND`                                 | The number of ticks per second. |
+|`void rtimer_init(void)`                        | Initialize the rtimer library. |
+|`void rtimer_run_next(void)`                    | Called by the rtimer scheduler to run next real-time task.              |
+
+A real time task is always initialized by a call to the function `rtimer_set()`, which sets the type (hard or soft), callback function pointer, and data pointer. The rtimer can then be scheduled to expire after a specified time using `rtimer_schedule()`. After a rtimer has expired, it can also be rescheduled using `rtimer_reschedule()`. The difference between `rtimer_reschedule()` and `rtimer_schedule()` is that the former schedules the timer from previous expiration time while the latter schedules the timer from current time thus allowing time drift. Note that `rtimer_reschedule()` will fail if the next scheduled expire time has already passed due to a real time task being late and it is important to always check the return code. Once scheduled, real-time tasks can not be rescheduled until they have expired. When a rtimer expires, it calls a callback function with a pointer to the expired rtimer, a pre-set data pointer, and a status as arguments. The status is `RTIMER_ONTIME` in the normal case and `RTIMER_DELAYED` if the real-time task by some reason failed to execute on time.
+
+The following example shows how a real-time task can be setup to execute four times per second.
+
+```c
+#include "sys/rtimer.h"
 
 static struct rtimer task;
 
@@ -353,60 +246,21 @@ init(void)
   rtimer_setup(&task, RTIMER_HARD, callback, NULL);
   rtimer_schedule(&task, RTIMER_SECOND / 4, DURATION);
 }
-  \end{lstlisting}
-  \caption{Setup a real-time task to execute four times per second.}
-  \label{fig:part2:timers:rtimer:setup-example}
-\end{example}
+```
 
-\subsection{Porting the Rtimer Library}
+The rtimer library can be safely used from interrupts.
 
-The rtimer library implementation in \file{core/sys/rtimer.c} is
-platform independent and depends on the \file{rtimer-arch.c} to handle
-the platform dependent functionality such as scheduling. The following
-three functions need to be implemented when porting the rtimer
-library.
+### Porting the Rtimer Library
 
-\f{rtimer\_arch\_init} is called by the rtimer library to initialize
-the rtimer architecture code.
+The rtimer library implementation in `os/sys/rtimer.c` is platform-independent and depends on the `rtimer-arch.c` to handle
+the platform-dependent functionality such as scheduling. The following three functions need to be implemented when porting the rtimer library.
 
-\f{rtimer\_time} is used to get the current rtimer system time.
+| Function                                                                 | Purpose                                  |
+|--------------------------------------------------------------------------|------------------------------------------|
+|`void rtimer_arch_init(void)`                                             | Initialize the rtimer architecture code. |
+|`rtimer_clock_t rtimer_time()`                                            | Get the current time.                    |
+|`int rtimer_arch_schedule(rtimer_clock_t now, rtimer_clock_t wakeup_time) | Schedule a call to `rtimer_run_next()`.  |
 
-\f{rtimer\_arch\_schedule} is used to schedule a call to
-\f{rtimer\_run\_next} at a specific time. \f{rtimer\_arch\_schedule}
-takes two times as arguments, \var{now} and \var{wakeup\_time}, where
-the first is the start time of the schedule request and the latter is
-the requested time for the wakeup callback. Scheduling is only possible
-when the current time is between the start time and the wakeup time to
-ensure that the wakeup time has not already been passed
-\footnote{Two times are needed to separate short time intervals from
-  long time intervals on platforms where the times are represented as
-  unsigned values that wrap around when they become too large.}.
-\f{rtimer\_arch\_schedule} returns 0 if it was not possible to
-schedule the wakeup callback and 1 otherwise. The wakeup callback is
-normally implemented using an interrupt to ensure that
-\f{rtimer\_run\_next} is called at the requested time.
+`rtimer_arch_init()` is called by the rtimer library to initialize the rtimer architecture code, whereas `rtimer_time()` is used to get the current rtimer system time. `rtimer_arch_schedule()` is used to schedule a call to `rtimer_run_next()` at a specific time. `rtimer_arch_schedule()` takes two times as arguments, `now` and `wakeup_time`, where the first is the start time of the schedule request and the latter is the requested time for the wakeup callback. Scheduling is only possible when the current time is between the start time and the wakeup time to ensure that the wakeup time has not already been passed. Two times are needed to separate short time intervals from long time intervals on platforms where the times are represented as unsigned values that wrap around when they become too large. `rtimer_arch_schedule()` returns 0 if it was not possible to schedule the wakeup callback and 1 otherwise. The wakeup callback is normally implemented using an interrupt to ensure that `rtimer_run_next()` is called at the requested time.
 
-Besides these three functions, the rtimer architecture code needs to
-define \var{RTIMER\_ARCH\_SECOND} as the number of ticks per second
-and the data type \var{rtimer\_clock\_t} that is used for rtimer
-times. These are declared in the file \file{rtimer-arch.h}.
-
-\begin{table}[tb]
-\label{table:part2:timers:rtimer:porting}
-\topcaption{Platform dependent functions for the rtimer library}
-\small
-\begin{center}
-\begin{tabular}{|l|l|}
-\hline
-Function & Purpose \\
-\hline
-RTIMER\_ARCH\_SECOND & The number of ticks per second. \\
-void rtimer\_arch\_init(void) & Initialize the rtimer architecture code. \\
-rtimer\_clock\_t rtimer\_time() & Get the current time. \\
-int rtimer\_arch\_schedule(rtimer\_clock\_t now, & Schedule a call to
-\f{rtimer\_run\_next}. \\
-\hspace{2cm} rtimer\_clock\_t wakeup\_time) & \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
+Beside these three functions, the rtimer architecture code needs to define `RTIMER_ARCH_SECOND` as the number of ticks per second and the data type `rtimer_clock_t` that is used for rtimer times. These are declared in the file `rtimer-arch.h`.
