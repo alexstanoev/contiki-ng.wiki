@@ -1,141 +1,74 @@
 # Timers
 
-The Contiki-NG operating system provides a set of timer libraries that are used
-both by application programs and by Contiki-NG itself. The
-timer libraries contain functionality for checking if a time period
-has passed, waking up the system from low power mode at scheduled
-times, and real-time tasks scheduling. The timers are also used by
-applications to let the system work with other things or enter low
-power mode for a time period before resuming execution.
+The Contiki-NG operating system provides a set of timer libraries that are used both by application programs and by Contiki-NG itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling. The timers are also used by applications to let the system work with other things or enter low power mode for a time period before resuming execution.
 
-The clock module provides functionality to handle the system time and
-also to block the CPU for short time periods. The timer libraries are
-implemented with the functionality of the clock module as base.
+The clock module provides functionality to handle the system time and also to block the CPU for short time periods. The timer libraries are implemented with the functionality of the clock module as base.
 
-The timer and stimer libraries provides the simplest form of timers
-and are used to check if a time period has passed. The applications
-need to ask the timers if they have expired. The difference between
-these is the resolution of time: timers use system clock ticks while
-stimers use seconds to allow much longer time periods. Unlike the
-other timers, the timer and stimer libraries can be safely used from
-interrupts which makes them especially useful in low level drivers.
+The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed. The applications need to ask the timers if they have expired. The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.
 
-The etimer library provides event timers and are used to schedule
-events to Contiki processes after a period of time. They are used in
-Contiki processes to wait for a time period while the rest of the
-system can work or enter low power mode.
+The etimer library provides event timers and are used to schedule events to Contiki processes after a period of time. They are used in Contiki processes to wait for a time period while the rest of the system can work or enter low power mode.
 
-The ctimer library provides callback timers and are used to schedule
-calls to callback functions after a period of time. Like event timers,
-they are used to wait for some time while the rest of the system can
-work or enter low power mode. Since the callback timers call a
-function when a timer expires, they are especially useful in any code
-that do not have an explicit Contiki process such as protocol
-implementations. The callback timers are, among other things, used
-throughout the Rime protocol stack to handle communication timeouts.
+The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki process such as protocol implementations. The callback timers are, among other things, used throughout the Rime protocol stack to handle communication timeouts.
 
-The rtimer library provides scheduling of real-time tasks. The rtimer
-library pre-empt any running Contiki-NG process in order to let the
-real-time tasks execute at the scheduled time. The real-time tasks are
-used in time critical code such as MAC implementations, where the
-radio needs to be turned on or off at scheduled times without delay.
+The rtimer library provides scheduling of real-time tasks. The rtimer library pre-empt any running Contiki-NG process in order to let the real-time tasks execute at the scheduled time. The real-time tasks are used in time critical code such as MAC implementations, where the radio needs to be turned on or off at scheduled times without delay.
 
-\section{The Clock Module}
+## The Clock Module}
 
 The clock module provides functions for handling system time.
 
 The API for the Contiki clock module is shown in
-Table~\ref{table:part2:timers:clock:api}. The function \f{clock\_time}
+Table~\ref{table:part2:timers:clock:api}. The function `clock_time()`
 returns the current system time in clock ticks. The number of clock
 ticks per second is platform dependent and is specified with the
-constant \var{CLOCK\_SECOND}. The system time is specified as the
-platform dependent type \var{clock\_time\_t} and in most platforms
+constant `CLOCK_SECOND`. The system time is specified as the
+platform dependent type `clock_time_t` and in most platforms
 this is a limited unsigned value which wraps around when getting to
-large. The clock module also provides a function \f{clock\_seconds}
+large. The clock module also provides a function `clock_seconds()`
 for getting the system time in seconds as an unsigned long and this
-time value can become much larger before it wraps around (\~{}136 years
+time value can become much larger before it wraps after around 136 years
 on MSP430 based platforms). The system time starts from zero when the
-Contiki system starts.
+Contiki-NG system starts.
 
-%The function \f{clock\_fine} returns the fine resolution time within a
-%system clock tick. The function \f{clock\_fine\_max} returns the max
-%fine resolution time which is the time between two system clock ticks.
+The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
 
-The clock module provides two functions for blocking the CPU:
-\f{clock\_delay}, which blocks the CPU for a specified delay, and
-\f{clock\_wait}, which blocks the CPU for a specified number of
-clock ticks. These functions are normally only used in low-level
-drivers where it sometimes is necessary to wait a short time without
-giving up the control over the CPU.
+The function `clock_init()` is called by the system during the boot-up procedure to initialize the clock module.
 
-The function \f{clock\_init} is called by the system during the
-boot-up procedure to initialize the clock module.
+| Function                              | Purpose                                    |
+|---------------------------------------|--------------------------------------------|
+|`clock_time_t clock_time()`            | Get the system time.                       |
+|`unsigned long clock_seconds()`        | Get the system time in seconds.            |
+|`void clock_delay(unsigned int delay)` | Delay the CPU.                             |
+|`void clock_wait(int delay)`           | Delay the CPU for a number of clock ticks. |
+|`void clock_init(void)`                | Initialize the clock module.               |
+|`CLOCK_SECOND`                         | The number of ticks per second.            |
 
-Function & Purpose \\
-\hline
-clock\_time\_t clock\_time() & Get the system time. \\
-unsigned long clock\_seconds() & Get the system time in seconds. \\
-%int clock\_fine\_max() & Get the max fine resolution clock value. \\
-%unsigned short clock\_fine() & Get the fine resolution clock value. \\
-void clock\_delay(unsigned int delay) & Delay the CPU. \\
-void clock\_wait(int delay) & Delay the CPU for a number of clock ticks. \\
-void clock\_init(void) & Initialize the clock module. \\
-CLOCK\_SECOND & The number of ticks per second. \\
+### Porting the Clock Module
 
-%%\subsection{Porting the Clock Module}
+The clock module is platform dependent and is implemented in the file `clock.c`. Since the clock module handles the system time, the clock module implementation usually also handles the notifications to the etimer library when it is time to check for expired event timers.
 
-The clock module is platform dependent and is implemented in the file
-\file{clock.c}. Since the clock module handles the system time, the
-clock module implementation usually also handles the notifications to
-the etimer library when it is time to check for expired event timers.
+## The Timer Library
 
-\section{The Timer Library}
+The Contiki-NG timer library provides functions for setting, resetting and restarting timers, and for checking if a timer has expired. An application must "manually" check if its timers have expired; this is not done automatically.  The timer library use `clock_time()` in the clock module to get the current system time.
 
-The Contiki timer library provides functions for setting, resetting
-and restarting timers, and for checking if a timer has expired. An
-application must "manually" check if its timers have expired; this is
-not done automatically.  The timer library use \f{clock\_time} in the
-clock module to get the current system time.
+A timer is declared as a `struct timer` and all access to the timer is made by a pointer to the declared timer.
 
-A timer is declared as a \dt{struct timer} and all access to the timer is
-made by a pointer to the declared timer.
+The API for the Contiki timer library is shown in the following table.
 
-The API for the Contiki timer library is shown in
-Table~\ref{table:part2:timers:timer:api}. A timer is always
-initialized by a call to \f{timer\_set} which sets the timer to expire
-the specified delay from current time and also stores the time
-interval in the timer. \f{timer\_reset} can then be used to restart
-the timer from previous expire time and \f{timer\_restart} to restart
-the timer from current time. Both \f{timer\_reset} and
-\f{timer\_restart} uses the time interval set in the timer by the call
-to \f{timer\_set}. The difference between these functions is that
-\f{timer\_reset} set the timer to expire at exactly the same time
-interval while \f{timer\_restart} set the timer to expire some time
-interval from current time, thus allowing time drift.
+| Function                                                | Purpose                                          |
+|---------------------------------------------------------|--------------------------------------------------|
+|`void timer_set(struct timer *t, clock_time_t interval)` | Start the timer.                                 |
+|`void timer_reset(struct timer *t)`                      | Restart the timer from the previous expire time. |
+|`void timer_restart(struct timer *t)`                    | Restart the timer from current time.             |
+|`int timer_expired(struct timer *t)`                     | Check if the timer has expired.                  |
+|`clock_time_t timer_remaining(struct timer *t)`          | Get the time until the timer expires.            |
 
-The function \f{timer\_expired} is used to determine if the timer has
-expired and \f{timer\_remaining} to get an estimate of the remaining
-time until the timer expires. The return value of the latter function
-is undefined if the timer already has expired.
+A timer is always initialized by a call to `timer_set()` which sets the timer to expire the specified delay from current time and also stores the time interval in the timer. `timer_reset()` can then be used to restart the timer from previous expire time and `timer_restart()` to restart the timer from current time. Both `timer_reset()` and `timer_restart()` uses the time interval set in the timer by the call to `timer_set()`. The difference between these functions is that `timer_reset()` set the timer to expire at exactly the same time interval while `timer_restart()` set the timer to expire some time interval from current time, thus allowing time drift.
 
-The timer library can safely be used from
-interrupts. Example~\ref{example:part2:timers:timer:setup-example}
-shows a simple example how a timer can be used to detect timeouts in an
-interrupt.
+The function `timer_expired()` is used to determine if the timer has expired and `timer_remaining()` to get an estimate of the remaining time until the timer expires. The return value of the latter function is undefined if the timer already has expired.
 
-Function & Purpose \\
-\hline
-void timer\_set(struct timer *t, clock\_time\_t interval) & Start the
-timer. \\
-void timer\_reset(struct timer *t) & Restart the timer from the previous \\
-& expire time. \\
-void timer\_restart(struct timer *t) & Restart the timer from current time. \\
-int timer\_expired(struct timer *t) & Check if the timer has expired. \\
-clock\_time\_t timer\_remaining(struct timer *t) & Get the time
-until the timer expires. \\
+The timer library can safely be used from interrupts. The following example shows how a timer can be used to detect timeouts in an interrupt.
 
-\begin{example}[bt]
- \begin{lstlisting}
+```c
 #include ``sys/timer.h''
 
 static struct timer rxtimer;
@@ -154,109 +87,50 @@ uart1_rx_interrupt(void)
   timer_restart(&rxtimer);
   ...
 }
-  \end{lstlisting}
-  \caption{An example showing how a timer can be used to detect timeouts.}
-  \label{fig:part2:timers:timer:setup-example}
-\end{example}
+```
 
-\section{The Stimer Library}
+## The Stimer Library
 
-The Contiki stimer library provides a timer mechanism similar to the
-timer library but uses time values in seconds, allowing much longer
-expiration times. The stimer library use \f{clock\_seconds} in the
-clock module to get the current system time in seconds.
+The Contiki stimer library provides a timer mechanism similar to the timer library but uses time values in seconds, allowing much longer expiration times. The stimer library use `clock_seconds()` in the clock module to get the current system time in seconds.
 
-The API for the Contiki stimer library is shown in
-Table~\ref{table:part2:timers:stimer:api} and it is similar to the
-timer library. The difference is that times are specified as seconds
-instead of clock ticks.
+The API for the Contiki stimer library is shown below. It is similar to the timer library, but the difference is that times are specified as seconds instead of clock ticks. The stimer library can safely be used from interrupts.
 
-The stimer library can safely be used from interrupts.
+| Function                                                   | Purpose                                           |
+|------------------------------------------------------------|---------------------------------------------------|
+|`void stimer_set(struct stimer *t, unsigned long interval)` | Start the timer.                                  |
+|`void stimer_reset(struct stimer *t)`                       | Restart the stimer from the previous expire time. |
+|`void stimer_restart(struct stimer *t)`                     | Restart the stimer from current time.             |
+|`int stimer_expired(struct stimer *t)`                      | Check if the stimer has expired.                  |
+|`unsigned long stimer_remaining(struct stimer *t)`          | Get the time until the timer expires.             |
 
-\begin{table}[tb]
-\label{table:part2:timers:stimer:api}
-\topcaption{The Stimer Library API}
-\small
-\begin{center}
-\begin{tabular}{|l|l|}
-\hline
-Function & Purpose \\
-\hline
-void stimer\_set(struct stimer *t, unsigned long interval) & Start the
-timer. \\
-void stimer\_reset(struct stimer *t) & Restart the stimer from the previous \\
-& expire time. \\
-void stimer\_restart(struct stimer *t) & Restart the stimer from current time. \\
-int stimer\_expired(struct stimer *t) & Check if the stimer has expired. \\
-unsigned long stimer\_remaining(struct stimer *t) & Get the time
-until the timer expires. \\
-\hline
-\end{tabular}
-\end{center}
-\end{table}
+## The Etimer Library
 
-\section{The Etimer Library}
+The Contiki-NG etimer library provides a timer mechanism that generate timed events. An event timer will post the event `PROCESS_EVENT_TIMER` to the process that set the timer when the event timer expires. The etimer library use `clock_time` in the clock module to get the current system time.
 
-The Contiki etimer library provides a timer mechanism that generate
-timed events. An event timer will post the event \var{PROCESS\_EVENT\_TIMER}
-to the process that set the timer when the event timer expires. The
-etimer library use \f{clock\_time} in the clock module to get the
-current system time.
+An event timer is declared as a `struct etimer` and all access to the event timer is made by a pointer to the declared event timer.
 
-An event timer is declared as a \dt{struct etimer} and all access to
-the event timer is made by a pointer to the declared event timer.
+The API for the Contiki etimer library is shown in the following table.
 
-The API for the Contiki etimer library is shown in
-Table~\ref{table:part2:timers:etimer:api}. Like the previous
-timers, an event timer is always initialized by a call to
-\f{ctimer\_set} which sets the timer to expire the specified delay
-from current time. \f{ctimer\_reset} can then be used to restart
-the timer from previous expire time and \f{ctimer\_restart} to restart
-the timer from current time, both using the same time interval that
-was originally set by \f{ctimer\_set}. The difference between
-\f{ctimer\_reset} and \f{ctimer\_restart} is that the former schedules
-the timer from previous expiration time while the latter schedules the
-timer from current time thus allowing time drift. An event timer can
-be stopped by a call to \f{ctimer\_stop} which means it will be
-immediately expired without posting a timer event. \f{ctimer\_expired}
-is used to determine if the event timer has expired.
+| Function                                                  | Purpose                                                      |
+|-----------------------------------------------------------|--------------------------------------------------------------|
+|`void etimer_set(struct etimer *t, clock_time_t interval)` | Start the timer.                                             |
+|`void etimer_reset(struct etimer *t)`                      | Restart the timer from the previous expire time.             |
+|`void etimer_restart(struct etimer *t)`                    | Restart the timer from current time.                         |
+|`void etimer_stop(struct etimer *t)`                       | Stop the timer.                                              |
+|`int etimer_expired(struct etimer *t)`                     | Check if the timer has expired.                              |
+|`int etimer_pending()`                                     | Check if there are any non-expired event timers.             |
+|`clock_time_t etimer_next_expiration_time()`               | Get the next event timer expiration time.                    |
+|`void etimer_request_poll()`                               | Inform the etimer library that the system clock has changed. |
 
-Note that the timer event is sent to the Contiki process used
-to schedule the event timer. If an event timer should be scheduled
-from a callback function or another Contiki process,
-\f{PROCESS\_CONTEXT\_BEGIN} and \f{PROCESS\_CONTEXT\_END} can be used
-to temporary change the process context. See
-Chapter~\ref{chapter:process} for more information about process
-management.
-%% XXX When an already scheduled event timer is rescheduled, the
-%% Contiki process will not be changed and the time event is sent to
-%% the Contiki process that originally scheduled the event timer.
+Like the previous timers, an event timer is always initialized by a call to `etimer_set()` which sets the timer to expire the specified delay from current time. `etimer_reset()` can then be used to restart the timer from previous expire time and `etimer_restart()` to restart the timer from current time, both using the same time interval that was originally set by `etimer_set()`. The difference between etimer_reset()` and `etimer_restart()` is that the former schedules the timer from previous expiration time while the latter schedules the timer from current time thus allowing time drift. An event timer can be stopped by a call to `etimer_stop()`, which means that it will be immediately expired without posting a timer event. `etimer_expired()` is used to determine if the event timer has expired.
+
+Note that the timer event is sent to the Contiki process used to schedule the event timer. If an event timer should be scheduled from a callback function or another Contiki process, `PROCESS_CONTEXT_BEGIN()` and `PROCESS_CONTEXT_END()` can be used to temporary change the process context.
 
 Example\ref{fig:part2:timers:etimer:setup-example} shows a simple
 example how an etimer can be used to schedule a process to run
 once per second.
 
 The etimer library can not safely be used from interrupts.
-
-Function & Purpose \\
-\hline
-void etimer\_set(struct etimer *t, clock\_time\_t interval) & Start the
-timer. \\
-void etimer\_reset(struct etimer *t) & Restart the timer from the previous \\
-& expire time. \\
-void etimer\_restart(struct etimer *t) & Restart the timer from current time. \\
-void etimer\_stop(struct etimer *t) & Stop the timer. \\
-int etimer\_expired(struct etimer *t) & Check if the timer has expired. \\
-% clock\_time\_t etimer\_expiration\_time(struct etimer *t) & Get the
-% expiration time. \\
-% clock\_time\_t etimer\_start\_time(struct etimer *t) & Get the start time. \\
-\hline
-int etimer\_pending() & Check if there are any non-expired \\
-&  event timers. \\
-clock\_time\_t etimer\_next\_expiration\_time() & Get the next event timer
-expiration time. \\
-void etimer\_request\_poll() & Inform the etimer library that \\
-& the system clock has changed. \\
 
 \begin{example}[bt]
   \begin{lstlisting}
