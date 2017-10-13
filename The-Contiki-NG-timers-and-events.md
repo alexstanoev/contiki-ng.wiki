@@ -6,9 +6,9 @@ The clock module provides functionality to handle the system time and also to bl
 
 The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed. The applications need to ask the timers if they have expired. The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.
 
-The etimer library provides event timers and are used to schedule events to Contiki processes after a period of time. They are used in Contiki processes to wait for a time period while the rest of the system can work or enter low power mode.
+The etimer library provides event timers and are used to schedule events to Contiki-NG processes after a period of time. They are used in processes to wait for a time period while the rest of the system can work or enter low power mode.
 
-The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki process such as protocol implementations. The callback timers are, among other things, used throughout the Rime protocol stack to handle communication timeouts.
+The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki-NG process such as protocol implementations. The callback timers are, among other things, used throughout the Rime protocol stack to handle communication timeouts.
 
 The rtimer library provides scheduling of real-time tasks. The rtimer library pre-empt any running Contiki-NG process in order to let the real-time tasks execute at the scheduled time. The real-time tasks are used in time critical code such as MAC implementations, where the radio needs to be turned on or off at scheduled times without delay.
 
@@ -41,7 +41,7 @@ The Contiki-NG timer library provides functions for setting, resetting and resta
 
 A timer is declared as a `struct timer` and all access to the timer is made by a pointer to the declared timer.
 
-The API for the Contiki timer library is shown in the following table.
+The API for the Contiki-NG timer library is shown in the following table.
 
 | Function                                                | Purpose                                          |
 |---------------------------------------------------------|--------------------------------------------------|
@@ -55,7 +55,7 @@ A timer is always initialized by a call to `timer_set()` which sets the timer to
 
 The function `timer_expired()` is used to determine if the timer has expired and `timer_remaining()` to get an estimate of the remaining time until the timer expires. The return value of the latter function is undefined if the timer already has expired.
 
-The timer library can safely be used from interrupts. The following example shows how a timer can be used to detect timeouts in an interrupt.
+The following example shows how a timer can be used to detect timeouts in an interrupt.
 
 ```c
 #include "sys/timer.h"
@@ -78,11 +78,13 @@ uart1_rx_interrupt(void)
 }
 ```
 
+The timer library can safely be used from interrupts.
+
 ## The Stimer Library
 
-The Contiki stimer library provides a timer mechanism similar to the timer library but uses time values in seconds, allowing much longer expiration times. The stimer library use `clock_seconds()` in the clock module to get the current system time in seconds.
+The Contiki-NG stimer library provides a timer mechanism similar to the timer library but uses time values in seconds, allowing much longer expiration times. The stimer library use `clock_seconds()` in the clock module to get the current system time in seconds.
 
-The API for the Contiki stimer library is shown below. It is similar to the timer library, but the difference is that times are specified as seconds instead of clock ticks. The stimer library can safely be used from interrupts.
+The API for the stimer library is shown below. It is similar to the timer library, but the difference is that times are specified as seconds instead of clock ticks.
 
 | Function                                                   | Purpose                                           |
 |------------------------------------------------------------|---------------------------------------------------|
@@ -92,13 +94,15 @@ The API for the Contiki stimer library is shown below. It is similar to the time
 |`int stimer_expired(struct stimer *t)`                      | Check if the stimer has expired.                  |
 |`unsigned long stimer_remaining(struct stimer *t)`          | Get the time until the timer expires.             |
 
+The stimer library can safely be used from interrupts.
+
 ## The Etimer Library
 
 The Contiki-NG etimer library provides a timer mechanism that generate timed events. An event timer will post the event `PROCESS_EVENT_TIMER` to the process that set the timer when the event timer expires. The etimer library use `clock_time` in the clock module to get the current system time.
 
 An event timer is declared as a `struct etimer` and all access to the event timer is made by a pointer to the declared event timer.
 
-The API for the Contiki etimer library is shown in the following table.
+The API for the etimer library is shown in the following table.
 
 | Function                                                  | Purpose                                                      |
 |-----------------------------------------------------------|--------------------------------------------------------------|
@@ -113,13 +117,10 @@ The API for the Contiki etimer library is shown in the following table.
 
 Like the previous timers, an event timer is always initialized by a call to `etimer_set()` which sets the timer to expire the specified delay from current time. `etimer_reset()` can then be used to restart the timer from previous expire time and `etimer_restart()` to restart the timer from current time, both using the same time interval that was originally set by `etimer_set()`. The difference between etimer_reset()` and `etimer_restart()` is that the former schedules the timer from previous expiration time while the latter schedules the timer from current time thus allowing time drift. An event timer can be stopped by a call to `etimer_stop()`, which means that it will be immediately expired without posting a timer event. `etimer_expired()` is used to determine if the event timer has expired.
 
-Note that the timer event is sent to the Contiki process used to schedule the event timer. If an event timer should be scheduled from a callback function or another Contiki process, `PROCESS_CONTEXT_BEGIN()` and `PROCESS_CONTEXT_END()` can be used to temporary change the process context.
+Note that the timer event is sent to the Contiki-NG process used to schedule the event timer. If an event timer should be scheduled from a callback function or another process, `PROCESS_CONTEXT_BEGIN()` and `PROCESS_CONTEXT_END()` can be used to temporary change the process context.
 
-Example\ref{fig:part2:timers:etimer:setup-example} shows a simple
-example how an etimer can be used to schedule a process to run
+The following example shows how an etimer can be used to schedule a process to run
 once per second.
-
-The etimer library can not safely be used from interrupts.
 
 ```c
 #include "sys/etimer.h"
@@ -142,6 +143,8 @@ PROCESS_THREAD(example_process, ev, data)
 }
 ```
 
+The etimer library cannot safely be used from interrupts.
+
 ### Porting the Etimer Library
 
 The etimer library implementation in `os/sys/etimer.c` is platform-independent, but requires a callback to `etimer_request_poll()` for handling the event timers. This allows the etimer library to wakeup the system from low power mode when an event timer expires. The etimer library provides three functions for this:
@@ -156,7 +159,7 @@ The implementation of the clock module usually also handles the callbacks to the
 
 The Contiki-NG ctimer library provides a timer mechanism that calls a specified function when a callback timer expires. The ctimer library use `clock_time()` in the clock module to get the current system time.
 
-The API for the Contiki ctimer library is shown below.
+The API for the ctimer library is shown below.
 
 |Function                                | Purpose                                                                   |
 |----------------------------------------|---------------------------------------------------------------------------|
@@ -190,7 +193,7 @@ init(void)
 
 Note that although the callback timers are calling a specified callback function, the process context for the callback is set to the process used to schedule the ctimer. Do not assume any specific process context in the callback unless you are sure about how the callback timers are scheduled.
 
-The ctimer library can not safely be used from interrupts.
+The ctimer library cannot safely be used from interrupts.
 
 ### Porting the Ctimer Library
 
@@ -198,15 +201,15 @@ The ctimer library is implemented using the etimer library and no further portin
 
 ## The Rtimer Library
 
-The Contiki rtimer library provides scheduling and execution of real-time tasks (with predictable execution times). The rtimer library uses its own clock module for scheduling to allow higher clock resolution. The function `rtimer_time()` is used to get the current system time in ticks and `RTIMER_SECOND` specifies the number of ticks per second.
+The Contiki-NG rtimer library provides scheduling and execution of real-time tasks (with predictable execution times). The rtimer library uses its own clock module for scheduling to allow higher clock resolution. The function `rtimer_time()` is used to get the current system time in ticks and `RTIMER_SECOND` specifies the number of ticks per second.
 
-Unlike the other timer libraries in Contiki, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle pre-emption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
+Unlike the other timer libraries in Contiki-NG, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle pre-emption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
 
 There are two types of real-time tasks: hard and soft. The hard real-time tasks have priority over the soft that will be delayed when needed to allow the hard real-time tasks to execute on time.
 
 A maximal execution time (duration) must be specified when scheduling real-time tasks. This is needed for the scheduler to determine when it is safe to schedule soft real-time tasks. A real-time task can use the function `rtimer_last_duration()` to retrieve the execution time required when the task was executed last time.
 
-The API for the Contiki rtimer library is shown in the following table.
+The API for the rtimer library is shown in the following table.
 
 | Function | Purpose |
 |------------------------------------------------|-------------------------------------------------------------------------|
