@@ -163,7 +163,7 @@ The API for the ctimer library is shown below.
 
 |Function                                | Purpose                                                                   |
 |----------------------------------------|---------------------------------------------------------------------------|
-|`void ctimer\_set(struct ctimer *t, clock_time_t interval, void (*callback)(void *), void *ptr)` | Start the timer. |
+|`void ctimer_set(struct ctimer *t, clock_time_t interval, void (*callback)(void *), void *ptr)` | Start the timer. |
 |`void ctimer_reset(struct ctimer *t)`   | Restart the timer from the previous expire time.                          |
 |`void ctimer_restart(struct ctimer *t)` | Restart the timer from current time.                                      |
 |`void ctimer_stop(struct ctimer *t)`    | Stop the timer.                                                           |
@@ -214,7 +214,7 @@ The API for the rtimer library is shown in the following table.
 | Function | Purpose |
 |------------------------------------------------|-------------------------------------------------------------------------|
 |`void rtimer_set(struct rtimer *task, timer_clock_t time, rtimer_clock_t duration, rtimer_callback_t func, void *ptr)` | Setup a real-time task. |
-|`int rtimer_schedule(struct rtimer *task, rtimer\_clock\_t delay, rtimer\_clock\_t duration)` | Schedule the real-time task after the specified delay. |
+|`int rtimer_schedule(struct rtimer *task, rtimer_clock_t delay, rtimer_clock_t duration)` | Schedule the real-time task after the specified delay. |
 |`int rtimer_reschedule(struct rtimer *task, rtimer_clock_t delta_time, rtimer_clock_t duration)` | Schedule the real-time task based on its current time plus delta. |
 |`rtimer_schedule_time(task)`                    | Get the scheduled time for the real-time task (or last scheduled time). |
 |`rtimer_last_duration(task)`                    | Get the task execution duration for last execution. |
@@ -258,11 +258,11 @@ The rtimer library can be safely used from interrupts.
 The rtimer library implementation in `os/sys/rtimer.c` is platform-independent and depends on the `rtimer-arch.c` to handle
 the platform-dependent functionality such as scheduling. The following three functions need to be implemented when porting the rtimer library.
 
-| Function                                                                 | Purpose                                  |
-|--------------------------------------------------------------------------|------------------------------------------|
-|`void rtimer_arch_init(void)`                                             | Initialize the rtimer architecture code. |
-|`rtimer_clock_t rtimer_time()`                                            | Get the current time.                    |
-|`int rtimer_arch_schedule(rtimer_clock_t now, rtimer_clock_t wakeup_time) | Schedule a call to `rtimer_run_next()`.  |
+| Function                                                                  | Purpose                                  |
+|---------------------------------------------------------------------------|------------------------------------------|
+|`void rtimer_arch_init(void)`                                              | Initialize the rtimer architecture code. |
+|`rtimer_clock_t rtimer_time()`                                             | Get the current time.                    |
+|`int rtimer_arch_schedule(rtimer_clock_t now, rtimer_clock_t wakeup_time)` | Schedule a call to `rtimer_run_next()`.  |
 
 `rtimer_arch_init()` is called by the rtimer library to initialize the rtimer architecture code, whereas `rtimer_time()` is used to get the current rtimer system time. `rtimer_arch_schedule()` is used to schedule a call to `rtimer_run_next()` at a specific time. `rtimer_arch_schedule()` takes two times as arguments, `now` and `wakeup_time`, where the first is the start time of the schedule request and the latter is the requested time for the wakeup callback. Scheduling is only possible when the current time is between the start time and the wakeup time to ensure that the wakeup time has not already been passed. Two times are needed to separate short time intervals from long time intervals on platforms where the times are represented as unsigned values that wrap around when they become too large. `rtimer_arch_schedule()` returns 0 if it was not possible to schedule the wakeup callback and 1 otherwise. The wakeup callback is normally implemented using an interrupt to ensure that `rtimer_run_next()` is called at the requested time.
 
