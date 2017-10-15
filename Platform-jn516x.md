@@ -71,15 +71,15 @@ To start using JN516x with Contiki, the following are required:
  * Drivers so that your OS can communicate with your hardware
  * Software to upload images to the JN516x
 
-### Install a Toolchain
+### Install the Toolchain
 
 The toolchain used to build Contiki for JN516x is `ba-elf-gcc`.
-The compiler as well as the binary libraries required to link the executables can be downloaded from NXP. To express your interest in obtaining them, go to [NXP 802.15.4 software page][NXP-802.15.4-software], select "JN-SW-4163", and contact the NXP support through the web form. The download link is then obtained via e-mail (allow 1+ working day for a reply).
+The compiler as well as the binary libraries required to link the executables can be downloaded from NXP. To obtain them, go to [NXP 802.15.4 software page][NXP-802.15.4-software], select "JN-SW-4163", and contact the NXP support through the web form. The download link is then obtained via e-mail (allow 1+ working day for a reply).
 The example applications in this port have been tested with compiler version `gcc-4.7.4-ba-r36379`.
 
-Linux and Windows instructions:
-* On Linux: A compiled version for linux 64-bit is available: download [this](http://simonduq.github.io/resources/ba-elf-gcc-4.7.4-part1.tar.bz2) and [this](http://simonduq.github.io/resources/ba-elf-gcc-4.7.4-part2.tar.bz2) file, extract both in `/usr/ba-elf-gcc` such and add `/usr/ba-elf-gcc/bin` to your `$PATH` environment variable. Place the JN516x SDK under `/usr/jn516x-sdk`.
+Linux and Windows compiler installation:
 * On Windows: Run the setup program and select `C:/NXP/bstudio_nxp/` as install directory. Also make sure your PATH environment variable points to the compiler binaries (by default in `C:/NXP/bstudio_nxp/sdk/Tools/ba-elf-ba2-r36379/bin`).
+* On Linux: A compiled version for linux 64-bit is available: download [this](http://simonduq.github.io/resources/ba-elf-gcc-4.7.4-part1.tar.bz2) and [this](http://simonduq.github.io/resources/ba-elf-gcc-4.7.4-part2.tar.bz2) file, extract both in `/usr/ba-elf-gcc` such and add `/usr/ba-elf-gcc/bin` to your `$PATH` environment variable. Place the JN516x SDK under `/usr/jn516x-sdk`.
 
 ### Drivers
 
@@ -189,7 +189,7 @@ The 16-bit RIME address and the Node ID are set from the last 16-bits of the 64-
 
 ## Additional documentation
 
-1. [Data Sheet: JN516x IEEE802.15.4 Wireless Microcontroller][jn516x-datasheet]
+1. [Datasheet: JN516x IEEE802.15.4 Wireless Microcontroller][jn516x-datasheet]
 2. [JN516x web page][jn516x-web]
 3. [JN5168 web page][jn5168-web]
 4. [JN516x user manuals][user-manuals]
@@ -198,5 +198,5 @@ The 16-bit RIME address and the Node ID are set from the last 16-bits of the 64-
 [jn516x-web]: http://www.nxp.com/products/microcontrollers/product_series/jn516x
 [jn5168-web]: http://www.nxp.com/products/microcontrollers/product_series/jn516x/JN5168.html
 [user-manuals]: http://www.nxp.com/technical-support-portal/#/tid=1,sid=,bt=,tab=usermanuals,p=1,rpp=,sc=,so=,jump=
-[NXP-802.15.4-software]: http://www.nxp.com/techzones/wireless-connectivity/ieee802-15-4.html
+[NXP-802.15.4-software]: https://www.nxp.com/webapp/Download?colCode=JN-SW-4263-SDK&location=null
 [JennicModuleProgrammer]: https://github.com/WRTIOT/JennicModuleProgrammer
