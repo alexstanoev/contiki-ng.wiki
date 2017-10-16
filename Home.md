@@ -12,7 +12,9 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system)
 * [The Contiki-NG logging system](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-logging-system)
-* [TODO The Contiki-NG timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
+* [TODO Processes and threads](https://github.com/sics-iot/contiki/wiki/Documentation:-Processes-and-threads)
+* [Timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
+* [TODO Memory management](https://github.com/sics-iot/contiki/wiki/Documentation:-Memory-management)
 * We also provide API documentation, albeit partial, via [Doxygen](https://sics-iot.github.io/ngdoc/modules.html)
 
 ## Key networking modules and services
