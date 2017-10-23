@@ -11,7 +11,7 @@ A non-exhaustive list of new features and changes to Contiki is provided below:
 * New structure: all apps are moved as module inside Contiki-NG's main system directory: `os`. All hardware-specific code, i.e. `dev`, `cpu` and `platform` is moved under a top-level directory `arch`. More restructuring was done, mostly with `os/net` and `os/services`. Cooja is now moved as a separate repository, to cleanly segregate development of both projects.
 * General cleanup: We removed legacy platforms, modules and protocols. This includes the 8-bit platforms, most 16-bit platforms, the Contiki GUI, non-standard MAC and NET layers, dead code etc. The total number of lines of code in the repository was reduced by about 50%. The cleanup made global changes a lot easier to operate, and enabled many simplifications and optimizations.
 * Configuration: we made configuration simpler and consistent across platforms, e.g. fixed the order of inclusion of configuration files.
-* RPL-lite: a lightweight implementation of RPL tailored for reliable end-to-end delivery. RPL-lite was validated experimentally in testbeds of all scales and densities, achieving up to 99.999% delivery in downwards routing.
+* RPL-lite: a lightweight implementation of RPL tailored for reliable end-to-end delivery. RPL-lite was validated experimentally in testbeds of all scales and densities, achieving up to 99.999% delivery in downwards routing (see [paper:five-nines-reliability]).
 * 6top: the sublayer defined by IETF 6TiSCH to interface IEEE 802.15.4 TSCH with 6LoWPAN. 6top was successfully tested for inter-operability with other implementations including OpenWSN at the ETSI Plugtest in Prague, July 2017.
 * Native platform a networking interface: we restored the long-lost ability to run the protocol stack as a native process. Now, it is possible to ping a Contiki-NG native process, to interact with CoAP etc. Most useful for development.
 * Logging: a new logging system, with per-module log levels, configurable both at compile-time and run-time.
@@ -25,3 +25,5 @@ If you are coming from Contiki, this is what you need to know:
 * Examples are still under the top-level `examples` directory
 * The configuration system, in particular how the network stack is set up, has changed significantly. Read https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system
 * The build system is almost unchanged. It is documented at https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system
+
+[paper:five-nines-reliability]: https://arxiv.org/pdf/1710.02324.pdf
