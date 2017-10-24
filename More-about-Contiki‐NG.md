@@ -24,6 +24,6 @@ If you are coming from Contiki, this is what you need to know:
 * The former directory `core` is renamed `os`. `apps` are moved to `os`. The top-level `dev`, `cpu` and `platform` are under a new top-level directory `arch`.
 * Examples are still under the top-level `examples` directory
 * The configuration system, in particular how the network stack is set up, has changed significantly. Read https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuraiton-system
-* The build system is almost unchanged. It is documented at https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system
+* The build system is overall unchanged, but offers a number of new handy commands (configuration inspection, intermediate build file generation). It is documented at https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system
 
 [paper:five-nines-reliability]: https://arxiv.org/pdf/1710.02324.pdf
