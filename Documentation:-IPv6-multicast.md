@@ -13,6 +13,7 @@ Currently, three modes are supported:
     within the DODAG to send multicast traffic up and down the RPL tree.
     ESMRF is documented here:
     http://dl.acm.org/citation.cfm?id=2753479
+    ESMRF should work with both storing and non-storing mode, but was tested only in RPL-classic so far.
 * 'Stateless Multicast RPL Forwarding' (SMRF)
     RPL in MOP 3 handles group management as per the RPL docs,
     SMRF is a lightweight engine which handles datagram forwarding.
@@ -20,11 +21,12 @@ Currently, three modes are supported:
     http://dx.doi.org/10.1007/s11277-013-1250-5
     and here:
     http://dx.doi.org/10.1109/PerComW.2012.6197494
+    SMRF requires storing mode operation, which is only supported in RPL-classic.
 * 'Multicast Forwarding with Trickle' according to the algorithm described
     in the internet draft:
     http://tools.ietf.org/html/draft-ietf-roll-trickle-mcast
-    The version of this draft that's currently implementated is documented
-    in `roll-tm.h`
+    The version of this draft that's currently implementated is documented in `roll-tm.h`
+    Trickle multicast forwarding works with both storing and non-storing modes, both RPL-classic and RPL-lite.
 
 More engines can (and hopefully will) be added in the future. The first
 addition is most likely going to be an updated implementation of MPL
