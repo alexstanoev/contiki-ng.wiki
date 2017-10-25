@@ -19,7 +19,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [Timers and events](https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-timers-and-events)
 * [Memory management](https://github.com/sics-iot/contiki/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/sics-iot/contiki/wiki/Documentation:-Multithreading)
-* We also provide API documentation, albeit partial, via [Doxygen](https://sics-iot.github.io/ngdoc/modules.html)
+* We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc)
 
 ## Key networking modules and services
 
