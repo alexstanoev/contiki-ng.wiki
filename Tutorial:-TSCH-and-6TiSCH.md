@@ -12,7 +12,7 @@ As you have modified the Makefile, you need to clean:
 make TARGET=zoul clean
 ```
 
-Compile and program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
+Compile your example again. Depending on the platform you are using, enabling TSCH and the shell might result in a too large RAM or ROM footprint. Read this tutorial to mitigate the issue: [tutorial:saving-memory]. Now program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
 ```
 > tsch-set-coordinator 1
 Setting as TSCH coordinator (non-secured)
@@ -74,3 +74,4 @@ With security enabled, all EBs are authenticated, and all data traffic is both e
 [tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
 [tutorial:rpl]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL
 [tutotiral:rpl-border-router]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router
+[tutorial:saving-memory]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Saving-memory
