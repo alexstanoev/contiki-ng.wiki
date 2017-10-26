@@ -23,7 +23,7 @@ You first see the Contiki-NG boot messages and then a line with the string "Hell
 
 # Running the example on a real device
 
-To run the same project on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
+To run the same project on an IoT device such as the Zolertia RE-Mote (make sure the necessary toolchains are installed, see [doc:toolchain-installation]), you can instead run the following shell commands.
 
 ```shell
 $ make TARGET=zoul hello-world.upload login
@@ -92,5 +92,6 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
 
+[doc:toolchain-installation]: https://github.com/sics-iot/contiki/wiki/Toolchain-installation
 [doc:build-system]: https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:programming]: https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming
