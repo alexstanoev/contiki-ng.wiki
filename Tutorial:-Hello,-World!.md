@@ -56,20 +56,15 @@ using saved target 'zoul'
 ----------------- Make variables: --------------
 ##### "TARGET": ________________________________ zoul
 ##### "BOARD": _________________________________ remote-revb
-##### "MAKE_MAC": ______________________________ MAKE_MAC_TSCH
+##### "MAKE_MAC": ______________________________ MAKE_MAC_CSMA
 ##### "MAKE_NET": ______________________________ MAKE_NET_IPV6
 ##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
-##### "PROJECT_CONF_PATH": _____________________ == PROJECT_CONF_PATH
+##### "PROJECT_CONF_PATH": _____________________ ><
 ##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-3.x-3692-g55b446d"
 ##### "IEEE802154_CONF_PANID":__________________ == 0xabcd
-##### "FRAME802154_CONF_VERSION":_______________ == (0x02)
-##### "TSCH_CONF_DEFAULT_HOPPING_SEQUENCE": ____ -> (uint8_t[]){ 15, 25, 26, 20 }
-##### "TSCH_CONF_JOIN_HOPPING_SEQUENCE": _______ -> (uint8_t[]){ 15, 25, 26, 20 }
-##### "TSCH_CONF_EB_PERIOD": ___________________ -> (16 * 128)
-##### "TSCH_CONF_MAX_EB_PERIOD": _______________ -> (16 * 128)
-##### "TSCH_CONF_DEFAULT_TIMESLOT_LENGTH": _____ == 10000
-##### "TSCH_CONF_SCHEDULE_DEFAULT_LENGTH": _____ -> TSCH_CHEDULE_DEFAULT_LENGTH
+##### "FRAME802154_CONF_VERSION":_______________ == (0x01)
+##### "RF_CHANNEL": ____________________________ ><
 ##### "QUEUEBUF_CONF_NUM": _____________________ == 8
 ##### "NBR_TABLE_CONF_MAX_NEIGHBORS": __________ == 16
 ##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ == 16
@@ -94,7 +89,8 @@ using saved target 'zoul'
 ##### "LOG_CONF_LEVEL_6TOP": ___________________ == LOG_LEVEL_NONE
 ------------------------------------------------
 '==' Means the flag is set to a given a value
-'->' Means the flag is unset; instead, the default value is shown
+'->' Means the flag is unset, but will default to a given value
+'><' Means the flag is unset and has no default value
 To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
