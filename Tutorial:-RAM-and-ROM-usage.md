@@ -130,7 +130,7 @@ If you need to save RAM, you might consider reducing:
 
 If you need to save ROM, you can consider the following:
 * `UIP_CONF_TCP`: Enables/disables TCP. Make sure this is disable when TCP is unused.
-* `UIP_CONF_UDP`: Same for UDP.
+* `UIP_CONF_UDP`: Enables/disables UDP. Make sure this is disable when UDP is unused.
 * `SICSLOWPAN_CONF_FRAG`: As mentioned above. Disable if no fragmentation is needed.
 * `LOG_CONF_LEVEL_*`: Logs consume a large amount of ROM. Reduce log levels to save some more.
 
