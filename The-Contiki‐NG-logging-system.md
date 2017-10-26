@@ -24,10 +24,10 @@ The first line includes the logging module. The second line defines the string u
 
 To issue a log, use:
 ```
-LOG_ERR("some error code (%u)\n", 42)
-LOG_WARN("some warning\n")
-LOG_INFO("some information\n")
-LOG_DBG("some debug message\n")
+LOG_ERR("some error code (%u)\n", 42);
+LOG_WARN("some warning\n");
+LOG_INFO("some information\n");
+LOG_DBG("some debug message\n");
 ```
 
 At run-time, when the log level is set to e.g. LOG_LEVEL_ERR, this results in:
@@ -37,8 +37,8 @@ At run-time, when the log level is set to e.g. LOG_LEVEL_ERR, this results in:
 
 To append a string to the current line, use the variant of the macros that are suffixed with `_`. For instance:
 ```
-LOG_ERR("some error message.. ")
-LOG_ERR_("continued\n")
+LOG_ERR("some error message.. ");
+LOG_ERR_("continued\n");
 ```
 
 Will issue:
