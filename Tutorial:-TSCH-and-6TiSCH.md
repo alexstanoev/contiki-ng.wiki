@@ -7,6 +7,11 @@ MAKE_MAC = MAKE_MAC_TSCH
 
 This will configure the system for TSCH, and if IPv6 and RPL is enabled (which is the default case), will also setup 6TiSCH, i.e. configure the network for smooth interaction between TSCH and IPv6. By default, it runs the 6TiSCH minimal schedule with slotframe length of `TSCH_SCHEDULE_DEFAULT_LENGTH` (use `viewconf` to find out your configuration).
 
+As you have modified the Makefile, you need to clean:
+```
+make TARGET=zoul clean
+```
+
 Compile and program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
 ```
 > tsch-set-coordinator 1
