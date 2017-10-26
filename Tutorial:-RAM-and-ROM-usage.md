@@ -37,6 +37,32 @@ $ make hello-world.ramprof
 
 Shows you that the pre-allocated runtime stack consumed 2048 bytes, the queuebuf module consumes 1360 bytes (through the `memb` array `buframmem_memb_mem`), etc.
 
+Now let's take a look at the ROM usage:
+```
+$ make hello-world.flashprof
+...
+00000580 dio_input
+00000628 ns_input
+00000636 rpl_ext_header_update
+00000642 __udivdi3
+00000652 vectors
+00000700 __divdi3
+00001104 uip_process
+00001736 format_str_v
+00001752 input
+00001820 output
+```
+
+This might not seem extremely readable at first, but `nm` will help us find where the symbols come from. For instance, the largest functions are `output` and `input`. Let's look them up as follows:
+```
+$ nm -oStd obj_zoul/*.o | grep " output$"
+obj_zoul/sicslowpan.o:00000001 00001820 t output
+$ nm -oStd obj_zoul/*.o | grep " input$"
+obj_zoul/sicslowpan.o:00000001 00001752 t input
+```
+
+These two functions are from the `sicslowpan` module. Such troubleshooting can help identify where log levels need to be reduced, or what features should be removed.
+
 # Saving RAM and ROM
 
 As you enable more features or edit your configuration files, you might saturate your memory. The linker will then fail to produce a final firmware, and issue a message like:
