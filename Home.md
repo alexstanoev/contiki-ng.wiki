@@ -11,6 +11,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [The Contiki-NG build system](https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-configuration-system)
 * [The Contiki-NG logging system](https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-logging-system)
+* [Toolchain installation](https://github.com/sics-iot/contiki/wiki/Toolchain-installation)
 
 ## Programming Contiki-NG
 
