@@ -5,5 +5,4 @@ Module-specific documentation below:
 * [6TiSCH 6top sublayer](https://github.com/sics-iot/contiki/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/sics-iot/contiki/wiki/Documentation:-Orchestra)
 * [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6-multicast)
-* [IPv6 multicast](https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/sics-iot/contiki/wiki/Documentation:-RPL)
