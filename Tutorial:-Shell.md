@@ -5,6 +5,11 @@ To enable the shell in your project, simply add it to the module list in your Ma
 MODULES += os/services/shell
 ```
 
+As you have modified the Makefile, you need to clean:
+```
+make TARGET=zoul clean
+```
+
 Now compile the firmware, flash a node, and connect to its serial interface (see [tutorial:hello-world]). Press enter to get a prompt:
 ```
 Command not found. Type 'help' for a list of commands
