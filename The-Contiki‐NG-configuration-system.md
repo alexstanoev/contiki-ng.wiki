@@ -41,14 +41,14 @@ $ make TARGET=zoul viewconf
 ##### "MAKE_NET": ______________________________ MAKE_NET_IPV6
 ##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
-##### "PROJECT_CONF_PATH": _____________________ "project-conf.h"
-##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3686-g70e948f"
+##### "PROJECT_CONF_PATH": _____________________ PROJECT_CONF_PATH
+##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3689-g04f053b"
 ##### "IEEE802154_PANID":_______________________ 0xabcd
 ##### "FRAME802154_VERSION":____________________ (0x01)
 ##### "RF_CHANNEL": ____________________________ RF_CHANNEL
 ##### "QUEUEBUF_NUM": __________________________ 8
-##### "NBR_TABLE_MAX_NEIGHBORS": _______________ 2
-##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 2
+##### "NBR_TABLE_MAX_NEIGHBORS": _______________ 8
+##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 16
 ##### "UIP_CONF_BUFFER_SIZE": __________________ 1280
 ##### "UIP_CONF_UDP": __________________________ 1
 ##### "UIP_UDP_CONNS": _________________________ (8)
