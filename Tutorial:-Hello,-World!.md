@@ -35,4 +35,58 @@ To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above co
 $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
 
+Note that you can use `maketarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
+```
+$ make TARGET=zoul savetarget
+```
+
+Next times you type use make, you should see the message:
+```
+using saved target 'zoul'
+```
+
+You can also check your configuration, target, board etc. with `viewconf`:
+```
+$ make viewconf
+using saved target 'zoul'
+----------------- Make variables: --------------
+##### "TARGET": ________________________________ zoul
+##### "BOARD": _________________________________ remote-revb
+##### "MAKE_MAC": ______________________________ MAKE_MAC_CSMA
+##### "MAKE_NET": ______________________________ MAKE_NET_IPV6
+##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
+----------------- C variables: -----------------
+##### "PROJECT_CONF_PATH": _____________________ "project-conf.h"
+##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3686-g70e948f"
+##### "IEEE802154_PANID":_______________________ 0xabcd
+##### "FRAME802154_VERSION":____________________ (0x01)
+##### "RF_CHANNEL": ____________________________ RF_CHANNEL
+##### "QUEUEBUF_NUM": __________________________ 8
+##### "NBR_TABLE_MAX_NEIGHBORS": _______________ 2
+##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 2
+##### "UIP_CONF_BUFFER_SIZE": __________________ 1280
+##### "UIP_CONF_UDP": __________________________ 1
+##### "UIP_UDP_CONNS": _________________________ (8)
+##### "UIP_CONF_TCP": __________________________ 0
+##### "UIP_TCP_CONNS": _________________________ (0)
+##### "UIP_ND6_SEND_RA": _______________________ 0
+##### "UIP_ND6_SEND_NS": _______________________ 0
+##### "UIP_ND6_SEND_NA": _______________________ 1
+##### "UIP_ND6_AUTOFILL_NBR_CACHE": ____________ 1
+##### "SICSLOWPAN_CONF_FRAG": __________________ 1
+##### "SICSLOWPAN_COMPRESSION": ________________ SICSLOWPAN_COMPRESSION_IPHC
+##### "LOG_CONF_LEVEL_RPL": ____________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_TCPIP": __________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_IPV6": ___________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6LOWPAN": ________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_NULLNET": ________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_MAC": ____________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_FRAMER": _________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6TOP": ___________________ LOG_LEVEL_NONE
+------------------------------------------------
+To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
+To view more C variables, edit ../../tools/viewconf.c
+```
+
+[doc:build-system]: https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:programming]: https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming
