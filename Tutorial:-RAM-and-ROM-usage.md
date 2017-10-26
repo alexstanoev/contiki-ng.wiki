@@ -93,7 +93,9 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
 
-This shows you the current value of many important configuration parameters. If you need to save RAM, you might consider reducing:
+This shows you the current value of many important configuration parameters. To override any of these, simply define them from your `project-conf.h` file (see [doc:configuration]).
+
+If you need to save RAM, you might consider reducing:
 * `QUEUEBUF_CONF_NUM`: the number of packets in the link-layer queue. 4 is probably a lower bound for reasonable operation. As the traffic load increases, e.g. more frequent traffic or larger datagrams, you will need to increase this parameter.
 * `NBR_TABLE_CONF_MAX_NEIGHBORS`: the number of entries in the neighbor table. A value greater than the maximum network density is safe. A value lower than that will also work, as the neighbor table will automatically focus on relevant neighbors. But too low values will result in degraded performance.
 * `NETSTACK_MAX_ROUTE_ENTRIES`: the number of routing entries, i.e., in RPL non-storing mode, the number of links in the routing graph, and in storing mode, the number of routing table elements. At the network root, this must be set to the maximum network size. In non-storing mode, other nodes can set this parameter to 0. In storing mode, it is recommended for all nodes to also provision enough entries for each node in the network.
