@@ -31,43 +31,43 @@ There are a number of different `.h` files included in the following order:
 * `contiki-default-conf.h`. This comes third, and defines defaults for a number of Contiki-NG parameters. This is also useful as a reference of common configuration flags.
 * Module-specific `.h` files: These, such as for instance `uip.h`, come last, i.e., they set default values for parameters not defined in any of the above files.
 
-It is sometimes easy to lose track of which flags are set or not. To inspect your current configuration, try e.g. `make TARGET=zoul viewconf`:
+It is sometimes easy to lose track of which flags are set or not. To inspect your current configuration, try target `viewconf`:
 ```
+$ make TARGET=zoul viewconf
 ----------------- Make variables: --------------
 ##### "TARGET": ________________________________ zoul
 ##### "BOARD": _________________________________ remote-revb
 ##### "MAKE_MAC": ______________________________ MAKE_MAC_CSMA
 ##### "MAKE_NET": ______________________________ MAKE_NET_IPV6
-##### "CONTIKI_WITH_RPL": ______________________ 1
-##### "CONTIKI_WITH_RPL_LITE": _________________ 1
+##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
-##### "PROJECT_CONF_PATH": _____________________ PROJECT_CONF_PATH
-##### "MAC_CONF_WITH_NULLMAC": _________________ MAC_CONF_WITH_NULLMAC
-##### "MAC_CONF_WITH_CSMA": ____________________ 1
-##### "MAC_CONF_WITH_TSCH": ____________________ MAC_CONF_WITH_TSCH
-##### "MAC_CONF_WITH_OTHER": ___________________ MAC_CONF_WITH_OTHER
-##### "NETSTACK_CONF_WITH_NULLNET": ____________ NETSTACK_CONF_WITH_NULLNET
-##### "NETSTACK_CONF_WITH_IPV6": _______________ 1
-##### "NETSTACK_CONF_WITH_OTHER": ______________ NETSTACK_CONF_WITH_OTHER
-##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3638-gc1a917a"
-##### "AUTOSTART_ENABLE": ______________________ AUTOSTART_ENABLE
-##### "QUEUEBUF_CONF_NUM": _____________________ 8
-##### "NBR_TABLE_CONF_MAX_NEIGHBORS": __________ 16
-##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 16
+##### "PROJECT_CONF_PATH": _____________________ "project-conf.h"
+##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3686-g70e948f"
+##### "IEEE802154_PANID":_______________________ 0xabcd
+##### "FRAME802154_VERSION":____________________ (0x01)
+##### "RF_CHANNEL": ____________________________ RF_CHANNEL
+##### "QUEUEBUF_NUM": __________________________ 8
+##### "NBR_TABLE_MAX_NEIGHBORS": _______________ 2
+##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 2
 ##### "UIP_CONF_BUFFER_SIZE": __________________ 1280
-##### "UIP_CONF_ROUTER": _______________________ 1
-##### "NBR_TABLE_FIND_REMOVABLE": ______________ rpl_nbr_policy_find_removable
 ##### "UIP_CONF_UDP": __________________________ 1
-##### "UIP_CONF_UDP_CONNS": ____________________ 8
+##### "UIP_UDP_CONNS": _________________________ (8)
 ##### "UIP_CONF_TCP": __________________________ 0
-##### "UIP_CONF_TCP_CONNS": ____________________ 8
-##### "UIP_CONF_ND6_SEND_RA": __________________ (1 && !1)
-##### "UIP_CONF_ND6_SEND_NS": __________________ (1 && !1)
-##### "UIP_CONF_ND6_AUTOFILL_NBR_CACHE": _______ (!(1 && !1))
-##### "UIP_CONF_ND6_SEND_NA": __________________ (1)
+##### "UIP_TCP_CONNS": _________________________ (0)
+##### "UIP_ND6_SEND_RA": _______________________ 0
+##### "UIP_ND6_SEND_NS": _______________________ 0
+##### "UIP_ND6_SEND_NA": _______________________ 1
+##### "UIP_ND6_AUTOFILL_NBR_CACHE": ____________ 1
 ##### "SICSLOWPAN_CONF_FRAG": __________________ 1
-##### "SICSLOWPAN_CONF_MAC_MAX_PAYLOAD": _______ (127 - 2)
-##### "SICSLOWPAN_CONF_COMPRESSION": ___________ SICSLOWPAN_COMPRESSION_IPHC
+##### "SICSLOWPAN_COMPRESSION": ________________ SICSLOWPAN_COMPRESSION_IPHC
+##### "LOG_CONF_LEVEL_RPL": ____________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_TCPIP": __________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_IPV6": ___________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6LOWPAN": ________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_NULLNET": ________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_MAC": ____________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_FRAMER": _________________ LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6TOP": ___________________ LOG_LEVEL_NONE
 ------------------------------------------------
 To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
