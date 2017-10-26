@@ -64,7 +64,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [TODO Running Contiki in Cooja](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Cooja)
 * [TODO Running Contiki in Renode](https://github.com/sics-iot/contiki/wiki/Tutorial:-Running-Contiki-in-Renode)
 
-# Releases, contributions
+# Organization, etc.
 
 * [TODO Organization](https://github.com/sics-iot/contiki/wiki/Organization)
 * [TODO Release cycle](https://github.com/sics-iot/contiki/wiki/Release-cycle)
