@@ -1,6 +1,6 @@
 A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, World!" to the serial port. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, see [doc:programming].
 
-# Running the example
+# Running the example as a native node
 
 Type the following commands in a shell to run the example in native mode, i.e., directly in on your workstation.
 
@@ -21,19 +21,23 @@ You first see the Contiki-NG boot messages and then a line with the string "Hell
     fe80::302:304:506:708
     Hello, world
 
+# Running the example on a real device
+
 To run the same project on an IoT device such as the Zolertia RE-Mote, you can instead run the following shell commands.
 
 ```shell
 $ make TARGET=zoul hello-world.upload login
 ```
 
-This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`).
+This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again).
 
 To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
 ```shell
 $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
+
+# Tips
 
 Note that you can use `maketarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
 ```
