@@ -56,38 +56,45 @@ using saved target 'zoul'
 ----------------- Make variables: --------------
 ##### "TARGET": ________________________________ zoul
 ##### "BOARD": _________________________________ remote-revb
-##### "MAKE_MAC": ______________________________ MAKE_MAC_CSMA
+##### "MAKE_MAC": ______________________________ MAKE_MAC_TSCH
 ##### "MAKE_NET": ______________________________ MAKE_NET_IPV6
 ##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
-##### "PROJECT_CONF_PATH": _____________________ PROJECT_CONF_PATH
-##### "CONTIKI_VERSION_STRING": ________________ "Contiki-3.x-3689-g04f053b"
-##### "IEEE802154_PANID":_______________________ 0xabcd
-##### "FRAME802154_VERSION":____________________ (0x01)
-##### "RF_CHANNEL": ____________________________ RF_CHANNEL
-##### "QUEUEBUF_NUM": __________________________ 8
-##### "NBR_TABLE_MAX_NEIGHBORS": _______________ 8
-##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ 16
-##### "UIP_CONF_BUFFER_SIZE": __________________ 1280
-##### "UIP_CONF_UDP": __________________________ 1
-##### "UIP_UDP_CONNS": _________________________ (8)
-##### "UIP_CONF_TCP": __________________________ 0
-##### "UIP_TCP_CONNS": _________________________ (0)
-##### "UIP_ND6_SEND_RA": _______________________ 0
-##### "UIP_ND6_SEND_NS": _______________________ 0
-##### "UIP_ND6_SEND_NA": _______________________ 1
-##### "UIP_ND6_AUTOFILL_NBR_CACHE": ____________ 1
-##### "SICSLOWPAN_CONF_FRAG": __________________ 1
-##### "SICSLOWPAN_COMPRESSION": ________________ SICSLOWPAN_COMPRESSION_IPHC
-##### "LOG_CONF_LEVEL_RPL": ____________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_TCPIP": __________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_IPV6": ___________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_6LOWPAN": ________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_NULLNET": ________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_MAC": ____________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_FRAMER": _________________ LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_6TOP": ___________________ LOG_LEVEL_NONE
+##### "PROJECT_CONF_PATH": _____________________ == PROJECT_CONF_PATH
+##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-3.x-3692-g55b446d"
+##### "IEEE802154_CONF_PANID":__________________ == 0xabcd
+##### "FRAME802154_CONF_VERSION":_______________ == (0x02)
+##### "TSCH_CONF_DEFAULT_HOPPING_SEQUENCE": ____ -> (uint8_t[]){ 15, 25, 26, 20 }
+##### "TSCH_CONF_JOIN_HOPPING_SEQUENCE": _______ -> (uint8_t[]){ 15, 25, 26, 20 }
+##### "TSCH_CONF_EB_PERIOD": ___________________ -> (16 * 128)
+##### "TSCH_CONF_MAX_EB_PERIOD": _______________ -> (16 * 128)
+##### "TSCH_CONF_DEFAULT_TIMESLOT_LENGTH": _____ == 10000
+##### "TSCH_CONF_SCHEDULE_DEFAULT_LENGTH": _____ -> TSCH_CHEDULE_DEFAULT_LENGTH
+##### "QUEUEBUF_CONF_NUM": _____________________ == 8
+##### "NBR_TABLE_CONF_MAX_NEIGHBORS": __________ == 16
+##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ == 16
+##### "UIP_CONF_BUFFER_SIZE": __________________ == 1280
+##### "UIP_CONF_UDP": __________________________ == 1
+##### "UIP_CONF_UDP_CONNS": ____________________ == 8
+##### "UIP_CONF_TCP": __________________________ == 0
+##### "UIP_CONF_TCP_CONNS": ____________________ == 0
+##### "UIP_CONF_ND6_SEND_RA": __________________ == 0
+##### "UIP_CONF_ND6_SEND_NS": __________________ == 0
+##### "UIP_CONF_ND6_SEND_NA": __________________ == 1
+##### "UIP_CONF_ND6_AUTOFILL_NBR_CACHE": _______ == 1
+##### "SICSLOWPAN_CONF_FRAG": __________________ == 1
+##### "SICSLOWPAN_CONF_COMPRESSION": ___________ == SICSLOWPAN_COMPRESSION_IPHC
+##### "LOG_CONF_LEVEL_RPL": ____________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_TCPIP": __________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_IPV6": ___________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6LOWPAN": ________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_NULLNET": ________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_MAC": ____________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_FRAMER": _________________ == LOG_LEVEL_NONE
+##### "LOG_CONF_LEVEL_6TOP": ___________________ == LOG_LEVEL_NONE
 ------------------------------------------------
+'==' Means the flag is set to a given a value
+'->' Means the flag is unset; instead, the default value is shown
 To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
