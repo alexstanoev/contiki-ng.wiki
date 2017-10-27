@@ -10,8 +10,8 @@ Create a new VMWare image in VMWare with at least 10 GB disk and select the down
 After the installation is done, update the system to latest version but **do not** upgrade to new release (dist-upgrade).
 
 ```bash
-> sudo apt update
-> sudo apt upgrade
+$ sudo apt update
+$ sudo apt upgrade
 ```
 
 ## Install development tools for Contiki-NG
@@ -19,11 +19,11 @@ Note: since we set up a user called 'user' in our VMWare image above - if you ar
 regular linux you need to change the user name to whatever user name you are using.
 
 ```bash
-> sudo apt install build-essential doxygen git curl mg wireshark
-> sudo apt install lib32z1
-> sudo apt install cmake autoconf python-serial
-> sudo apt install emacs
-> sudo usermod -a -G wireshark user
+$ sudo apt install build-essential doxygen git curl mg wireshark
+$ sudo apt install lib32z1
+$ sudo apt install cmake autoconf python-serial
+$ sudo apt install emacs
+$ sudo usermod -a -G wireshark user
 ```
 
 ### Install ARM compiler
@@ -31,9 +31,9 @@ regular linux you need to change the user name to whatever user name you are usi
 An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and _Zoul_. 
 
 ```bash
-> sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
-> sudo apt update
-> sudo apt install srecord gcc-arm-embedded
+$ sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
+$ sudo apt update
+$ sudo apt install srecord gcc-arm-embedded
 ```
 
 ### Install MSP430 compiler
@@ -43,7 +43,7 @@ A compiler for MSP430 is needed to use the Cooja network simulator in Contiki-NG
 If there is no need to use the full memory of newer MSP430 CPUs, an older version of MSP430 GCC can be installed from the package repositories.
 
 ```bash
-> sudo apt install gcc-msp430
+$ sudo apt install gcc-msp430
 ```
 
 
@@ -61,14 +61,14 @@ To get the NRF52dk platform to work you will need to add SDK and programming too
 ### Install Java for the Cooja network simulator
 
 ```bash
-> sudo apt install default-jdk
-> sudo apt install ant
+$ sudo apt install default-jdk
+$ sudo apt install ant
 ```
 
 Cooja needs to have the environment variable **JAVA_HOME** set to work with native Contiki nodes.
 
 ```bash
-> update-alternatives --config java
+$ update-alternatives --config java
 There is only one alternative in link group java (providing /usr/bin/java): /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
 Nothing to configure.
 ```
@@ -76,7 +76,7 @@ Nothing to configure.
 Set **JAVA_HOME** with the path found above in `.profile`
 
 ```bash
-> mg ~/.profile
+$ mg ~/.profile
 ```
 
 Add the following line:
@@ -92,7 +92,7 @@ Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
 Many platforms such as Zolertia Zoul can be programmed via builtin USB but for programming a device using a JTAG dongle, Segger J-Link has been verified to work well with CC2538. The software for Segger J-Link can be downloaded from [Segger](https://www.segger.com/jlink-software.html). Download the installation file for Debian Linux.
 
 ```bash
-> sudo dpkg --install jlink_4.98.5_i386.deb
+$ sudo dpkg --install jlink_4.98.5_i386.deb
 ```
 
 ### Install Copper in Firefox for CoAP
@@ -104,8 +104,8 @@ Start Firefox and install the addon `Copper` (https://addons.mozilla.org/en-US/f
 To be able to access the USB without using sudo, the user should be part of the groups `plugdev` and `dialout`.
 
 ```bash
-> sudo usermod -a -G plugdev $USER
-> sudo usermod -a -G dialout $USER
+$ sudo usermod -a -G plugdev $USER
+$ sudo usermod -a -G dialout $USER
 ```
 
 ### Improve stability for CC2538
@@ -115,7 +115,7 @@ The modem manager might interfere with the USB for CC2538.
 1. Edit `/lib/udev/rules.d/77-mm-usb-device-blacklist.rules`
 
   ```bash
-  > sudo mg /lib/udev/rules.d/77-mm-usb-device-blacklist.rules
+  $ sudo mg /lib/udev/rules.d/77-mm-usb-device-blacklist.rules
   ```
 
 2. Add the following line
@@ -131,7 +131,7 @@ The modem manager might interfere with the USB for CC2538.
 Optionally add `.bash_aliases`
 
 ```bash
-> cat >>~/.bash_aliases
+$ cat >>~/.bash_aliases
 alias cp='cp -i'
 alias rm='rm -i'
 alias mv='mv -i'
@@ -143,7 +143,7 @@ Reboot the system after all configurations have been made.
 ## Clone Contiki-NG
 
 ```bash
-> git clone --recursive https://github.com/contiki-ng/contiki-ng.git
+$ git clone --recursive https://github.com/contiki-ng/contiki-ng.git
 ```
 
 ## Cleaning up and compressing the VMWare image for distribution
@@ -155,15 +155,15 @@ suggestions below.
 Some packages are not needed for a development system and can be removed to free disk space.
 
 ```bash
-> sudo apt remove --purge libreoffice*
-> sudo apt remove --purge shotwell*
-> sudo apt remove --purge eog totem
-> sudo apt remove --purge transmission-gtk thunderbird remmina
-> sudo apt remove --purge usb-creator-gtk
-> sudo apt remove --purge imagemagick*
-> sudo apt remove --purge rhythmbox*
-> sudo apt remove --purge cheese
-> sudo apt remove --purge gnome-mahjongg gnome-sudoku aisleriot gnome-mines
-> sudo apt autoremove
-> sudo apt clean
+$ sudo apt remove --purge libreoffice*
+$ sudo apt remove --purge shotwell*
+$ sudo apt remove --purge eog totem
+$ sudo apt remove --purge transmission-gtk thunderbird remmina
+$ sudo apt remove --purge usb-creator-gtk
+$ sudo apt remove --purge imagemagick*
+$ sudo apt remove --purge rhythmbox*
+$ sudo apt remove --purge cheese
+$ sudo apt remove --purge gnome-mahjongg gnome-sudoku aisleriot gnome-mines
+$ sudo apt autoremove
+$ sudo apt clean
 ```
