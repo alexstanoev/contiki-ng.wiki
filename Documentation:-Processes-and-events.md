@@ -81,6 +81,16 @@ PROCESS_THREAD(test_proc, ev, data)
 By contrast, `PROCESS_YIELD()` will yield control back to the scheduler without expecting to be scheduled again shortly thereafter. Instead, it will wait for an incoming event, similar to `PROCESS_WAIT_EVENT_UNTIL()`, but without a required condition argument. A process that has yielded can be polled by an external process or module by calling `process_poll()`.
 To poll a process declared with the variable `test_proc`, one can call `process_poll(&test_proc);`. The polled process will be scheduled immediately, and a `PROCESS_EVENT_POLL` event will be delivered to it.
 
+## Stopping processes
+
+A process can be stopped in three ways.
+
+1. The process implicitly exits by allowing the `PROCESS_END()` statement to be reached and executed.
+2. The process explicitly exits by calling `PROCESS_EXIT()` in the `PROCESS_THREAD` body.
+3. Another process kills the process by calling `process_exit()`.
+
+After stopping a process, it can be restarted  from the beginning by calling `process_start()`.
+
 ### System-defined Events
 
 Contiki-NG uses a based of system-defined events for common operations, as listed below.
