@@ -12,7 +12,7 @@ $ ./hello-world.native
 
 You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
 
-    Contiki-3.x-3638-gc1a917a started with IPV6, RPL
+    Contiki-NG-3.x-3638-gc1a917a started with IPV6, RPL
     Contiki started with address 1.2.3.4.5.6.7.8
     Warning: failed to open tun device (you may be lacking permission). Running without network.
     MAC nullmac NETWORK tun6
