@@ -17,7 +17,7 @@ The database must be initialized before using it for the first time after the OS
   db_init();
 ```
 
-After that, queries can be submittet by using the `db_query()`function. The first argument is the aforementioned handle, whereas the second argument is a string expressed in the Antelope Query Language (AQL).
+After that, queries can be submitted by using the `db_query()` function. The first argument is the aforementioned handle, whereas the second argument is a string expressed in the Antelope Query Language (AQL). Handles must be manually freed by the user after each query.
 
 ```c
   for(;;) {
