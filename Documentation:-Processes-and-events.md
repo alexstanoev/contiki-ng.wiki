@@ -37,6 +37,10 @@ Contiki-NG is built on an event-based execution model, where processes typically
 
 Processes are scheduled _cooperatively_, which means that each process is responsible for voluntarily yielding control back to the operating system without executing for too long. Hence, the application developer must make sure that long-running operations are split into multiple process schedulings, allowing such operations to resume at the point where they last stopped.
 
+### Waiting for Events
+
+### Pausing and Yielding
+
 ### System-defined Events
 
 Contiki-NG uses a based of system-defined events for common operations, as listed below.
@@ -57,12 +61,10 @@ Contiki-NG uses a based of system-defined events for common operations, as liste
 
 ### User-defined Events
 
-One can also specify new events that are not covered in the system-defined events.
+One can also specify new events that are not covered in the system-defined events. The event variable should be defined and declared with an appropriate scope, so that all expected users of the event can access it. The basic case is to have it used only within a single module, and then it can be defined as `static` at the top of the module.
 
 ```c
 static process_event_t my_app_event;
 
-my_app_event =  process_alloc_event(void);
-```c
-
-## 
+my_app_event = process_alloc_event();
+```
