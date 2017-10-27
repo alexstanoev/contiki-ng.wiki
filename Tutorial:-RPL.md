@@ -141,6 +141,8 @@ Node > [INFO: RPL       ] reset DIO timer (Reachable)
 Node > [INFO: RPL       ] sending a multicast-DIO with rank 489 to ff02::1a
 ```
 
+From this point onwards, other nodes may join through the newly joined node, forming a multi-hop mesh network.
+
 [doc:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL
 [tutorial:rpl-border-router]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router
 [tutorial:ipv6-ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
