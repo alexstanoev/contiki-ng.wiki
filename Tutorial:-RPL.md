@@ -1,4 +1,4 @@
-We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look at how the RPL protocol ([doc:rpl]). To start with, we will build a stand-alone network, that is, with no connectivity to outside networks. The next tutorial ([tutorial:rpl-border-router]) will show you how add Internet connectivity with via a border router.
+We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look at how the RPL protocol ([doc:rpl]). To start with, we will build a stand-alone network, that is, with no connectivity to outside networks. In a stand-alone network, you do not need a border router -- only node acting as root. The next tutorial ([tutorial:rpl-border-router]) will show you how add Internet connectivity with via a border router.
 
 In Contiki-NG, RPL is enabled by default, with the RPL-lite implementation. Compile the example, and flash two or more nodes. Select one node that will act as DAG root, i.e., initiate the construction of a RPL network. Log in to this node.
 
