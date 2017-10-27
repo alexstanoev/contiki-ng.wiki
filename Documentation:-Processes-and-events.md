@@ -37,26 +37,66 @@ Contiki-NG is built on an event-based execution model, where processes typically
 
 Processes are scheduled _cooperatively_, which means that each process is responsible for voluntarily yielding control back to the operating system without executing for too long. Hence, the application developer must make sure that long-running operations are split into multiple process schedulings, allowing such operations to resume at the point where they last stopped.
 
-### Waiting for Events
+### Waiting for events
 
-### Pausing and Yielding
+By calling `PROCESS_WAIT_EVENT_UNTIL()` in the area separated by the `PROCESS_BEGIN()` and `PROCESS_END()` calls, one can yield control to the scheduler, and only resume execution when an event is delivered. A condition is given as an argument to `PROCESS_WAIT_EVENT_UNTIL()`, and this condition must be fulfilled for the processes to continue execution after the call to `PROCESS_WAIT_EVENT_UNTIL()`. If the condition is not fulfilled, the process yields control back to the OS until a new event is delivered.
+
+```c
+PROCESS_THREAD(test, ev, data)
+{
+  /* An event-timer variable. Note that this variable must be static
+     in order to preserve the value across yielding. */
+  static struct etimer et;
+
+  PROCESS_BEGIN();
+
+  etimer_set(&et, CLOCK_SECOND); /* Trigger a timer after 1 second. */
+  for(;;) {
+    PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&et));
+  }
+
+  PROCESS_END();
+}
+
+```
+
+### Pausing and yielding
+
+To voluntarily release control the scheduler, one can call `PROCESS_PAUSE()`, as in the example below. The scheduler will then deliver any queued events, and then immediately schedule the paused process.
+
+```c
+PROCESS_THREAD()
+{
+  PROCESS_BEGIN();
+
+  while(have_operations_to_do()) {
+    do_some_operations();
+    PROCESS_PAUSE();
+  }
+
+  PROCESS_END();
+}
+```
+
+By contrast, `PROCESS_YIELD()` will yield control back to the scheduler without expecting to be scheduled again shortly thereafter. Instead, it will wait for an incoming event, similar to `PROCESS_WAIT_EVENT_UNTIL()`, but without a required condition argument.
 
 ### System-defined Events
 
 Contiki-NG uses a based of system-defined events for common operations, as listed below.
 
-```c
-#define PROCESS_EVENT_NONE            0x80
-#define PROCESS_EVENT_INIT            0x81
-#define PROCESS_EVENT_POLL            0x82
-#define PROCESS_EVENT_EXIT            0x83
-#define PROCESS_EVENT_SERVICE_REMOVED 0x84
-#define PROCESS_EVENT_CONTINUE        0x85
-#define PROCESS_EVENT_MSG             0x86
-#define PROCESS_EVENT_EXITED          0x87
-#define PROCESS_EVENT_TIMER           0x88
-#define PROCESS_EVENT_COM             0x89
-#define PROCESS_EVENT_MAX             0x8a
+|Event| ID | Description|
+|-----|----|------------|
+|PROCESS_EVENT_NONE            | 0x80 | |
+|PROCESS_EVENT_INIT            | 0x81 | Delivered to a process when it is started. |
+|PROCESS_EVENT_POLL            | 0x82 | Delivered to a process being polled. |
+|PROCESS_EVENT_EXIT            | 0x83 | Delivered to an exiting a process. |
+|PROCESS_EVENT_SERVICE_REMOVED | 0x84 | |
+|PROCESS_EVENT_CONTINUE        | 0x85 | |
+|PROCESS_EVENT_MSG             | 0x86 | |
+|PROCESS_EVENT_EXITED          | 0x87 | Delivered to all processed about an exited process. |
+|PROCESS_EVENT_TIMER           | 0x88 | |
+|PROCESS_EVENT_COM             | 0x89 | |
+|PROCESS_EVENT_MAX             | 0x8a | The maximum number of the system-defined events. |
 ```
 
 ### User-defined Events
