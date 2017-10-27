@@ -1,6 +1,6 @@
-# Introduction
+# About RPL
 
-RPL is an IPv6 routing protocol for lossy and low-power networks specified in [RFC 6550](https://tools.ietf.org/html/rfc6550), which is implemented in Contiki-NG's IPv6 network stack. RPL builds and maintains a Destination-Oriented Directed Acyclic Graph (DODAG) topology that originates from a designated RPL root node, which is typically also serving as a border router to the Internet. Routing information is disseminated through broadcast beacons aperiodically using [Trickle timers](https://tools.ietf.org/html/rfc6206). The topology is built according to a certain goal by an objective function. Such a goal can be to minimize the Estimated Transmission Count (ETX) on the path from the node to the RPL root, as is in our implementations of the two Objective Functions we support, [MRHOF](https://tools.ietf.org/html/rfc6719) and [0F0](https://tools.ietf.org/html/rfc6552). 
+RPL is an IPv6 routing protocol for lossy and low-power networks specified in [RFC 6550](https://tools.ietf.org/html/rfc6550), which is implemented in Contiki-NG's IPv6 network stack. RPL builds and maintains a Destination-Oriented Directed Acyclic Graph (DODAG) topology that originates from a designated RPL root node, which typically also serves as a border router to the Internet. Routing information is disseminated through broadcast beacons aperiodically using [Trickle timers](https://tools.ietf.org/html/rfc6206). The topology is built according to a certain goal by an objective function. Such a goal can be to minimize the Estimated Transmission Count (ETX) on the path from the node to the RPL root, as is in our implementations of the two Objective Functions we support, [MRHOF](https://tools.ietf.org/html/rfc6719) and [0F0](https://tools.ietf.org/html/rfc6552). 
 
 RPL supports different directions of traffic:
 * Upward routing: from any node to a toward a root.
@@ -20,3 +20,50 @@ RPL Classic is the continuation of the original Contiki's RPL implementation: [C
 ## RPL Lite
 
 RPL Lite is Contiki-NG's default RPL implementation. It started as a major rewrite of the 2017 version of ContikiRPL, with a focus on the most important and stable functionality, as the community has experienced in many deployments and research experiments. RPL Lite removes support for storing mode in favor of non-storing mode, and removes the complexity of handling multiple instances and DODAGs. Through these changes, RPL Lite typically exhibits better performance and has a considerably smaller ROM footprint. On the flip side of these optimizations, it has a lower interoperability level with other implementations, which may use storing mode for instance.
+
+# Topology construction and node lifecycle
+
+We review here how RPL Lite builds a topology and how nodes operate throughout the network lifetime.
+We also present the configuration parameters that matter most in this process.
+For an extensive list of configuration parameters, see https://github.com/contiki-ng/contiki-ng/blob/master/os/net/rpl-lite/rpl-conf.h
+
+## DAG Advertisement
+
+When a node starts running as DAG root (whether it is border router or not), it will advertise the DAG with DIOs (DODAG Information Object). This is done following a Trickle timer, configured as follows:
+* `RPL_CONF_DIO_INTERVAL_MIN`: the minimum Trickle interval is `2^RPL_CONF_DIO_INTERVAL_MIN` milliseconds. A value of 12 for instance results in 4.096 seconds.
+* `RPL_CONF_DIO_INTERVAL_DOUBLINGS`: the maximum Trickle interval is `2^(RPL_CONF_DIO_INTERVAL_MIN+RPL_CONF_DIO_INTERVAL_DOUBLINGS)` milliseconds. A value of 8 (with a min doubling interval of 12) results in a maximum period of 1048.576 seconds (about 17 minutes).
+* `RPL_CONF_DIO_REDUNDANCY`: the Trickle redundancy constant, used to suppress DIO transmissions in dense networks. Disabled by default in RPL Lite (value of 0).
+
+## Joining
+
+Nodes willing to join a network will transmit periodic DIS (DODAG Information Solicitation) to trigger Trickle reset at neighboring nodes, and increase their chances to hear a DIO:
+* `RPL_CONF_DIS_INTERVAL`: the interval at which nodes looking for a DAG or a parent will send DIS messages
+
+Whenever heading a DIO, the node might chose to join the DAG. The first thing needed then is to select a RPL preferred parent. Because RPL Lite focuses on reliability, nodes do not select a parent until they have a precise estimate of their link quality to the neighbor (the `link-stats` module provides a freshness indicator for that purpose). Nodes will then perform link-probing to assess their neighbors' link:
+* `RPL_CONF_PROBING_SEND_FUNC`: the probing function. By default, probing is simply a unicast DIO to the target neighbor
+* `RPL_CONF_PROBING_INTERVAL`: the interval at which background probing is done, in clock ticks
+* `RPL_CONF_PROBING_DELAY_FUNC`: the function that calculates the next delay. By default, the delay is dynamic: if there is urgent need for probing (when the node has no usable parent), probing will happen within seconds, else, some random interval based on `RPL_CONF_PROBING_INTERVAL`
+* `RPL_CONF_PROBING_SELECT_FUNC`: the function that selects the next probing target. The default function probes the urgent probing target if any, or the preferred parent if its link statistics need refresh. Otherwise, it picks at random between (1) selecting the best neighbor with non-fresh link statistics, or (2) selecting the least recently updated neighbor
+
+## Preferred parent selection
+
+After enough probing, the node will select a neighbor as preferred parent. It will then register itself through a DAO (Destination Advertisement Object). In non-storing mode (only mode in RPL lite), the DAO is sent directly to the root, using global IPv6 addresses. Upon receiving the DAO, the root will add the node to its routing state: it will store the child-parent relationship, used later for source routing. In RPL Lite, by default, DAO messages have the 'K' bit set, which means they must be acknowledged by the root:
+* `RPL_CONF_DAO_RETRANSMISSION_TIMEOUT`: the delay after which nodes resend their DAO in case no DAO-ACK was received
+* `RPL_CONF_DAO_MAX_RETRANSMISSIONS`: the maximum number of DAO retransmissions
+* `RPL_CONF_DEFAULT_LIFETIME_UNIT`: the unit, in seconds, used for lifetime in DAO messages
+* `RPL_CONF_DEFAULT_LIFETIME`: the lifetime, in lifetime units, advertised in DAO messages. The DAG root will delete the route after this lifetime expires. Nodes will resent a DAO automatically within 1-2 minutes before expiry.
+
+After receiving a DAO-ACK, nodes know they are fully part of the network and reachable.
+Only then will they start advertising DIOs in turn, and let more nodes join, forming a multi-hop mesh network.
+
+## 
+
+* `RPL_CONF_DELAY_BEFORE_LEAVING`
+* `NETSTACK_MAX_ROUTE_ENTRIES`
+* `RPL_CONF_OF_OCP`
+* `RPL_CONF_SUPPORTED_OFS`
+* `RPL_CONF_LEAF_ONLY`
+
+* `RPL_CONF_DAG_LIFETIME`
+
+* `RPL_CONF_SIGNIFICANT_CHANGE_THRESHOLD`
