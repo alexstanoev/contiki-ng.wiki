@@ -2,7 +2,7 @@ We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look
 
 In Contiki-NG, RPL is enabled by default, with the RPL-lite implementation. Compile the example, and flash two or more nodes. Select one node that will act as DAG root, i.e., initiate the construction of a RPL network. Log in to this node.
 
-Using the shell, set the node as border router with `rpl-set-root`:
+Using the shell, set the node as DAG root with `rpl-set-root`:
 ```
 > rpl-set-root 1
 Setting as DAG root with prefix fd00::/64
