@@ -4,7 +4,7 @@ With NullNet, network-layer packets are created directly by the application, and
 
 # Sending with NullNet
 
-To send a packet with NullNet, first point `nullnet_buf` (declared in nullnet.h) to your buffer, and set `nullnet_len` to your payload length. Then, call `NETSTACK_NETWORK.output`, with the destination link-layer address as parameter. Use `NULL` to send a broadcast. For instance:
+To send a packet with NullNet, first point `nullnet_buf` (declared in nullnet.h) to your buffer, and set `nullnet_len` to your payload length. Then, call `NETSTACK_NETWORK.output`, with the destination link-layer address as parameter. Use `NULL` or `linkaddr_null` to send a broadcast. For instance:
 ```
 #include "net/nullnet/nullnet.h"
 ...
@@ -20,6 +20,18 @@ NullNet will send your payload as-is. No header added. There isn't even a notion
 
 To receive, set the NullNet application callback to a function of your own. This is done with `nullnet_set_input_callback`. The function must be of type `nullnet_input_callback`. For instance:
 ```
+#include "net/nullnet/nullnet.h"
+...
+void input_callback(const void *data, uint16_t len,
+  const linkaddr_t *src, const linkaddr_t *dest)
+{
+...
+}
+...
+/* At process initialization */
+nullnet_set_input_callback(input_callback);
 ```
+
+The function `input_callback` will be called by NullNet upon every packet reception, both unicast or broadcast. The function arguments provide a pointer to the payload, the payload length, and the link-layer addresses of the source and destination. For broadcast, `dest` is set to `linkaddr_null`.
 
 [doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki‐NG-configuration-system
