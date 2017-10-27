@@ -2,8 +2,6 @@ Contiki-NG provides NullNet, a network layer that does nothing. NullNet is most 
 
 With NullNet, network-layer packets are created directly by the application, and sent as-is to the MAC layer. On the receiver side, the MAC layer will pass the packet up to NullNet, which will in turn call the application with a callback.
 
-How to use send and receive packets with NullNet is documented at [doc:nullnet-programming].
-
 # Sending with NullNet
 
 To send a packet with NullNet, first point `nullnet_buf` (declared in nullnet.h) to your buffer, and set `nullnet_len` to your payload length. Then, call `NETSTACK_NETWORK.output`, with the destination link-layer address as parameter. Use `NULL` or `linkaddr_null` to send a broadcast. For instance:
