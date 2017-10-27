@@ -278,7 +278,7 @@ Maintainers
 The Zoul and derived platforms (as well as the Z1 mote) are maintained by Zolertia.
 Main contributor: Antonio Lignan <alinan@zolertia.com> <antonio.lignan@gmail.com>
 
-[zolertia-site]: http://www.zolertia.io/products "Zolertia"
+[zolertia-site]: https://zolertia.io/ "Zolertia"
 [zolertia-wiki]: https://github.com/Zolertia/Resources/wiki "Zolertia Wiki"
 [cc1200]: http://www.ti.com/product/cc1200 "CC1200"
 [smart-rf-studio]: http://www.ti.com/tool/smartrftm-studio "SmartRF Studio"
