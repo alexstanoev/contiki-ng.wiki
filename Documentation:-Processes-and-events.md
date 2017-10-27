@@ -118,3 +118,5 @@ static process_event_t my_app_event;
 
 my_app_event = process_alloc_event();
 ```
+
+Note that there is no support for deallocating events.
