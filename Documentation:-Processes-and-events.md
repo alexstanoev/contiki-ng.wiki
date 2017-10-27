@@ -84,19 +84,19 @@ By contrast, `PROCESS_YIELD()` will yield control back to the scheduler without 
 
 Contiki-NG uses a based of system-defined events for common operations, as listed below.
 
-|Event| ID | Description|
-|-----|----|------------|
-|PROCESS_EVENT_NONE            | 0x80 | |
-|PROCESS_EVENT_INIT            | 0x81 | Delivered to a process when it is started. |
-|PROCESS_EVENT_POLL            | 0x82 | Delivered to a process being polled. |
-|PROCESS_EVENT_EXIT            | 0x83 | Delivered to an exiting a process. |
-|PROCESS_EVENT_SERVICE_REMOVED | 0x84 | |
-|PROCESS_EVENT_CONTINUE        | 0x85 | |
-|PROCESS_EVENT_MSG             | 0x86 | |
-|PROCESS_EVENT_EXITED          | 0x87 | Delivered to all processed about an exited process. |
-|PROCESS_EVENT_TIMER           | 0x88 | |
-|PROCESS_EVENT_COM             | 0x89 | |
-|PROCESS_EVENT_MAX             | 0x8a | The maximum number of the system-defined events. |
+|Event                         | ID   | Description                                            |
+|------------------------------|------|--------------------------------------------------------|
+|PROCESS_EVENT_NONE            | 0x80 | Unused.                                                |
+|PROCESS_EVENT_INIT            | 0x81 | Delivered to a process when it is started.             |
+|PROCESS_EVENT_POLL            | 0x82 | Delivered to a process being polled.                   |
+|PROCESS_EVENT_EXIT            | 0x83 | Delivered to an exiting a process.                     |
+|PROCESS_EVENT_SERVICE_REMOVED | 0x84 | Unused.                                                |
+|PROCESS_EVENT_CONTINUE        | 0x85 | Delivered to a paused process when resuming execution. |
+|PROCESS_EVENT_MSG             | 0x86 | Delivered to a process upon a sensor event.            |
+|PROCESS_EVENT_EXITED          | 0x87 | Delivered to all processes about an exited process.    |
+|PROCESS_EVENT_TIMER           | 0x88 | Delivered to a process when one of its timers expired. |
+|PROCESS_EVENT_COM             | 0x89 | Unused.                                                |
+|PROCESS_EVENT_MAX             | 0x8a | The maximum number of the system-defined events.       |
 ```
 
 ### User-defined Events
