@@ -98,7 +98,6 @@ Contiki-NG uses a based of system-defined events for common operations, as liste
 |PROCESS_EVENT_TIMER           | 0x88 | Delivered to a process when one of its timers expired. |
 |PROCESS_EVENT_COM             | 0x89 | Unused.                                                |
 |PROCESS_EVENT_MAX             | 0x8a | The maximum number of the system-defined events.       |
-```
 
 ### User-defined Events
 
