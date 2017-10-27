@@ -6,7 +6,12 @@ Most of Contiki-NG is written in the standard C programming language, with the e
 
 Read [more about Contiki-NG, its history and differences with Contiki classic.](https://github.com/contiki-ng/contiki-ng/wiki/More-about-Contiki%E2%80%90NG)
 
-Join our community on Gitter! https://gitter.im/contiki-ng
+Contiki-NG online:
+* GitHub repository: https://github.com/contiki-ng/contiki-ng
+* Documentation: https://github.com/contiki-ng/contiki-ng/wiki
+* Gitter: https://gitter.im/contiki-ng
+* Twitter: https://twitter.com/contiki_ng
+* Web site: http://contiki-ng.org
 
 # Documentation
 
