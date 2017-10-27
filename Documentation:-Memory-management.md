@@ -3,7 +3,7 @@ When being restricted to static memory, programmers have to guess the maximum us
 
 # MEMB: Memory Blocks
 
-The MEMB library, declared in `os/lib/memb.h` provides a set of memory block management functions.  Memory blocks are allocated as an array of objects of constant size and are placed in static memory. The API is shown below:
+The MEMB library, declared in `os/lib/memb.h`, provides a set of memory block management functions.  Memory blocks are allocated as an array of objects of constant size and are placed in static memory. The API is shown below:
 
 | Function                                    | Purpose                                   |
 |---------------------------------------------|-------------------------------------------|
