@@ -29,7 +29,12 @@ For an extensive list of configuration parameters, see https://github.com/contik
 
 ## DAG Advertisement
 
-When a node starts running as DAG root (whether it is border router or not), it will advertise the DAG with DIOs (DODAG Information Object). This is done following a Trickle timer, configured as follows:
+When a node starts running as DAG root (whether it is border router or not), it will advertise the DAG with DIOs (DODAG Information Object).
+DIO transmissions follow a Trickle timer.
+Some important configuration parameters are:
+* `NETSTACK_MAX_ROUTE_ENTRIES`: the number of routing entries at the root, which must be set to at least the network size
+* `RPL_CONF_SUPPORTED_OFS`: a list of Objective Functions embedded in the node, any of which can be selected at run-time
+* `RPL_CONF_OF_OCP`: the Objective Function advertised by the root.
 * `RPL_CONF_DIO_INTERVAL_MIN`: the minimum Trickle interval is `2^RPL_CONF_DIO_INTERVAL_MIN` milliseconds. A value of 12 for instance results in 4.096 seconds.
 * `RPL_CONF_DIO_INTERVAL_DOUBLINGS`: the maximum Trickle interval is `2^(RPL_CONF_DIO_INTERVAL_MIN+RPL_CONF_DIO_INTERVAL_DOUBLINGS)` milliseconds. A value of 8 (with a min doubling interval of 12) results in a maximum period of 1048.576 seconds (about 17 minutes).
 * `RPL_CONF_DIO_REDUNDANCY`: the Trickle redundancy constant, used to suppress DIO transmissions in dense networks. Disabled by default in RPL Lite (value of 0).
@@ -55,15 +60,15 @@ After enough probing, the node will select a neighbor as preferred parent. It wi
 
 After receiving a DAO-ACK, nodes know they are fully part of the network and reachable.
 Only then will they start advertising DIOs in turn, and let more nodes join, forming a multi-hop mesh network.
+* `RPL_CONF_LEAF_ONLY`: if this is set, the node will join but only as a leaf, i.e., it will not send any DIO and will never be selected as parent
 
-## 
+## DAG maintenance
 
-* `RPL_CONF_DELAY_BEFORE_LEAVING`
-* `NETSTACK_MAX_ROUTE_ENTRIES`
-* `RPL_CONF_OF_OCP`
-* `RPL_CONF_SUPPORTED_OFS`
-* `RPL_CONF_LEAF_ONLY`
+When a node is part of a DAG, it will constantly maintain link estimates via probing, keep its preferred parent up to date, and advertise the DAG root accordingly. RPL local repairs (reset Trickle timer, reset link statistics) are performed when needed as required in the standard. When a node undergoes a significant rank change, it will also reset its Trickle timer for quicker topology update:
+* `RPL_CONF_SIGNIFICANT_CHANGE_THRESHOLD`: the rank change threshold for Trickle reset. Whenever the current rank differs form the last advertised rank by at least this threshold, the node resets its Trickle.
 
-* `RPL_CONF_DAG_LIFETIME`
+When a node finds no more suitable preferred parent, it will start poisoning, i.e., advertise an infinite rank to let its sub-DAG know it no longer is a valid parent. It will then leave the network after a delay:
+* `RPL_CONF_DELAY_BEFORE_LEAVING`: the delay after which a node actually leaves a network, by default, 5 minutes.
 
-* `RPL_CONF_SIGNIFICANT_CHANGE_THRESHOLD`
+During this delay, the node performs poisoning. Meanwhile, it also starts sending periodic DIS again, in hope to discover a new usable parent. If this happens, the node will directly stop poisoning and consider itself part of the DAG again. If note, it will effectively leave the DAG after the delay and send DIS until it joins a new DAG.
+
