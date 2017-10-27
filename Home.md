@@ -20,8 +20,6 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
-* [TODO UDP/IPv6 Networking](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-programming)
-* [NullNet Networking](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet-programming)
 * We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc)
 
 ## Key networking modules and services
