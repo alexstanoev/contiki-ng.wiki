@@ -16,8 +16,8 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 ## Programming Contiki-NG
 
 * [Introduction to Contiki-NG Programming](https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming)
-* [TODO Processes and threads](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-threads)
-* [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-timers-and-events)
+* [Processes and events](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
+* [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
 * We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc)
