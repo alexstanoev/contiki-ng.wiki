@@ -35,7 +35,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 
 ## Storage systems
 * [Coffee File System](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Coffee)
-* [TODO Antelope database management system](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Antelope)
+* [Antelope database management system](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Antelope)
 
 ## The Contiki-NG platforms
 
