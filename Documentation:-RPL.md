@@ -52,7 +52,13 @@ Whenever heading a DIO, the node might chose to join the DAG. The first thing ne
 
 ## Preferred parent selection
 
-After enough probing, the node will select a neighbor as preferred parent. It will then register itself through a DAO (Destination Advertisement Object). In non-storing mode (only mode in RPL lite), the DAO is sent directly to the root, using global IPv6 addresses. Upon receiving the DAO, the root will add the node to its routing state: it will store the child-parent relationship, used later for source routing. In RPL Lite, by default, DAO messages have the 'K' bit set, which means they must be acknowledged by the root:
+After enough probing, the node will select a neighbor as preferred parent. This is according to the selected Objective Function and metric. By default, MRHOF and ETX are used. There are a number of important configuration parameters for link estimation and Objective Function:
+* `LINK_STATS_CONF_INIT_ETX_FROM_RSSI`: this is part of the `link-stats` module. When set (default), nodes estimate their neighbors' link quality when first hearing from them, based on the RSSI of, e.g, an incoming DIO. For a deeper understanding of how this is calculated, as well as how link quality is later maintained, take a look at `link-stats.c`
+* `RPL_MRHOF_CONF_SQUARED_ETX`: when set, MRHOF will square the link ETX before adding it to the parent rank for path cost calculation. Enabled by default. This results in more reliable paths, as it penalizes higher link ETX. Stronger links are typically selected, at the expanse of longer paths and higher churn.
+
+## Route registration
+
+Once a preferred parent is chosen will then register itself through a DAO (Destination Advertisement Object). In non-storing mode (only mode in RPL lite), the DAO is sent directly to the root, using global IPv6 addresses. Upon receiving the DAO, the root will add the node to its routing state: it will store the child-parent relationship, used later for source routing. In RPL Lite, by default, DAO messages have the 'K' bit set, which means they must be acknowledged by the root:
 * `RPL_CONF_DAO_RETRANSMISSION_TIMEOUT`: the delay after which nodes resend their DAO in case no DAO-ACK was received
 * `RPL_CONF_DAO_MAX_RETRANSMISSIONS`: the maximum number of DAO retransmissions
 * `RPL_CONF_DEFAULT_LIFETIME_UNIT`: the unit, in seconds, used for lifetime in DAO messages
