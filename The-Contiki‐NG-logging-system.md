@@ -14,7 +14,7 @@ Finally, the log level can be changed at run-time, e.g. using the Shell ([tutori
 # Supporting the logging system in a module
 
 To support per-module logging, a module must define its own flag, e.g. `LOG_CONF_LEVEL_RPL`. The `.c` files that implement the module must then set the following:
-```
+```c
 #include "sys/log.h"
 #define LOG_MODULE "RPL"
 #define LOG_LEVEL LOG_LEVEL_RPL
@@ -23,7 +23,7 @@ To support per-module logging, a module must define its own flag, e.g. `LOG_CONF
 The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module. The log level is then set to `LOG_LEVEL_RPL`. It is perfectly possible, while in a debug process, to override the last line with a different log level, for per-file log level.
 
 To issue a log, use:
-```
+```c
 LOG_ERR("some error code (%u)\n", 42);
 LOG_WARN("some warning\n");
 LOG_INFO("some information\n");
@@ -36,7 +36,7 @@ At run-time, when the log level is set to e.g. LOG_LEVEL_ERR, this results in:
 ```
 
 To append a string to the current line, use the variant of the macros that are suffixed with `_`. For instance:
-```
+```c
 LOG_ERR("some error message.. ");
 LOG_ERR_("continued\n");
 ```
@@ -47,7 +47,7 @@ Will issue:
 ```
 
 Finally, the module provides macros suffixed with `_LLADDR` and `_6ADDR` for convenient logging of link-layer addresses and IPv6 addresses, respectively. Example usage:
-```
+```c
 LOG_INFO("adding global IP address ");
 LOG_INFO_6ADDR(&ipaddr);
 LOG_INFO_("\n");
