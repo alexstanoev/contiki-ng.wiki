@@ -30,7 +30,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [IPv6 networking stack](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6)
 * [IPv6 multicast](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL)
-* [TODO The CoAP application-layer protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
+* [The CoAP application-layer protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
 * [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
 
 ## Storage systems
