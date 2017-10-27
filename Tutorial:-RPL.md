@@ -1,4 +1,6 @@
-We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look at how the RPL protocol ([doc:rpl]). In Contiki-NG, RPL, through the RPL-lite implementation, is used by default. Compile the example, and flash two or more nodes. Select one node that will act as DAG root, i.e., initiate the construction of a RPL network. Log in to this node.
+We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look at how the RPL protocol ([doc:rpl]). To start with, we will build a stand-alone network, that is, with no connectivity to outside networks. The next tutorial ([tutorial:rpl-border-router]) will show you how add Internet connectivity with via a border router.
+
+In Contiki-NG, RPL is enabled by default, with the RPL-lite implementation. Compile the example, and flash two or more nodes. Select one node that will act as DAG root, i.e., initiate the construction of a RPL network. Log in to this node.
 
 Using the shell, set the node as border router with `rpl-set-root`:
 ```
@@ -69,8 +71,6 @@ Received ping reply from fd00::212:4b00:616:fcc, len 4, ttl 64, delay 7 ms
 
 You can manually reset the Trickle timer and neighbor entries with a RPL local repair, using the shell command `rpl-local-repair`.
 Or you can even re-initiate the DAG construction from scratch with a RPL global repair, using `rpl-global-repair`.
-
-The next tutorial ([tutorial:rpl-border-router]) will show you how to set up a RPL border router, providing your network with Internet connectivity.
 
 [doc:rpl]: https://github.com/sics-iot/contiki/wiki/Documentation:-RPL
 [tutorial:rpl-border-router]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router
