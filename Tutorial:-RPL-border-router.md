@@ -1,5 +1,5 @@
 This tutorial assumes you have already run [tutorials:rpl].
-We will now set up a node as border router, so that it acts as an Internet access point to the RPL entire network.
+We will now set up a node as border router, acting not only as DAG root but also as Internet access point for all nodes in the network.
 
 First, program one or several nodes with `hello-world` (which has RPL enabled). Then, go to `examples/ipv6/rpl-border-router`, compile and upload the example to the node you want to use as border router. The Makefile in this examples includes a number of targets that help setting up the border router on the host (e.g. linux) side. We will use target `connect-router`:
 ```
