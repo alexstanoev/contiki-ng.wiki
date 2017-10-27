@@ -11,7 +11,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [The Contiki-NG build system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system)
 * [The Contiki-NG logging system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-logging-system)
-* [TODO Toolchain installation](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation)
+* [Toolchain installation](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation)
 
 ## Programming Contiki-NG
 
