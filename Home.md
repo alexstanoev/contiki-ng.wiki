@@ -59,7 +59,6 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
 * [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
-* [TODO CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
 * [TODO Running Contiki in Cooja](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki-in-Cooja)
 * [TODO Running Contiki in Renode](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki-in-Renode)
