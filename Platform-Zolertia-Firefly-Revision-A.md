@@ -34,5 +34,5 @@ Firefly pin-out
 
 ![Firefly Revision A pin-out (front)][firefly-reva-pinout-front]
 
-[firefly-reva-pinout-front]: https://sics-iot.github.io/images/firefly-reva-pinout-front.png "Firefly Revision A pin-out (front)"
-[firefly-reva]: https://sics-iot.github.io/images/firefly-reva.jpg "Zolertia Firefly Revision A breakout board"
+[firefly-reva-pinout-front]: https://contiki-ng.github.io/images/firefly-reva-pinout-front.png "Firefly Revision A pin-out (front)"
+[firefly-reva]: https://contiki-ng.github.io/images/firefly-reva.jpg "Zolertia Firefly Revision A breakout board"

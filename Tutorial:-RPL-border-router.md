@@ -72,4 +72,4 @@ PING fd00::212:4b00:616:fc4(fd00::212:4b00:616:fc4) 56 data bytes
 64 bytes from fd00::212:4b00:616:fc4: icmp_seq=2 ttl=63 time=38.7 ms
 ```
 
-[tutorials:rpl]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL
+[tutorials:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL

@@ -22,4 +22,4 @@ To work out of the box, the firefly includes a PCB antenna for the Sub-1GHz inte
 
 The firefly can be programmed and debugged over JTAG and USB.  The board has a CP2104 USB to serial converter with a PIC, it allows to program the CC2538 without having to manually to put the device in bootloader mode.
 
-[firefly]: https://sics-iot.github.io/images/firefly.png "Zolertia RE-Firefly breakout board"
+[firefly]: https://contiki-ng.github.io/images/firefly.png "Zolertia RE-Firefly breakout board"

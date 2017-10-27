@@ -43,6 +43,6 @@ Node IPv6 addresses:
 
 Awesome, our node already has an IPv6 address! This is a link-local address (prefix `fe80`), auto-configured from the node's MAC address through EUI-64. We will get started with IPv6 communication in [tutorial:ipv6-ping].
 
-[tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
-[tutorial:logging]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging
-[tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
+[tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
+[tutorial:logging]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging
+[tutorial:ipv6-ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping

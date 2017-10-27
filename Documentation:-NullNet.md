@@ -34,4 +34,4 @@ nullnet_set_input_callback(input_callback);
 
 The function `input_callback` will be called by NullNet upon every packet reception, both unicast or broadcast. The function arguments provide a pointer to the payload, the payload length, and the link-layer addresses of the source and destination. For broadcast, `dest` is set to `linkaddr_null`.
 
-[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki‐NG-configuration-system
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki‐NG-configuration-system

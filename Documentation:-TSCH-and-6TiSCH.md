@@ -15,8 +15,8 @@ This implementation is presented in depth and evaluated in our paper: [*TSCH and
 The scheduler Orchestra is detailed in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
 
 More documentation on:
-* [Orchestra](https://github.com/sics-iot/contiki/wiki/Orchestra)
-* [The 6top sub-layer](https://github.com/sics-iot/contiki/wiki/6TiSCH-6top-sub-layer)
+* [Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Orchestra)
+* [The 6top sub-layer](https://github.com/contiki-ng/contiki-ng/wiki/6TiSCH-6top-sub-layer)
 
 # Features
 

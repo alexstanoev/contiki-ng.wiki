@@ -136,6 +136,6 @@ If you need to save ROM, you can consider the following:
 
 There are many other parameters that affect RAM/ROM usage. You can inspect `os/contiki-default-conf.h` as well as platform-specific `contiki-conf.h` files for inspiration. Or use `.flashprof` and `.ramprof` to identify the hotspots.
 
-[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-configuration-system
-[tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
-[platform:remote]: https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system
+[tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
+[platform:remote]: https://github.com/contiki-ng/contiki-ng/wiki/Zolertia-RE-Mote-platform-(revision-B)

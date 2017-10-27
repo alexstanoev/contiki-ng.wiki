@@ -67,11 +67,11 @@ TSCH status:
 
 With security enabled, all EBs are authenticated, and all data traffic is both encrypted and authenticated. To force a node to only join secure networks, set `TSCH_CONF_JOIN_SECURED_ONLY`.
 
-[doc:tsch]: https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH
-[doc:tsch-logs]: https://github.com/sics-iot/contiki/wiki/Documentation%3A-TSCH-and-6TiSCH/_edit#per-slot-logging
-[tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
-[tutorial:logging]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Logging
-[tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
-[tutorial:rpl]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL
-[tutotiral:rpl-border-router]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router
-[tutorial:ram-rom-usage]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RAM-and-ROM-usage
+[doc:tsch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH
+[doc:tsch-logs]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation%3A-TSCH-and-6TiSCH/_edit#per-slot-logging
+[tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell
+[tutorial:logging]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging
+[tutorial:ipv6-ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
+[tutorial:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL
+[tutotiral:rpl-border-router]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router
+[tutorial:ram-rom-usage]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage

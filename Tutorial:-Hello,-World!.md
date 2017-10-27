@@ -95,6 +95,6 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
 
-[doc:toolchain-installation]: https://github.com/sics-iot/contiki/wiki/Toolchain-installation
-[doc:build-system]: https://github.com/sics-iot/contiki/wiki/The-Contiki%E2%80%90NG-build-system
-[doc:programming]: https://github.com/sics-iot/contiki/wiki/Introduction-to-Contiki-NG-Programming
+[doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
+[doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming

@@ -47,7 +47,7 @@ Node IPv6 neighbors:
 -- fe80::212:4b00:616:fc4 <-> 0012.4b00.0616.0fc4, router 0, state Reachable 
 ```
 
-[doc:ipv6]: https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6
-[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
-[tutorial:hello-world]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Hello,-World!
-[tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
+[doc:ipv6]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-configuration-system
+[tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
+[tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell

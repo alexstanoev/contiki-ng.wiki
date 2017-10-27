@@ -62,5 +62,5 @@ or, with `LOG_CONF_WITH_COMPACT_ADDR` enabled:
 [INFO: RPL] adding global IP address 6G-dddd
 ```
 
-[doc:configuration]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-configuration-system
-[tutorial:shell]: https://github.com/sics-iot/contiki/wiki/Tutorial:-Shell
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-configuration-system
+[tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell

@@ -72,6 +72,6 @@ Received ping reply from fd00::212:4b00:616:fcc, len 4, ttl 64, delay 7 ms
 You can manually reset the Trickle timer and neighbor entries with a RPL local repair, using the shell command `rpl-local-repair`.
 Or you can even re-initiate the DAG construction from scratch with a RPL global repair, using `rpl-global-repair`.
 
-[doc:rpl]: https://github.com/sics-iot/contiki/wiki/Documentation:-RPL
-[tutorial:rpl-border-router]: https://github.com/sics-iot/contiki/wiki/Tutorial:-RPL-border-router
-[tutorial:ipv6-ping]: https://github.com/sics-iot/contiki/wiki/Tutorial:-IPv6-ping
+[doc:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL
+[tutorial:rpl-border-router]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router
+[tutorial:ipv6-ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping

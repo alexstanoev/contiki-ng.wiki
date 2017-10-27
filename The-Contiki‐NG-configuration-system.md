@@ -76,7 +76,7 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
 
-[doc:build-system]: https://github.com/sics-iot/contiki/wiki/The-Contiki-NG-build-system
-[doc:6tisch]: https://github.com/sics-iot/contiki/wiki/Documentation:-TSCH-and-6TiSCH
-[doc:ipv6]: https://github.com/sics-iot/contiki/wiki/Documentation:-IPv6
-[doc:nullnet]: https://github.com/sics-iot/contiki/wiki/Documentation:-NullNet
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-build-system
+[doc:6tisch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH
+[doc:ipv6]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6
+[doc:nullnet]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet

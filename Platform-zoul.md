@@ -3,11 +3,11 @@ Zolertia Zoul core module
 
 Zolertia Zoul Platforms Documentation
 =====================================
-* https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly
-* https://github.com/sics-iot/contiki/wiki/Platform-Zolertia-Firefly-Revision-A
-* https://github.com/sics-iot/contiki/wiki/Zolertia-Orion-Ethernet-Router
-* https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-A)
-* https://github.com/sics-iot/contiki/wiki/Zolertia-RE-Mote-platform-(revision-B)
+* https://github.com/contiki-ng/contiki-ng/wiki/Platform-Zolertia-Firefly
+* https://github.com/contiki-ng/contiki-ng/wiki/Platform-Zolertia-Firefly-Revision-A
+* https://github.com/contiki-ng/contiki-ng/wiki/Zolertia-Orion-Ethernet-Router
+* https://github.com/contiki-ng/contiki-ng/wiki/Zolertia-RE-Mote-platform-(revision-A)
+* https://github.com/contiki-ng/contiki-ng/wiki/Zolertia-RE-Mote-platform-(revision-B)
 
 Zolertia Zoul Module
 =====================================
@@ -287,7 +287,7 @@ Main contributor: Antonio Lignan <alinan@zolertia.com> <antonio.lignan@gmail.com
 [uniflash]: http://processors.wiki.ti.com/index.php/Category:CCS_UniFlash "UniFlash"
 [pandoc]: http://johnmacfarlane.net/pandoc/ "Pandoc - a universal document converter"
 [hackster]: https://www.hackster.io/zolertia "Zolertia Hackster Channel"
-[zoul]: https://sics-iot.github.io/images/zoul-front.png "Zolertia Zoul Module"
-[zoul-pinout-front]: https://sics-iot.github.io/images/zoul-pinout-front.png "Zoul pin-out (front)"
-[zoul-pinout-back]: https://sics-iot.github.io/images/zoul-pinout-back.png "Zoul pin-out (back)"
+[zoul]: https://contiki-ng.github.io/images/zoul-front.png "Zolertia Zoul Module"
+[zoul-pinout-front]: https://contiki-ng.github.io/images/zoul-pinout-front.png "Zoul pin-out (front)"
+[zoul-pinout-back]: https://contiki-ng.github.io/images/zoul-pinout-back.png "Zoul pin-out (back)"
 [IoT5days]: https://github.com/alignan/IPv6-WSN-book "IoT in Five days online book"
