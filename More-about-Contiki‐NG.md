@@ -1,9 +1,13 @@
+Contiki-NG is an operating system for resource-constrained devices in the Internet of Things. Contiki-NG contains an RFC-compliant, low-power IPv6 communication stack, enabling Internet connectivity. The system runs on a variety of platforms based on energy-efficient architectures such as the ARM Cortex-M3 and the Texas Instruments MSP430. The code footprint is on the order of a 100 kB, and the memory usage can be configured to be as low as 10 kB.
+
 In 2017, Contiki-NG started as a fork of the Contiki operating system with the following goals:
 * Focus on dependable (reliable and secure), standard-based IPv6 communication;
 * Focus on modern IoT platforms, e.g. ARM Cortex M3 and other 32-bit MCUs;
 * Modernize the structure, configuration, logging and platforms, to reflect the goals above;
 * Improve the documentation, both code API, module description, and tutorials;
 * Implement a more agile development process, with easier inclusion of new features, and with periodic releases.
+
+Most of Contiki-NG is written in the standard C programming language, with the exception of some architecture-specific code that may use compiler extensions and assembly language. The source code is available as open source with a [3-clause BSD license](https://github.com/contiki-ng/contiki-ng/wiki/License).
 
 # Main Changes
 A non-exhaustive list of new features and changes to Contiki is provided below:
