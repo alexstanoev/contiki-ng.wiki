@@ -20,6 +20,8 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
+* [TODO UDP/IPv6 Networking](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-programming)
+* [NullNet Networking](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet-programming)
 * We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc)
 
 ## Key networking modules and services
@@ -27,7 +29,7 @@ Read [more about Contiki-NG, its history and differences with Contiki classic.](
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
-* [IPv6 networking stack](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6)
+* [TODO: DOCUMENT UDP INTERFACE IPv6 networking stack](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6)
 * [IPv6 multicast](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL)
 * [The CoAP application-layer protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
