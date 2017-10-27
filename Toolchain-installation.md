@@ -10,8 +10,8 @@ Create a new VMWare image in VMWare with at least 10 GB disk and select the down
 After the installation is done, update the system to latest version but **do not** upgrade to new release (dist-upgrade).
 
 ```bash
-$ sudo apt update
-$ sudo apt upgrade
+sudo apt update
+sudo apt upgrade
 ```
 
 ## Install development tools for Contiki-NG
