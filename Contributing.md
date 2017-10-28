@@ -24,7 +24,7 @@ Please adhere to the following guidelines:
 * Doxygen comments are encouraged.
 * For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page.
 
-# Pull Request Merging Policy
+# Pull request merging policy
 
 Pull requests (PRs) are reviewed by the [merge team](https://github.com/orgs/contiki-ng/teams/maintainers/members).
 It is up to the maintainers to decide if their review alone is sufficient for merging.
