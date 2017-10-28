@@ -1,5 +1,3 @@
-STILL A LOT OF OLD CONTENT, MORE WORK NEEDED
-
 # What to contribute
 
 We obviously welcome all bug fixes and general improvements! We
