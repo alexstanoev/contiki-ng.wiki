@@ -1,4 +1,4 @@
-THIS IS OLD CONTENT -- UPDATE
+THIS IS OLD CONTENT, WITH SOME MOVED TO https://github.com/contiki-ng/contiki-ng/wiki/Code-style -- UPDATE
 
 Code Contributions
 ==================
