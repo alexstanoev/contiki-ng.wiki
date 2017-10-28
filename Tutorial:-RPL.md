@@ -120,7 +120,7 @@ Node > [INFO: RPL       ] creating hop-by-hop option
 Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, new link metric 215
 ```
 
-The root received the DAO:
+The root receives the DAO:
 ```
 Root > [INFO: RPL       ] received a DAO from fd00::212:4b00:616:fc4, seqno 241, lifetime 30, prefix fd00::212:4b00:616:fc4, prefix length 128, parent fd00::212:4b00:616:fcc 
 Root > [INFO: RPL       ] NS: updating link, child fd00::212:4b00:616:fcc, parent (NULL IP addr), lifetime 4294967295, num_nodes 1
