@@ -71,8 +71,7 @@ We require that all code contributed to the Contiki tree follows the
 same code formatting as the existing Contiki code. We are very strict
 on this.
 
-Code must be formatted according to
-[contiki/doc/code-style.c](https://github.com/contiki-os/contiki/blob/master/doc/code-style.c).
+Code must be formatted according to [doc:code-style].
 
 The Contiki source tree contains scripts to assist with correct code formatting
 and we recommend [Uncrustify](http://uncrustify.sourceforge.net/) as the
@@ -108,25 +107,6 @@ This is _not_ a silver bullet and developer intervention is still required. Belo
 * `while(<condition>);` will become `while(<condition>) ;` (space incorrectly added after closing paren)
 
 * ﻿﻿`asm("wfi");` becomes `asm ("wfi");`: A space gets added before the opening paren, because the `asm` keyword stops this from getting interpreted as a normal function call / macro invocation. This is only a problem with `asm`. For instance, ﻿﻿`foo("bar");` gets formatted correctly.
-
-Naming
-------
-
-We require that all code contributed to the Contiki tree follow the
-Contiki source code naming standard:
-
-* File names are composed of lower-case characters and dashes. Like
-  this: simple-udp.c
-* Variable and function names are composed of lower-case characters
-  and underscores. Like this: simple_udp_send();
-* Variable and function names that are visible outside of their module
-  must begin with the name of the module. Like this:
-  simple_udp_send(), which is in the simple-udp module, declared in
-  simple-udp.h, and implemented in simple-udp.c.
-* C macros are composed of upper-case characters and underscores. Like
-  this: PROCESS_THREAD().
-* Configuration definitions begin with the module name and CONF_. Like
-  this: PROCESS_CONF_NUMEVENTS.
 
 How to Contribute Code
 ----------------------
@@ -278,3 +258,4 @@ relevant pull requests at a reasonable frequency and to make sure travis keeps
 passing. In other words, we just want platforms to stay healthy over time and
 to thus avoid becoming very broken / obsolete.
 
+[doc:code-style]: (https://github.com/contiki-ng/contiki-ng/wiki/Code-style
