@@ -28,7 +28,7 @@ Online presence:
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
 * [TODO Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
-* We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc)
+* We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc/modules)
 
 ## Key networking modules and services
 
