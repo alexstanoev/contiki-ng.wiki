@@ -217,4 +217,4 @@ relevant pull requests at a reasonable frequency and to make sure travis keeps
 passing. In other words, we just want platforms to stay healthy over time and
 to thus avoid becoming very broken / obsolete.
 
-[doc:code-style]: (https://github.com/contiki-ng/contiki-ng/wiki/Code-style
+[doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
