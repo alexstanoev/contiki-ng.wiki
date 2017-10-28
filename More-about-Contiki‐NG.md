@@ -5,11 +5,12 @@ In 2017, Contiki-NG started as a fork of the Contiki operating system with the f
 * Improve the documentation, both code API, module description, and tutorials;
 * Implement a more agile development process, with easier inclusion of new features, and with periodic releases.
 
-# Main Changes
-A non-exhaustive list of new features and changes to Contiki is provided below:
+# Major differences with classic Contiki:
+A non-extensive list of new features and changes to Contiki is provided below:
 * Network stack: the former RDC and MAC layers are now merged as a single layer, MAC, to better match how standard protocols are defined. The LLSEC layer no longer exists -- link-layer security is implemented by the MAC instead. The NET layer has a more extensive API, with output function and callback. The legacy Rime and IPv4 stacks are gone. NullNet was added, for non-IPv6 networking.
 * New structure: all apps are moved as module inside Contiki-NG's main system directory: `os`. All hardware-specific code, i.e. `dev`, `cpu` and `platform` is moved under a top-level directory `arch`. More restructuring was done, mostly with `os/net` and `os/services`. Cooja is now moved as a separate repository, to cleanly segregate development of both projects.
-* General cleanup: We removed legacy platforms, modules and protocols. This includes the 8-bit platforms, most 16-bit platforms, the Contiki GUI, non-standard MAC and NET layers, dead code etc. The total number of lines of code in the repository was reduced by about 50%. The cleanup made global changes a lot easier to operate, and enabled many simplifications and optimizations.
+* General cleanup: We removed legacy platforms, modules, protocols and examples. This includes the 8-bit platforms, most 16-bit platforms, the Contiki GUI, non-standard MAC and NET layers, dead code etc. The total number of lines of code in the repository was reduced by about 50%. The cleanup made global changes a lot easier to operate, and enabled many simplifications and optimizations.
+* Main: the platform-specific main files were replaced by a single, common Contiki-NG main with a number of platform-specific hooks.
 * Configuration: we made configuration simpler and consistent across platforms, e.g. fixed the order of inclusion of configuration files.
 * RPL-lite: a lightweight implementation of RPL tailored for reliable end-to-end delivery. RPL-lite was validated experimentally in testbeds of all scales and densities, achieving up to 99.999% delivery in downwards routing (see [paper:five-nines-reliability]).
 * 6top: the sublayer defined by IETF 6TiSCH to interface IEEE 802.15.4 TSCH with 6LoWPAN. 6top was successfully tested for inter-operability with other implementations including OpenWSN at the ETSI Plugtest in Prague, July 2017.
