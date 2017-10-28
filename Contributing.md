@@ -91,11 +91,11 @@ In Git terminology this is equivalent to:
 * Make sure you have the original contiki repo as origin.
 ```bash
 $ git remote -v
-contiki-orig     https://github.com/contiki-os/contiki.git
+contiki-orig     https://github.com/contiki-ng/contiki-ng.git
 ```
 * If not add it
 ```bash
-$ git remote add contiki-orig https://github.com/contiki-os/contiki.git
+$ git remote add contiki-orig https://github.com/contiki-ng/contiki-ng.git
 ```
 * Make sure you have the latest version of your remotes
 ```bash
