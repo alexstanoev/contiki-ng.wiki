@@ -1,6 +1,22 @@
-Below is an example .c files that complies with the Contiki-NG code style:
+# Naming
 
-```
+* File names are composed of lower-case characters and dashes. Like
+  this: `simple-udp.c`
+* Variable and function names are composed of lower-case characters
+  and underscores. Like this: `simple_udp_send()`
+* Variable and function names that are visible outside of their module
+  must begin with the name of the module. Like this:
+  `simple_udp_send()`, which is in the `simple-udp` module, declared in
+  `simple-udp.h`, and implemented in `simple-udp.c`
+* C macros are composed of upper-case characters and underscores. Like
+  this: `PROCESS_THREAD()`
+* Configuration definitions begin with the module name and CONF_. Like
+  this: `PROCESS_CONF_NUMEVENTS`
+
+# Example file
+
+Below is an example .c files that complies with the Contiki-NG code style:
+```c
 /**
  * \defgroup coding-style Coding style
  *
