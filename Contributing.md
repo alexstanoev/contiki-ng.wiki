@@ -69,4 +69,4 @@ The documentation should include:
 
 [github:about-pull-requests]: https://help.github.com/articles/about-pull-requests/
 [doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
-[doc:new-platforms]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing/_edit#new-platforms
+[doc:new-platforms]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
