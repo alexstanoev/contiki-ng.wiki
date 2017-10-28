@@ -24,6 +24,7 @@ Access rules for `uip_buf`:
 In addition to the payload, `packetbuf` carries a number of attributes / meta-data (see `packetbuf.h`).
 Once the packet is ready, 6LoWPAN passes it to the MAC layer for transmission.
 Likewise, when receiving packets, the MAC layer passes packets to 6LoWPAN via `packetbuf`.
+The `packetbuf` API is detailed at [doxygen:packetbuf].
 
 Access rules for `packetbuf`:
 * only from 6LoWPAN or below, but not from any layer above
@@ -41,3 +42,5 @@ The MAC layers CSMA and TSCH also use `queuebuf` for their transmit queues.
 Access rules for `queuebuf`:
 * only from 6LoWPAN or below, but not from any layer above
 * outside of interrupt context, or from interrupt context if the `queuebuf` instance is protected with a lock (like in TSCH)
+
+[doxygen:packetbuf]: https://contiki-ng.github.io/ngdoc/group__packetbuf.html
