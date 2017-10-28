@@ -73,9 +73,10 @@ Online presence:
 
 # Organization, etc.
 
-* [TODO Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
+* [TODO REVIEW Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
 * [TODO REWORK Contributing](https://github.com/contiki-ng/contiki-ng/wiki/Contributing)
 * [Code style](https://github.com/contiki-ng/contiki-ng/wiki/Code-style)
+* [TODO Release cycle](https://github.com/contiki-ng/contiki-ng/wiki/Release-cycle)
 * [TODO FINALIZE Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
 * [TODO Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
 
