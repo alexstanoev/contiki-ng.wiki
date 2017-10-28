@@ -1,4 +1,4 @@
-THIS IS OLD CONTENT, WITH SOME MOVED TO https://github.com/contiki-ng/contiki-ng/wiki/Code-style -- UPDATE
+STILL A LOT OF OLD CONTENT, MORE WORK NEEDED
 
 Code Contributions
 ==================
@@ -70,59 +70,9 @@ Code must be formatted according to [doc:code-style].
 How to Contribute Code
 ----------------------
 
-When your code is formatted according to the Contiki code style and
-follows the Contiki naming standard, it is time to send it to the
-Contiki maintainers to look at!
-
-All code contributions to Contiki are submitted as [Github pull
-requests](https://help.github.com/articles/using-pull-requests). Pull
-requests will be reviewed and accepted according to the guidelines
-found in the next section.
-
-The basic guidelines to to start a Pull-Request:
-* Create a new branch for your modifications. This branch should be based on the latest contiki master branch.
-* If you already added the commits to another branch you can [cherry-pick](http://git-scm.com/docs/git-cherry-pick) them onto your new branch.
-* Push the new branch to github.
-* Raise the new Pull Requests on this new branch. Raising a Pull Request for the master branch is almost always a bad idea.
-* If changes are requested do not close the pull request but rewrite your history. [Details about rewriting your history](http://git-scm.com/book/en/Git-Tools-Rewriting-History)
-* You now force-push the changes to github. The pull-request is automatically updated.
-
-In Git terminology this is equivalent to:
-* Make sure you have the original contiki repo as origin.
-```bash
-$ git remote -v
-contiki-orig     https://github.com/contiki-ng/contiki-ng.git
-```
-* If not add it
-```bash
-$ git remote add contiki-orig https://github.com/contiki-ng/contiki-ng.git
-```
-* Make sure you have the latest version of your remotes
-```bash
-$ git remote update
-```
-* Create a new branch "my_new_feature" based on the latest contiki master branch
-```bash
-$ git checkout contiki-orig/master -b my_new_feature
-```
-* Add your work. For example by cherry-picking your changes from another branch.
-```bash
-$ git cherry-pick <HASH OF COMMIT>
-```
-* Push to _your_ github repository
-```bash
-$ git push origin my_new_feature
-```
-* Make a Pull Request for that branch
-* Rewrite your history if requested
-```bash
-$ git rebase -i contiki-orig/master
-```
-* As rewriting your history can break things you must force-push the changes. **Warning**: Force-pushing normally is dangerous and you might break things. Make sure you are never force-pushing branches other people are supposed to work with.
-```bash
-$ git push origin my_new_feature -f
-```
-* NOTE: To avoid all the pain of selectively picking commits, rebasing and force-pushing - begin your development with a branch OTHER THAN your master branch, and push changes to that branch after any local commits.
+Contributions to Contiki-NG must be sent via a GitHub Pull Request.
+You first need to clone the repository, push the changes as a branch of your copy, and submit a pull request from there.
+See [github:about-pull-requests] for more information.
 
 Pull Request Merging Policy
 ---------------------------
@@ -217,4 +167,5 @@ relevant pull requests at a reasonable frequency and to make sure travis keeps
 passing. In other words, we just want platforms to stay healthy over time and
 to thus avoid becoming very broken / obsolete.
 
+[github:about-pull-requests]: https://help.github.com/articles/about-pull-requests/
 [doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
