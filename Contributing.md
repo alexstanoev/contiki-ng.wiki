@@ -19,7 +19,8 @@ Please adhere to the following guidelines:
 * Make sure your pull request has one single focus.
 * Write a descriptive pull request message. Explain the advantages and
   disadvantages of your proposed changes.
-* Clean up the commit history. "git rebase -i" is useful for this purpose.  
+* Clean up the commit history. "git rebase -i" is useful for this purpose.
+* Rebase on the latest master.
 * Ensure that all contributed files have a valid copyright statement,
   open-source license, and follow the required code style
   and naming conventions (see [doc:code-style]).
@@ -34,6 +35,8 @@ This is generally the case for very minor changes, removal of unused code, typo 
 This may also apply to code that requires specific expertise such as certain platforms or modules.
 Whenever the reviewer feels that at least another pair of eyes is needed, they simply add the label "review needed".
 In most cases, two approvals is regarded as enough for merging.
+
+Passing all continuous integration tests is a strict requirement before merging.
 
 # Travis continuous Integration
 
