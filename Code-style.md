@@ -18,11 +18,11 @@
 The Contiki source tree contains scripts to assist with correct code formatting
 and we recommend [Uncrustify](http://uncrustify.sourceforge.net/) as the
 preferred auto formatter. Everything is under
-[tools/code-style](https://github.com/contiki-os/contiki/tree/master/tools/code-style).
+[tools/code-style](https://github.com/contiki-ng/contiki-ng/tree/master/tools/code-style).
 
 If you wish, you can format all changed resources in your working tree
 automatically if the
-[tools/code-style/uncrustify-changed.sh](https://github.com/contiki-os/contiki/blob/master/tools/code-style/uncrustify-changed.sh)
+[tools/code-style/uncrustify-changed.sh](https://github.com/contiki-ng/contiki-ng/blob/master/tools/code-style/uncrustify-changed.sh)
 script is added as a [Git pre-commit
 hook](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) to your Git
 configuration.
