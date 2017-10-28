@@ -19,8 +19,8 @@ Please adhere to the following guidelines:
 * Make sure your pull request has one single focus.
 * Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes.
 * Rebase on the latest master and clean up the commit history. "git rebase -i" is useful for this purpose.
-* Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]).
-* Adhere to ISO C99 in all C language source files.
+* Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files.
+* For new features, Travis tests are mandatory. For bug fixes, they are encouraged.
 * Doxygen comments are encouraged.
 * For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page.
 
