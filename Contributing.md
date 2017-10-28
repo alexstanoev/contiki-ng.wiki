@@ -1,8 +1,5 @@
 STILL A LOT OF OLD CONTENT, MORE WORK NEEDED
 
-Code Contributions
-==================
-
 Do you have a new cool feature that you'd like to contribute to
 Contiki? Or a fix for a bug? Great! The Contiki project loves code
 contributions, improvements, and bugfixes, but we require that they
@@ -11,8 +8,7 @@ way.
 
 Additional rules apply for contributions of a new hardware platform.
 
-General Advice
---------------
+# General Advice
 
 The chance of getting your pull request accepted increases considerably
 if you adhere to the following rules in addition to the aforementioned
@@ -47,8 +43,7 @@ Contributions that have been made in research projects, and typically
 do not get maintained thereafter, are better suited for inclusion in
 the Contiki projects repository.
 
-Structuring Commits
--------------------
+# Structuring Commits
 
 * Write descriptive commit messages. They don't have to be very long,
   but you should mention what the commit achieves. Commit messages
@@ -67,15 +62,13 @@ Structuring Commits
 
 Code must be formatted according to [doc:code-style].
 
-How to Contribute Code
-----------------------
+# How to Contribute Code
 
 Contributions to Contiki-NG must be sent via a GitHub Pull Request.
 You first need to clone the repository, push the changes as a branch of your copy, and submit a pull request from there.
 See [github:about-pull-requests] for more information.
 
-Pull Request Merging Policy
----------------------------
+# Pull Request Merging Policy
 
 Pull requests (PRs) are reviewed by the [merge team](https://github.com/orgs/contiki-ng/teams/maintainers/members).
 It is up to the maintainers to decide if their review alone is sufficient for merging.
@@ -84,8 +77,7 @@ This may also apply to code that requires specific expertise such as certain pla
 Whenever the reviewer feels that at least another pair of eyes is needed, they simply add the label "review needed".
 In most cases, two approvals is regarded as enough for merging.
 
-Travis / Regression testing
----------------------------
+# Travis Continuous Integration
 
 [Travis](https://travis-ci.org/) is a service that runs regression
 tests. If you make a pull-request for Contiki this is automatically
@@ -106,8 +98,8 @@ tested at Travis. The configuration is part of the contiki repository
 and testing will therefore work out-of-the-box. At Travis you then get
 an overview of the state of each of your branches.
 
-New Platforms
--------------
+# New Platforms
+
 A new hardware port will be considered for inclusion in mainline Contiki
 if it satisfies the following rules:
 
