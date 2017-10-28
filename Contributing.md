@@ -77,7 +77,7 @@ This may also apply to code that requires specific expertise such as certain pla
 Whenever the reviewer feels that at least another pair of eyes is needed, they simply add the label "review needed".
 In most cases, two approvals is regarded as enough for merging.
 
-# Travis Continuous Integration
+# Travis continuous Integration
 
 [Travis](https://travis-ci.org/) is a service that runs regression
 tests. If you make a pull-request for Contiki this is automatically
