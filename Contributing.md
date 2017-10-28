@@ -17,15 +17,12 @@ In short, you first need to clone the repository, push the changes as a branch o
 
 Please adhere to the following guidelines:
 * Make sure your pull request has one single focus.
-* Write a descriptive pull request message. Explain the advantages and
-  disadvantages of your proposed changes.
-* Clean up the commit history. "git rebase -i" is useful for this purpose.
-* Rebase on the latest master.
-* Ensure that all contributed files have a valid copyright statement,
-  open-source license, and follow the required code style
-  and naming conventions (see [doc:code-style]).
+* Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes.
+* Rebase on the latest master and clean up the commit history. "git rebase -i" is useful for this purpose.
+* Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]).
 * Adhere to ISO C99 in all C language source files.
 * Doxygen comments are encouraged.
+* For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page.
 
 # Pull Request Merging Policy
 
@@ -59,14 +56,9 @@ For new platforms we have the following requirements:
 * The port must demonstrate a certain degree of completeness and maturity
 Common sense applies here
 * The port must provide compile regression tests by extending the existing travis integration testing framework
-* The port must be accompanied with documentation for upload in the wiki.
-The documentation should include:
-  * A getting started guide, including a list of tools required to use the platform and how to install them
-  * A list of things which will work off the shelf
-  * A list of things which are not meant to work, if any
-  * Additional reading resources (e.g. datasheets, hardware user guides, web resources)
-  * A ToDo list, if applicable
+* The port must be accompanied with documentation for upload to the wiki (e.g. [doc:platform-zoul])
 
 [github:about-pull-requests]: https://help.github.com/articles/about-pull-requests/
 [doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
 [doc:new-platforms]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
+[doc:platform-zoul]: https://github.com/contiki-ng/contiki-ng/wiki/Platform-zoul
