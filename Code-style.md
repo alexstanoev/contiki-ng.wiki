@@ -40,7 +40,7 @@ This script will only accept a single file as its argument.
 
 This is _not_ a silver bullet and developer intervention is still required. Below are some examples of code which will get misformatted by uncrustify:
 * Math symbol following a cast to a typedef
-```
+```c
   a = (uint8_t) ~P0_1; /* Cast to a typedef. Space gets added here (incorrect) */
   a = (int)~P0_1;      /* Cast to a known type. Space gets removed (correct) */
   a = (uint8_t)P0_1;   /* Variable directly after the cast. Space gets removed (correct) */
