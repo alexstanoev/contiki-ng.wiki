@@ -48,7 +48,7 @@ If the test fails it is likely that something is wrong with your code.
 Please look carefully at the log and try to fix the problem in your branch.
 If you have good reasons to believe the problem is independent from your contribution, mention this in your pull request and open an issue.
 
-# New Platforms
+# New platforms
 
 For new platforms we have the following requirements:
 * There must be at least one person willing and committed to maintain it
