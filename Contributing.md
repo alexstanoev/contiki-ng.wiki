@@ -1,72 +1,32 @@
 STILL A LOT OF OLD CONTENT, MORE WORK NEEDED
 
-Do you have a new cool feature that you'd like to contribute to
-Contiki? Or a fix for a bug? Great! The Contiki project loves code
-contributions, improvements, and bugfixes, but we require that they
-follow a set of guidelines and that they are contributed in a specific
-way.
+# What to contribute
 
-Additional rules apply for contributions of a new hardware platform.
+We obviously welcome all bug fixes and general improvements! We
+welcome new features to the extent that they are of general interest
+to the Contiki-NG community. When it comes to communication protocols,
+we focus on standardized solutions. New platforms are welcome, if they
+fullfil the rules in [doc:new-platforms].
 
-# General Advice
+For features, protocols, or platforms that do not have their place in the
+main repository, we will be happy to add to the wiki a link to the
+contributor's repository.
 
-The chance of getting your pull request accepted increases considerably
-if you adhere to the following rules in addition to the aforementioned
-formatting and naming standards:
+# How to contribute
 
-* Ensure that all contributed files have a valid copyright statement
-  and an open-source license.
-* Do not bundle commits that are unrelated to each other -- create
-  separate pull requests instead.
-* Adhere to ISO C99 in all C language source files. Exceptions are
-  allowed for those platform-dependent source files that rely on the
-  extensions of a specific set of compilers.
-* Clean up the commit history. "git rebase -i" is useful for this purpose.
-* Do not include executable binary files, because they are usually
-  rejected for security reasons. Instead, provide instructions for how
-  to compile the file, so that a trusted member of the merge team can
-  commit it.
+Contributions to Contiki-NG must be sent via a GitHub Pull Request (see [github:about-pull-requests]).
+In short, you first need to clone the repository, push the changes as a branch of your copy, and submit a pull request from there.
+
+Please adhere to the following guidelines:
+* Make sure your pull request has one single focus.
 * Write a descriptive pull request message. Explain the advantages and
   disadvantages of your proposed changes.
-* Before starting to work on a major contribution, discuss your idea
-  with experienced Contiki programmers (e.g., on the contiki-developers
-  mailing list) to avoid wasting time on things that have no chance of
-  getting merged into Contiki.
-
-Source code that goes into the mainline Contiki repository must be of
-interest to a large part of the Contiki community. It must be
-well-tested and the merge team must have confidence that the code can
-be maintained over a longer period. See below for more details
-pertaining to platform contributions.
-
-Contributions that have been made in research projects, and typically
-do not get maintained thereafter, are better suited for inclusion in
-the Contiki projects repository.
-
-# Structuring Commits
-
-* Write descriptive commit messages. They don't have to be very long,
-  but you should mention what the commit achieves. Commit messages
-  like "modified foo/bar.c" are not helpful, should not be used, and
-  are likely to result in you having to re-write them.
-* Please do not add / remove irrelevant new line markers. Don't remove
-  the new line marker at the EOF.
-* Please, make sure that your patch doesn't add lines with trailing
-  whitespaces. If you run uncrustify as discussed above, this should
-  get taken care of for you automatically.
-* More generally speaking, make sure that each commit in your history
-  only includes changes necessary to implement whatever it is the
-  commit is trying to achieve. All changes should be mentioned in the
-  commit message.
-
-
-Code must be formatted according to [doc:code-style].
-
-# How to Contribute Code
-
-Contributions to Contiki-NG must be sent via a GitHub Pull Request.
-You first need to clone the repository, push the changes as a branch of your copy, and submit a pull request from there.
-See [github:about-pull-requests] for more information.
+* Clean up the commit history. "git rebase -i" is useful for this purpose.  
+* Ensure that all contributed files have a valid copyright statement,
+  open-source license, and follow the required code style
+  and naming conventions (see [doc:code-style]).
+* Adhere to ISO C99 in all C language source files.
+* Doxygen comments are encouraged.
 
 # Pull Request Merging Policy
 
@@ -79,80 +39,33 @@ In most cases, two approvals is regarded as enough for merging.
 
 # Travis continuous Integration
 
-[Travis](https://travis-ci.org/) is a service that runs regression
-tests. If you make a pull-request for Contiki this is automatically
-forwarded to Travis and regression tests are run. A box with
-information about the state of you pull request should show up after a
-minute or two.
+[Travis](https://travis-ci.org/) is a service that runs continuous integration.
+All pull requests to Contiki-NG are run in Travis.
+A box with information about the state of you pull request should show up at the bottom of the PR.
 
-If the test fails it is likely that something is wrong with your
-code. Please look carefully at the log. It might also be that some
-package on the testing VM was updated and causes the build to fail. If
-you are sure that is is not your code causing the tests to fail start
-a new issue describing the problem. Also note this in your pull
-request.
+Note that you can also enable Travis on your Contiki-NG clone -- testing should work out-of-the-box.
+At Travis you then get an overview of the state of each of your branches.
 
-You can also register at [Travis](https://travis-ci.org/) for
-free. Once you activated your Contiki repository, every push will be
-tested at Travis. The configuration is part of the contiki repository
-and testing will therefore work out-of-the-box. At Travis you then get
-an overview of the state of each of your branches.
+If the test fails it is likely that something is wrong with your code.
+Please look carefully at the log and try to fix the problem in your branch.
+If you have good reasons to believe the problem is independent from your contribution, mention this in your pull request and open an issue.
 
 # New Platforms
 
-A new hardware port will be considered for inclusion in mainline Contiki
-if it satisfies the following rules:
-
-* There must be at least one person willing and committed to maintain it.
-They may but do not have to be the people who wrote the code. Similarly,
-they may but do not have to be affiliated with the hardware manufacturer.
-In the first instance, code maintenance would mean keeping the port up to
-speed by submitting pull requests as Contiki moves forward. In the longer
-term, people who maintain a reasonable level of commitment and who demonstrate
-that they know what they're doing may be invited to become repo collaborators.
-* The hardware must be commercially available and of interest to a wide audience.
-In other words, ports for bespoke hardware built for e.g. a specific project /
-a single customer / niche markets are more suitable for a Contiki fork.
-* The code must strictly adhere to the Contiki code style, as discussed above.
-* The new files must have a clear copyright notice and license header. Contiki's
-preferred software license is the
-[3-clause BSD](http://opensource.org/licenses/BSD-3-Clause).
-Other licenses may also be considered
-as long as they are compatible with the 3-clause BSD (e.g. the Apache 2.0 license).
-Conversely, code distributed under GPL cannot be considered. The same applies to
-bespoke licenses, such as those allowing use or redistribution only together with
-certain kinds of hardware.
-* The port must demonstrate a certain degree of completeness and maturity. Common sense
-applies here.
-* The port must be accompanied by examples demonstrating basic functionality. This could
-be a set of examples under `examples/<new-hardware-port>` and/or documentation of
-which existing examples are meant to work.
-* The port must provide compile regression tests by extending the existing travis
-integration testing framework. Again, we can't specify explicitly
-what those tests should be, but something more interesting than hello-world is expected.
-* The work must be documented. The documentation could be README.md files
-under the platform / cpu / example dirs or wiki pages. Doxygen comments are
-also encouraged. The documentation should include:
-  * A getting started guide, including a list of tools required to use the platform
-(e.g. toolchain, software to program the device), where to get them from and brief notes
-how to install them (can simply be a list of links to external guides)
+For new platforms we have the following requirements:
+* There must be at least one person willing and committed to maintain it
+* The hardware must be commercially available or publicly usable (e.g. in a testbed)
+* The port must demonstrate a certain degree of completeness and maturity
+Common sense applies here
+* The port must provide compile regression tests by extending the existing travis integration testing framework
+* The port must be accompanied with documentation for upload in the wiki.
+The documentation should include:
+  * A getting started guide, including a list of tools required to use the platform and how to install them
   * A list of things which will work off the shelf
   * A list of things which are not meant to work, if any
   * Additional reading resources (e.g. datasheets, hardware user guides, web resources)
-  * A ToDo list, if applicable.
-* It must be possible to use the port using free software. We do not discourage the
-use of commercial software (e.g. support for a commercial toolchain), quite the opposite.
-However, we will insist on the existence of a free alternative for everything.
-
-After the port has been accepted, things meant to work off the shelf should
-keep working off the shelf as Contiki moves forward.
-
-We appreciate that, for many people, contributing to Contiki is a spare time
-activity and our expectations from port maintainers take this into
-consideration. All we ask from maintainers is to comment on and address
-relevant pull requests at a reasonable frequency and to make sure travis keeps
-passing. In other words, we just want platforms to stay healthy over time and
-to thus avoid becoming very broken / obsolete.
+  * A ToDo list, if applicable
 
 [github:about-pull-requests]: https://help.github.com/articles/about-pull-requests/
 [doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
+[doc:new-platforms]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing/_edit#new-platforms
