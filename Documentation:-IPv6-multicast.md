@@ -13,7 +13,7 @@ Currently, three modes are supported:
     within the DODAG to send multicast traffic up and down the RPL tree.
     ESMRF is documented here:
     http://dl.acm.org/citation.cfm?id=2753479
-    ESMRF should work with both storing and non-storing mode, but was tested only in RPL-classic so far.
+    ESMRF requires storing mode operation, which is only supported in RPL-classic.
 * 'Stateless Multicast RPL Forwarding' (SMRF)
     RPL in MOP 3 handles group management as per the RPL docs,
     SMRF is a lightweight engine which handles datagram forwarding.
