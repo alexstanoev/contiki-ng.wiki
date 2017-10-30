@@ -18,13 +18,13 @@ First, register a socket, both at the sender and receiver:
 #include "simple-udp.h"
 ...
 static struct simple_udp_connection udp_conn;
-simple_udp_register(&udp_conn, UDP_PORT, NULL, UDP_PORT, receiver);
+simple_udp_register(&udp_conn, UDP_PORT, NULL, UDP_PORT, udp_rx_callback);
 ```
 
 This registers `udp_conn`, with host and remote port `UDP_PORT`. No fixed remote IPv6 address is provided (third argument is `NULL`). The last argument is the input callback function. Provide an implementation for it as follows:
 ```c
 static void
-receiver(struct simple_udp_connection *c,
+udp_rx_callback(struct simple_udp_connection *c,
          const uip_ipaddr_t *sender_addr,
          uint16_t sender_port,
          const uip_ipaddr_t *receiver_addr,
