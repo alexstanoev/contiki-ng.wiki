@@ -103,7 +103,7 @@ Node > [INFO: RPL       ] refreshing lifetime
 Node > [WARN: RPL       ] best parent is not fresh, schedule urgent probing to fe80::212:4b00:616:fcc
 Node > [INFO: RPL       ] probing fe80::212:4b00:616:fcc (urgent) last tx 0 min ago
 Node > [INFO: RPL       ] sending a unicast-DIO with rank 65535 to fe80::212:4b00:616:fcc
-Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, new link metric 320
+Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, new link metric 162
 ...
 ```
 
@@ -117,7 +117,7 @@ It sends a DAO to register itself to the root:
 ```
 Node > [INFO: RPL       ] sending a DAO seqno 241, tx count 1, lifetime 30, prefix fd00::212:4b00:616:fc4 to fd00::212:4b00:616:fcc, parent fe80::212:4b00:616:fcc
 Node > [INFO: RPL       ] creating hop-by-hop option
-Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, new link metric 215
+Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, new link metric 142
 ```
 
 The root receives the DAO:
@@ -131,14 +131,14 @@ And sends a DAO-ACK. The DAO-ACK will be source-routed to the originator:
 ```
 Root > [INFO: RPL       ] SRH creating source routing header with destination fd00::212:4b00:616:fc4 
 Root > [INFO: RPL       ] SRH path len: 0, ComprI 15, ComprE 15, ext len 8 (padding 0)
-Root > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fc4, status 0, tx 1, new link metric 320
+Root > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fc4, status 0, tx 1, new link metric 126
 ```
 
 When the node receives the DAO-ACK, it finally considers itself a part of the DAG. It resets its Trickle timer, and starts sending DIOs:
 ```
 Node > [INFO: RPL       ] received a DAO-ACK with seqno 241 (241 241) and status 0 from fd00::212:4b00:616:fcc
 Node > [INFO: RPL       ] reset DIO timer (Reachable)
-Node > [INFO: RPL       ] sending a multicast-DIO with rank 489 to ff02::1a
+Node > [INFO: RPL       ] sending a multicast-DIO with rank 285 to ff02::1a
 ```
 
 From this point onwards, other nodes may join through the newly joined node, forming a multi-hop mesh network.
