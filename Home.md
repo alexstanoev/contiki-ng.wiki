@@ -78,6 +78,6 @@ Online presence:
 * [Code style](https://github.com/contiki-ng/contiki-ng/wiki/Code-style)
 * [TODO Release cycle](https://github.com/contiki-ng/contiki-ng/wiki/Release-cycle)
 * [TODO FINALIZE Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
-* [TODO Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
+* [Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
 
 [doc:more-about-contiki-ng]: https://github.com/contiki-ng/contiki-ng/wiki/More-about-Contiki%E2%80%90NG
