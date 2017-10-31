@@ -29,7 +29,7 @@ Online presence:
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
 * [Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
 * [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
-* [NullNet communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet-communication)
+* [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
 * We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc/modules)
 
 ## Key networking modules and services
@@ -41,7 +41,6 @@ Online presence:
 * [IPv6 multicast](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL)
 * [The CoAP application-layer protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
-* [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
 
 ## Storage systems
 * [Coffee File System](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Coffee)
