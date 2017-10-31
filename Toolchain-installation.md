@@ -1,5 +1,8 @@
 This page describes the steps how to setup Contiki-NG and the tools need to build for the different platforms.
-If you already have a linux machine (Ubuntu) where you want to set up Contiki-NG you can skip the first step (VMWare image setup).
+The focus is on Linux as a development environment.
+The full environment also works no OSX -- a guide on this will come soon!
+
+If you already have a Linux machine (Ubuntu) where you want to set up Contiki-NG you can skip the first step (VMWare image setup).
 
 ## Creating a VMWare image with Ubuntu Desktop 16.04 (optional)
 Download Ubuntu Desktop 16.04 64-bit version from [Ubuntu](http://www.ubuntu.com/download/desktop). It is possible to use 32-bit version and it might be easier to find some pre-compiled toolchains and use Cooja on 32-bit systems but 64-bit systems has other advantages such as use of more memory. This guide assumes a 64-bit system.
