@@ -57,6 +57,23 @@ Then somewhere in the code you also need to define the callback function:
 This example function will just print that the timer callback was called and reset the timer - which will
 set it to trigger again after the same timeout as before - e.g. one second (CLOCK_SECOND).
 
+## Running the timer example
+To try out all the timers available in Contiki-NG you can go to the `examples/libs/timers` directory and
+build the example. If you build it for the native platform you will be able to run it on your local laptop
+or desktop computer.
 
-A complete example of how to use timers are in the directory `examples/libs/timers/`.
+    cd examples/libs/timers
+    make
+    ./all-timers.native
+    [INFO: Main      ] Starting Contiki-NG-4.0
+    [INFO: Main      ]  Net: tun6
+    [INFO: Main      ]  MAC: nullmac
+    Warning: failed to open tun device (you may be lacking permission). Running without network.
+    [INFO: Main      ] Link-layer address 0102.0304.0506.0708
+    [INFO: Main      ] Tentative link-local IPv6 address fe80::302:304:506:708
+    RTimer callback called
+    CTimer callback called
+    RTimer callback called
+    RTimer callback called
+    ...
 
