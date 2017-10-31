@@ -39,8 +39,24 @@ events more easily.
 The ctimer is very similar to the e-timer but instead of posting an event it will call a callback
 function. This means that there is no need to set-up a process.
 
+First - somewhere in the code - just set the ctimer's timeout and its callback (plus a pointer to
+data if you have any data that the timer needs a pointe to when being called - NULL - in the below example):
+     
+     ctimer_set(&timer_ctimer, CLOCK_SECOND, ctimer_callback, NULL);
+
+Then somewhere in the code you also need to define the callback function:
+
+    void
+    ctimer_callback(void *ptr)
+    {
+      /* rearm the ctimer */
+      ctimer_reset(&timer_ctimer);
+      printf("CTimer callback called\n");
+    }
+
+This example function will just print that the timer callback was called and reset the timer - which will
+set it to trigger again after the same timeout as before - e.g. one second (CLOCK_SECOND).
 
 
 A complete example of how to use timers are in the directory `examples/libs/timers/`.
-
 
