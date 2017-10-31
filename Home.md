@@ -28,6 +28,8 @@ Online presence:
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
 * [Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
+* [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
+* [NullNet communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet-communication)
 * We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc/modules)
 
 ## Key networking modules and services
@@ -67,7 +69,8 @@ Online presence:
 * [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
-* [TODO timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
+* [TODO Energy monioring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
+* [TODO Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
 * [TODO Running Contiki in Cooja](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki-in-Cooja)
 * [TODO Running Contiki in Renode](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki-in-Renode)
 
