@@ -16,14 +16,30 @@ need to have a process around it to handle the event.
         PROCESS_WAIT_EVENT(); /* Same thing as PROCESS_YIELD */
         if(etimer_expired(&et)) {
           /* Do the work here and restart timer to get it periodic !!! */
-          printf("etimer expired.\"); 
+          printf("etimer expired.\n"); 
           etimer_restart(&et);
         }
       }
       PROCESS_END();
     }
 
+In the above code the process is defined by PROCESS_THREAD that takes a name, an event variable
+and an event data variable as the arguments. When an etimer expires the event variable will be set
+to `PROCESS_EVENT_TIMER` and the event data variable will be set to point to the specific timer.
+Using that information the above example could also look like:
+
+        PROCESS_WAIT_EVENT_UNTIL(ev == PROCESS_EVENT_TIMER && data == &et);
+        /* Do the work here and restart timer to get it periodic !!! */
+        printf("etimer expired.\n"); 
+        etimer_restart(&et);
+ 
+But when waiting for this event in this way - all other events will be ignored so
+the first approach is more flexible as this will enable handling multiple types of
+events more easily. 
+
 ## The ctimer 
 The ctimer is very similar to the e-timer but instead of posting an event it will call a callback
 function. This means that there is no need to set-up a process.
+
+
 
