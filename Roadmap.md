@@ -12,3 +12,4 @@ Please contact us if you have comments or suggestions.
 * Docker image for environment setup and Travis tests
 * Generic interface for routing protocols (rpl-lite and rpl-classic for now, and possibly more in the future)
 * Enhanced border router (portability, configuration, network maintenance features etc)
+* Enhanced serial radio (today Slip-radio) with support for running different MAC layers in the radio, etc.
