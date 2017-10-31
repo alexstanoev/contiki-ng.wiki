@@ -121,17 +121,6 @@ The modem manager might interfere with the USB for CC2538.
 
 3. Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c
 
-### Aliases
-
-Optionally add `.bash_aliases`
-
-```bash
-cat >>~/.bash_aliases
-alias cp='cp -i'
-alias rm='rm -i'
-alias mv='mv -i'
-[end by pressing ctrl-d]
-```
 ### After configuration
 Reboot the system after all configurations have been made.
 
