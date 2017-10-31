@@ -1,5 +1,3 @@
-TODO should show simple main examples that loop, and do something periodically and/or wait for event, e.g. maybe inspired from section 2 of http://www.simonduquennoy.net/resources/contiki-tutorial.pdf
-
 ## The etimer
 The etimer will post an event when the timer is expiring. Since it posts and event you will
 need to have a process around it to handle the event.
@@ -41,5 +39,8 @@ events more easily.
 The ctimer is very similar to the e-timer but instead of posting an event it will call a callback
 function. This means that there is no need to set-up a process.
 
+
+
+A complete example of how to use timers are in the directory `examples/libs/timers/`.
 
 
