@@ -141,6 +141,11 @@ Reboot the system after all configurations have been made.
 git clone --recursive https://github.com/contiki-ng/contiki-ng.git
 ```
 
+If you clone the repository without option `--recursive`, then you can download all submodules with:
+```bash
+git submodule update --init --recursive
+```
+
 ## Cleaning up and compressing the VMWare image for distribution
 If you did a VMWare image and you would like to get down the disk sizes you can follow the
 suggestions below.
