@@ -12,14 +12,15 @@ $ ./hello-world.native
 
 You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
 
-    Contiki-NG-3.x-3638-gc1a917a started with IPV6, RPL
-    Contiki started with address 1.2.3.4.5.6.7.8
-    Warning: failed to open tun device (you may be lacking permission). Running without network.
-    MAC nullmac NETWORK tun6
-    Tentative link-local IPv6 address fe80:0000:0000:0000:0302:0304:0506:0708
-    IPv6 addresses: fd00::302:304:506:708
-    fe80::302:304:506:708
-    Hello, world
+```
+[INFO: Main      ] Starting Contiki-NG-fork-469-g0cd779f-dirty
+[INFO: Main      ]  Net: tun6
+[INFO: Main      ]  MAC: nullmac
+[WARN: Tun6      ] Failed to open tun device (you may be lacking permission). Running without network.
+[INFO: Main      ] Link-layer address 0102.0304.0506.0708
+[INFO: Main      ] Tentative link-local IPv6 address fe80::302:304:506:708
+Hello, world
+```
 
 # Running the example on a real device
 
