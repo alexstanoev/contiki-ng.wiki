@@ -1,4 +1,4 @@
-We will continue here from our `hello-world` example (see [tutorial:hello-world]) with shell enabled (see [tutorial:shell]). We will look at IPv6 communication (see [doc:ipv6]). You will need two nodes. Compile the project and upload it to both nodes (either by not specifying `MOTES` at all, which will upload to all, or by listing both tty devices e.g. with `MOTES=/dev/ttyUSB0 /dev/ttyUSB1`).
+We will continue here from our `hello-world` example (see [tutorial:hello-world]) with shell enabled (see [tutorial:shell]). We will look at IPv6 communication (see [doc:ipv6]). Note that it is possible to ping even a native node: when running it with sufficient permissions (e.g. `sudo`), native nodes start a `tun` interface and can be pinged. Here we look at pinging hardware nodes. Compile the project and upload it to both nodes (either by not specifying `MOTES` at all, which will upload to all, or by listing both tty devices e.g. with `MOTES=/dev/ttyUSB0 /dev/ttyUSB1`).
 
 Log in to one node (e.g. `make TARGET=zoul MOTES=/dev/ttyUSB0 login`) and get its link-local IPv6 address via the shell:
 ```
