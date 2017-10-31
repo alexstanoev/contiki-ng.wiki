@@ -1,3 +1,5 @@
+This tutorial will show how to make use of timers in Contiki. It will also give a basic into to events.
+
 ## The etimer
 The etimer will post an event when the timer is expiring. Since it posts and event you will
 need to have a process around it to handle the event.
