@@ -1,6 +1,6 @@
 TODO should show simple main examples that loop, and do something periodically and/or wait for event, e.g. maybe inspired from section 2 of http://www.simonduquennoy.net/resources/contiki-tutorial.pdf
 
-## The e-timer
+## The etimer
 The etimer will post an event when the timer is expiring. Since it posts and event you will
 need to have a process around it to handle the event.
 
