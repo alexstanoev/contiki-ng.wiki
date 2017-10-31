@@ -1,11 +1,10 @@
 This page describes the steps how to setup Contiki-NG and the tools need to build for the different platforms.
-If you already have a linux machine (Ubuntu) where you want to set up Contiki-NG you can skip to the second step
-immediately.
+If you already have a linux machine (Ubuntu) where you want to set up Contiki-NG you can skip the first step (VMWare image setup).
 
 ## Creating a VMWare image with Ubuntu Desktop 16.04 (optional)
 Download Ubuntu Desktop 16.04 64-bit version from [Ubuntu](http://www.ubuntu.com/download/desktop). It is possible to use 32-bit version and it might be easier to find some pre-compiled toolchains and use Cooja on 32-bit systems but 64-bit systems has other advantages such as use of more memory. This guide assumes a 64-bit system.
 
-Create a new VMWare image in VMWare with at least 10 GB disk and select the downloaded Ubuntu Desktop image as start media. The user name and password for Instant Sparrow is usually set to `user` / `user`. VMWare should then be able to use easy install to finish installing Ubuntu in the VMWare image.
+Create a new VMWare image in VMWare with at least 10 GB disk and select the downloaded Ubuntu Desktop image as start media. For the sake of example, we will use 'user' as username. VMWare should then be able to use easy install to finish installing Ubuntu in the VMWare image.
 
 After the installation is done, update the system to latest version but **do not** upgrade to new release (dist-upgrade).
 
@@ -15,7 +14,7 @@ sudo apt upgrade
 ```
 
 ## Install development tools for Contiki-NG
-Note: since we set up a user called 'user' in our VMWare image above - if you are setting up in a
+Note: since we set up a user called 'user' in our VMWare image above -- if you are setting up in a
 regular linux you need to change the user name to whatever user name you are using.
 
 ```bash
@@ -38,7 +37,7 @@ sudo apt install srecord gcc-arm-embedded
 
 ### Install MSP430 compiler
 
-A compiler for MSP430 is needed to use the Cooja network simulator in Contiki-NG. It is possible to install a GCC compiler for MSP430 from the Ubuntu package repository but that version is too old to support the full memory of newer versions of MSP430. Instructions to compile MSP430 GCC 4.7.2 can be found [here](https://github.com/tecip-nes/contiki-tres/wiki/Building-the-latest-version-of-mspgcc). Currently the instructions do not seem to be updated for newer versions of Ubuntu but it is possible to compile in an older version of Ubuntu and copy the binaries.
+A compiler for MSP430 is needed to use the MSPSim emulator in Cooja. It is possible to install a GCC compiler for MSP430 from the Ubuntu package repository but that version is too old to support the full memory of newer versions of MSP430. Instructions to compile MSP430 GCC 4.7.2 can be found [here](https://github.com/tecip-nes/contiki-tres/wiki/Building-the-latest-version-of-mspgcc). Currently the instructions do not seem to be updated for newer versions of Ubuntu but it is possible to compile in an older version of Ubuntu and copy the binaries.
 
 If there is no need to use the full memory of newer MSP430 CPUs, an older version of MSP430 GCC can be installed from the package repositories.
 
@@ -46,14 +45,10 @@ If there is no need to use the full memory of newer MSP430 CPUs, an older versio
 sudo apt install gcc-msp430
 ```
 
-
 ### Installing JN compiler
 See the JN page for instruction on setting up the JN compiler:
 [Set up JN516x](https://github.com/contiki-ng/contiki-ng/wiki/Platform-jn516x)
 
-```bash
-
-```
 ### Installing NRF sdk
 To get the NRF52dk platform to work you will need to add SDK and programming tools, see
 [Platform-nrf52dk](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52dk).
@@ -65,7 +60,7 @@ sudo apt install default-jdk
 sudo apt install ant
 ```
 
-Cooja needs to have the environment variable **JAVA_HOME** set to work with native Contiki nodes.
+Cooja needs to have the environment variable `JAVA_HOME` set to work with native Contiki nodes.
 
 ```bash
 update-alternatives --config java
@@ -73,7 +68,7 @@ There is only one alternative in link group java (providing /usr/bin/java): /usr
 Nothing to configure.
 ```
 
-Set **JAVA_HOME** with the path found above in `.profile`
+Set `JAVA_HOME` with the path found above in `.profile`
 
 ```bash
 mg ~/.profile
