@@ -1,4 +1,4 @@
-This tutorial will show how to make use of timers in Contiki. It will also give a basic into to events.
+This tutorial will show how to make use of timers in Contiki. It will also give a basic into to events. For more extensive documentation on these aspects, see [doc:timers].
 
 ## The etimer
 The etimer will post an event when the timer is expiring. Since it posts and event you will
@@ -86,3 +86,4 @@ RTimer callback called
 RTimer callback called
 ```
 
+[doc:timers]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers
