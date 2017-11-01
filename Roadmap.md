@@ -6,7 +6,7 @@ Please contact us if you have comments or suggestions.
 ## Spring 2018 Release
 * DTLS - integration of TinyDTLS into Contiki-NG with focus on enabling secure CoAP and LWM2M ([#16](../issues/16)).
 * LWM2M - significant improvement over the current implementation with more of the LWM2M 1.0 features
-  implemented and less memory consumption ([#16](../issues/16))
+  implemented and less memory consumption ([#42](../issues/42))
 * CoAP - CoAP improvements including enabling secure CoAP and improved support for more observers
 * Sparrow - The Yanzi Application layer - a complete application layer implementation including an implementation   of over-the-air (OTA) reprogramming and many other tools
 * Docker image for environment setup and Travis tests
