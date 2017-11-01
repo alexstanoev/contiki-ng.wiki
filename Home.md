@@ -77,11 +77,11 @@ Online presence:
 
 # Organization, etc.
 
-* [REVIEW Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
-* [REVIEW Contributing](https://github.com/contiki-ng/contiki-ng/wiki/Contributing)
+* [Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
+* [Contributing](https://github.com/contiki-ng/contiki-ng/wiki/Contributing)
 * [Code style](https://github.com/contiki-ng/contiki-ng/wiki/Code-style)
-* [REVIEW Release cycle](https://github.com/contiki-ng/contiki-ng/wiki/Release-cycle)
-* [REVIEW Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
+* [Release cycle](https://github.com/contiki-ng/contiki-ng/wiki/Release-cycle)
+* [Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
 * [Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
 
 [doc:more-about-contiki-ng]: https://github.com/contiki-ng/contiki-ng/wiki/More-about-Contiki%E2%80%90NG
