@@ -35,7 +35,7 @@ In most cases, two approvals is regarded as enough for merging.
 
 Passing all continuous integration tests is a strict requirement before merging.
 
-# Travis continuous Integration
+# Travis continuous integration
 
 [Travis](https://travis-ci.org/) is a service that runs continuous integration.
 All pull requests to Contiki-NG are run in Travis.
