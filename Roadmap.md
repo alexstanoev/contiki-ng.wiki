@@ -4,7 +4,7 @@ Things are discussed in more details at https://github.com/contiki-ng/contiki-ng
 Please contact us if you have comments or suggestions.
 
 ## Spring 2018 Release
-* DTLS - integration of TinyDTLS into Contiki-NG with focus on enabling secure CoAP and LWM2M - See #16
+* DTLS - integration of TinyDTLS into Contiki-NG with focus on enabling secure CoAP and LWM2M.
 * LWM2M - significant improvement over the current implementation with more of the LWM2M 1.0 features
   implemented and less memory consumption
 * CoAP - CoAP improvements including enabling secure CoAP and improved support for more observers
