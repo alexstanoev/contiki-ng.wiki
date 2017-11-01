@@ -10,6 +10,7 @@ Main changes:
 * Native platform a networking interface: we restored the long-lost ability to run the protocol stack as a native process. Now, it is possible to ping a Contiki-NG native process, to interact with CoAP etc. Most useful for development.
 * Logging: a new logging system, with per-module log levels, configurable both at compile-time and run-time.
 * Shell: a new shell, tailored for IPv6 node administration, debugging and interop-testing.
-* Documentation: we cleaned up the Doxygen documentation, which had lost its clean structure as years passed by. This wiki contains a lot of new content, both documentation and tutorials.
+* Examples: we reworked many examples, removed duplicates, made sure important features are covered once. Also significantly cleaned up the border router.
+* Documentation and tutorials: we cleaned up the Doxygen documentation, which had lost its clean structure as years passed by. This wiki contains a lot of new content, both documentation and tutorials.
 
 [paper:five-nines-reliability]: https://arxiv.org/pdf/1710.02324.pdf
