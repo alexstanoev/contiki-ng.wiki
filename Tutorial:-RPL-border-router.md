@@ -3,9 +3,8 @@ We will now set up a node as border router, acting not only as DAG root but also
 
 First, program one or several nodes with `hello-world` (which has RPL enabled). Then, go to `examples/rpl-border-router`, compile and upload the example to the node you want to use as border router. The Makefile in this examples includes a number of targets that help setting up the border router on the host (e.g. linux) side. We will use target `connect-router`:
 ```
-$ make TARGET=zoul connect-router
-TARGET not defined, using target 'native'
-sudo ../../../tools/tunslip6 fd00::1/64
+$ make TARGET=zoul connect-router 
+sudo ../../tools/tunslip6 fd00::1/64
 ********SLIP started on ``/dev/ttyUSB0''
 opened tun device ``/dev/tun0''
 ifconfig tun0 inet `hostname` mtu 1500 up
@@ -23,12 +22,12 @@ tun0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           collisions:0 txqueuelen:500 
           RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 
+[INFO: BR        ] Waiting for prefix
 *** Address:fd00::1 => fd00:0000:0000:0000
-Got configuration message of type P
-Setting prefix fd00::
-Server IPv6 addresses:
- fd00::212:4b00:616:fcc
- fe80::212:4b00:616:fcc
+[INFO: BR        ] Waiting for prefix
+[INFO: BR        ] Server IPv6 addresses:
+[INFO: BR        ]   fd00::212:4b00:616:fcc
+[INFO: BR        ]   fe80::212:4b00:616:fcc
 ```
 
 This runs the program `tools/tunslip6`, which bridges the Contiki-NG border router to the host (here, Linux) via a tun interface (here, `tun0`). The default prefix is `fd00::1/64` (can be configured via the make `PREFIX` variable). Your host is assigned address `fd00::1`. The RPL border router, running on the node, has an auto-configured address which you can find out from the above logs. Let's try and ping it:
