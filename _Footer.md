@@ -1,0 +1,1 @@
+Want to fix a page or contribute a new one? Draft your test as a new page in the [Contiki-NG wiki sandbox](https://github.com/contiki-ng/wiki-sandbox/wiki), then submit your contribution as a new [Contiki-NG issue](https://github.com/contiki-ng/contiki-ng/issues) with a link to your new page and using label `documentation`.
