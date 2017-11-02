@@ -72,7 +72,7 @@ Received ping reply from fd00::212:4b00:616:fcc, len 4, ttl 64, delay 7 ms
 You can manually reset the Trickle timer and neighbor entries with a RPL local repair, using the shell command `rpl-local-repair`.
 Or you can even re-initiate the DAG construction from scratch with a RPL global repair, using `rpl-global-repair`.
 
-## A closer look a the join procedure
+## Deep dive
 
 How RPL works is documented at [doc:rpl]. We look here at what happens as the nodes build the topology. For the results below, simply enable log level 3 (Info) for the RPL module.
 
