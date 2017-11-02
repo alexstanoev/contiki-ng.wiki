@@ -18,7 +18,7 @@ README](https://github.com/renode/renode/blob/master/README.rst#installation).
 ## Running from the Contiki-NG tree
 
 To start an example that is provided directly in the Contiki-NG tree, go to
-`contiki-ng/examples/rpl-udp` and run `make renode TARGET=cc2538dk`. This will
+`/examples/rpl-udp` and run `make renode TARGET=cc2538dk`. This will
 run the `rpl-udp.resc` script in Renode with the binaries built from the sources
 of the rpl-udp example. The script instantiates one virtual server node and one
 virtual client node which run the respective binaries.
@@ -30,18 +30,14 @@ If you want to supply a different script, just use:
 ## Running Renode from an arbitrary location
 
 To start Renode just use the `renode` command.
-
 You will see "the Monitor" - the CLI for Renode.
-
 To load the demo mentioned in the previous section run:
 
     i @/path/to/contiki-ng/examples/rpl-udp/rpl-udp.resc
 
 This will load the default rpl-udp Contiki-NG demo binaries, provided they
 have been built.
-
 In Renode, the "@" sign represents a path to a file.
-
 To change one of the binaries edit the line in the script file where the binary is set:
 
     $bin=@path_to_your_binary
