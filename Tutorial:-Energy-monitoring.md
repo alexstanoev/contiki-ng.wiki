@@ -66,7 +66,7 @@ connecting to /dev/tty.SLAB_USBtoUART (115200) [OK]
 [INFO: Main      ]  MAC: CSMA
 [INFO: Main      ] Link-layer address 0012.4b00.060d.b200
 [INFO: Main      ] Tentative link-local IPv6 address fe80::212:4b00:60d:b200
-[INFO: Zoul      ] Zolertia Firefly revision A platform
+[INFO: Zoul      ] Zolertia Firefly revision B platform
 
 Energest:
  CPU             0s LPM         9s DEEP LPM    0s  Total time 10s
