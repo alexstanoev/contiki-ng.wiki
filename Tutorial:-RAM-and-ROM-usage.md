@@ -85,7 +85,7 @@ $ make viewconf
 ##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
 ##### "PROJECT_CONF_PATH": _____________________ ><
-##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-3.x-3692-g55b446d"
+##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-NG-4.0"
 ##### "IEEE802154_CONF_PANID":__________________ == 0xabcd
 ##### "FRAME802154_CONF_VERSION":_______________ == (0x01)
 ##### "RF_CHANNEL": ____________________________ ><
