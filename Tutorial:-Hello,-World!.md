@@ -24,10 +24,21 @@ Hello, world
 
 # Running the example on a real device
 
-To run the same project on an IoT device such as the Zolertia RE-Mote (make sure the necessary toolchains are installed, see [doc:toolchain-installation]), you can instead run the following shell commands.
+To run the same project on an IoT device such as the Zolertia RE-Mote (make sure the necessary toolchains are installed, see [doc:toolchain-installation]), you can instead run the following shell command:
 
 ```shell
 $ make TARGET=zoul hello-world.upload login
+```
+
+You should get the following output:
+```
+[INFO: Main      ] Starting Contiki-NG-4.0
+[INFO: Main      ]  Net: sicslowpan
+[INFO: Main      ]  MAC: CSMA
+[INFO: Main      ] Link-layer address 0012.4b00.060d.b200
+[INFO: Main      ] Tentative link-local IPv6 address fe80::212:4b00:60d:b200
+[INFO: Zoul      ] Zolertia Firefly revision B platform
+Hello, world
 ```
 
 This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again. See [doc:toolchain-installation]).
