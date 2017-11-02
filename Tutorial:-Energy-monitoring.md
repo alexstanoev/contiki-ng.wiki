@@ -57,9 +57,9 @@ To test the Energest module you can go to the `examples/libs/energest` directory
 
 ```bash
 $ cd examples/libs/energest
-$ make TARGET=zoul BOARD=firefly-reva example-energest.upload
+$ make TARGET=zoul example-energest.upload
 [...]
-$ make TARGET=zoul BOARD=firefly-reva login
+$ make TARGET=zoul login
 connecting to /dev/tty.SLAB_USBtoUART (115200) [OK]
 [INFO: Main      ] Starting Contiki-NG-4.0
 [INFO: Main      ]  Net: sicslowpan
