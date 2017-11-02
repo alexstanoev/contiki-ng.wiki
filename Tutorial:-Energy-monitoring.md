@@ -1,4 +1,4 @@
-This tutorial will show how to use the Energest module in Contiki-NG. For more extensive documentation, see [doc:energest].
+This tutorial will show how to use the Energest module in Contiki-NG for energy monitoring. For more extensive documentation, see [doc:energest].
 
 ## The Energest module
 
