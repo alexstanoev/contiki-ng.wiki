@@ -2,7 +2,7 @@
 
 ## Programming Antelope
 
-When using Antelope in Contiki-NG, one typically writes the query and processing functionality at the top level in a process, so that one can yield control back to the scheduler cooperatively. In what follows, we explain the relevant parts of the example found in `contiki-ng/examples/antelope/shell/shell-db.c`.
+When using Antelope in Contiki-NG, one typically writes the query and processing functionality at the top level in a process, so that one can yield control back to the scheduler cooperatively. In what follows, we explain the relevant parts of the example found in `contiki-ng/examples/storage/antelope-shell/shell-db.c`.
 
 At least two different variables are needed to issue queries and process their results: a handle of type `db_handle_t` and a result of type `db_result_t`. The handle variable is used to be able to refer to a single query over multiple functions calls to Antelope. The result variable stores the result of a database query, indicating whether it succeeded or failed. Since the handle typically needs to be kept over multiple Contiki-NG process schedulings, we make it static rather than to store it on the stack.
 
@@ -72,7 +72,7 @@ The processing loop after a query has been issued can look as follows. Each time
 
 AQL is a language that has some syntactic similarities with the Structured Query Language (SQL), but it is a considerably smaller language in order to make it simple to implement for resource-constrained embedded systems. Antelope includes a parses that can compile queries into an efficient binary format that is partly interpreted in an application-specific virtual machine called LVM.
 
-Next, we will show how to create a database, add an index, insert data, and perform queries on the inserted data. For this example, we use data from _Old Faithful_, a geyser in Yellowstone, collected in the year 2000. These commands can be entered by executing the example in `contiki-ng/examples/antelope/shell/`, or one can create a new application that enters them in some other way such as reading them from a file or receiving them over the network.
+Next, we will show how to create a database, add an index, insert data, and perform queries on the inserted data. For this example, we use data from _Old Faithful_, a geyser in Yellowstone, collected in the year 2000. These commands can be entered by executing the example in `contiki-ng/examples/storage/antelope-shell/`, or one can create a new application that enters them in some other way such as reading them from a file or receiving them over the network.
 
 ### Creating a database
 
