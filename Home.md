@@ -78,7 +78,7 @@ Online presence:
 * [Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
 * [Contributing](https://github.com/contiki-ng/contiki-ng/wiki/Contributing)
 * [Code style](https://github.com/contiki-ng/contiki-ng/wiki/Code-style)
-* [Release cycle](https://github.com/contiki-ng/contiki-ng/wiki/Release-cycle)
+* [Development cycle](https://github.com/contiki-ng/contiki-ng/wiki/Development-cycle)
 * [Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
 * [Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
 
