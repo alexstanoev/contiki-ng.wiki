@@ -1,6 +1,6 @@
-The Contiki-NG development cycle follows Gitflow [gitflow].
+The Contiki-NG development cycle follows [Gitflow][gitflow].
 
-Releases are done on the `master` branch, with a tag for each release.
+The `master` branch contains official releases only.
 Development takes place in the `develop` branch, with all contributions done through pull requests (user-hosted feature branch).
 Features are merged when they are deemed useful and fulfill the contribution guidelines (see [doc:contributing]).
 They get consolidated gradually, as more and more developers use them.
