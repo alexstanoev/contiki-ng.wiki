@@ -1,5 +1,3 @@
-TODO: UPDATE TAG NAMES IN THIS TEXT
-
 The Contiki-NG development cycle follows Gitflow [gitflow].
 
 Releases are done on the `master` branch, with a tag for each release.
