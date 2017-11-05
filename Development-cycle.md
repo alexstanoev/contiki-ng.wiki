@@ -29,12 +29,6 @@ In summary, here is the meaning/naming convention used for the various tags and 
 * *Tag* `develop/vX.Y`: Marks the point in branch `develop`'s git history where the `release-X.Y` branch was created. The tag message will be `Start of release branch for vX.Y`
 * *Tag* `old/vX.Y`: Tags a release version in the git history of the vanilla Contiki OS.
 
-# Where do I submit my PR?
-
-* If it is a new feature or a major change, always submit to `develop`.
-* If it is a bug fix or minor polishing, `release-X.Y` if any, else `develop`.
-* If it is a hot fix (removes a critical fault that would crash the device or leak data), `release-X.Y` if any, else `master`.
-
 [doc:contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing
 [doc:releases]: https://github.com/contiki-ng/contiki-ng/wiki/Releases
 [gitflow]: https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
