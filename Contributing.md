@@ -17,13 +17,20 @@ In short, you first need to clone the repository, push the changes as a branch o
 
 Please adhere to the following guidelines:
 * Make sure your pull request has one single focus
-* Identify the target branch [doc:where-do-I-submit-my-PR]
+* Identify the right target branch (see next section)
 * Rebase on the latest version of the target branch and clean up the commit history. "git rebase -i" is useful for this purpose
 * For new features, Travis tests are mandatory. For bug fixes, they are encouraged
 * For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page
 * Doxygen comments are encouraged
 * Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files
 * Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes
+
+# To which branch do I submit my PR?
+
+In compliance with our Gitflow [doc:development-cycle]:
+* If it is a new feature or a major change, always submit to `develop`.
+* If it is a bug fix or minor polishing, `release-X.Y` if any, else `develop`.
+* If it is a hot fix (removes a critical fault that would crash the device or leak data), `release-X.Y` if any, else `master`.
 
 # Pull request merging policy
 
@@ -63,4 +70,4 @@ Common sense applies here
 [doc:code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
 [doc:new-platforms]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
 [doc:platform-zoul]: https://github.com/contiki-ng/contiki-ng/wiki/Platform-zoul
-[doc:where-do-I-submit-my-PR]: https://github.com/contiki-ng/contiki-ng/wiki/Development-cycle#where-do-i-submit-my-pr
+[doc:development-cycle]: https://github.com/contiki-ng/contiki-ng/wiki/Development-cycle
