@@ -1,5 +1,5 @@
 Release details:
-* Contiki-NG 4.0, November 2017: details at [githib:release-4.0].
+* Contiki-NG 4.0, November 2017: [githib:release-4.0].
 
 A list of releases is available at [githib:releases].
 For information about what is expected in next releases, see our roadmap [doc:roadmap].
