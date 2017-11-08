@@ -24,9 +24,12 @@ regular linux you need to change the user name to whatever user name you are usi
 sudo apt install build-essential doxygen git curl mg wireshark
 sudo apt install lib32z1
 sudo apt install cmake autoconf python-serial
-sudo apt install emacs
 sudo usermod -a -G wireshark user
 ```
+
+Then you will - if you intend to develop or re-configure examples - also need to install
+an code/text editor. There are many alternatives so we leave that up to you!
+
 
 ### Install ARM compiler
 
