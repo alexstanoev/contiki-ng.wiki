@@ -6,7 +6,7 @@ The timer and stimer libraries provides the simplest form of timers and are used
 
 The etimer library provides event timers and are used to schedule events to Contiki-NG processes after a period of time. They are used in processes to wait for a time period while the rest of the system can work or enter low power mode.
 
-The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki-NG process such as protocol implementations. The callback timers are, among other things, used throughout the Rime protocol stack to handle communication timeouts.
+The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki-NG process such as protocol implementations. The callback timers are, among other things, used throughout the protocol stack to handle communication timeouts.
 
 The rtimer library provides scheduling of real-time tasks. The rtimer library pre-empt any running Contiki-NG process in order to let the real-time tasks execute at the scheduled time. The real-time tasks are used in time critical code such as MAC implementations, where the radio needs to be turned on or off at scheduled times without delay.
 
