@@ -61,7 +61,7 @@ If you have good reasons to believe the problem is independent from your contrib
 For new platforms we have the following requirements:
 * There must be at least one person willing and committed to maintain it
 * The hardware must be commercially available or publicly usable (e.g. in a testbed)
-* The port must demonstrate a certain degree of completeness and maturity
+* The port must demonstrate a certain degree of completeness and maturity.
 Common sense applies here
 * The port must provide compile regression tests by extending the existing travis integration testing framework
 * The port must be accompanied with documentation for upload to the wiki (e.g. [doc:platform-zoul])
