@@ -153,15 +153,7 @@ suggestions below.
 Some packages are not needed for a development system and can be removed to free disk space.
 
 ```bash
-$ sudo apt remove --purge libreoffice*
-$ sudo apt remove --purge shotwell*
-$ sudo apt remove --purge eog totem
-$ sudo apt remove --purge transmission-gtk thunderbird remmina
-$ sudo apt remove --purge usb-creator-gtk
-$ sudo apt remove --purge imagemagick*
-$ sudo apt remove --purge rhythmbox*
-$ sudo apt remove --purge cheese
-$ sudo apt remove --purge gnome-mahjongg gnome-sudoku aisleriot gnome-mines
+$ sudo apt remove --purge libreoffice* shotwell* eog totem transmission-gtk thunderbird remmina usb-creator-gtk imagemagick* rhythmbox* cheese gnome-mahjongg gnome-sudoku aisleriot gnome-mines
 $ sudo apt autoremove
 $ sudo apt clean
 ```
