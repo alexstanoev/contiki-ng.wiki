@@ -72,7 +72,7 @@ Nothing to configure.
 
 Set `JAVA_HOME` with the path found above in `.profile`. **Note**: check the path you are setting, as it might differ between systems:
 ```bash
-$ echo 'export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64"' > ~/.profile
+$ echo 'export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-i386"' > ~/.profile
 ```
 
 Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
@@ -100,8 +100,8 @@ https://www.google.com/search?q=firefox+55.0+16.04+deb
 ```bash
 $ sudo apt-get remove firefox
 $ cd /tmp
-$ wget https://launchpad.net/~ubuntu-mozilla-security/+archive/ubuntu/ppa/+build/13256035/+files/firefox_55.0.2+build1-0ubuntu0.16.04.1_amd64.deb
-$ sudo dpkg -i firefox_55.0.2+build1-0ubuntu0.16.04.1_amd64.deb
+$ wget https://launchpad.net/~ubuntu-mozilla-security/+archive/ubuntu/ppa/+build/13256035/+files/firefox_55.0.2+build1-0ubuntu0.16.04.1_i386.deb
+$ sudo dpkg -i firefox_55.0.2+build1-0ubuntu0.16.04.1_i368.deb
 $ sudo apt-mark hold firefox
 ```
 
