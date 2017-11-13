@@ -4,23 +4,17 @@ The full environment also works on OSX -- a guide on this will come soon!
 
 If you already have a Linux machine (Ubuntu) where you want to set up Contiki-NG you can skip the first step (VMWare image setup).
 
-## Creating a VMWare image with Ubuntu Desktop 16.04 (optional)
-Download Ubuntu Desktop 16.04 64-bit version from [Ubuntu](http://www.ubuntu.com/download/desktop). It is possible to use 32-bit version and it might be easier to find some pre-compiled toolchains and use Cooja on 32-bit systems but 64-bit systems has other advantages such as use of more memory. This guide assumes a 64-bit system.
+## Creating a VMWare image with Ubuntu Desktop 16.10 (optional)
+Download Ubuntu Desktop 16.10 32-bit version from [Ubuntu](http://www.ubuntu.com/download/desktop). We recommend the 32-bit version because the Cooja JNI components do not support 64-bit architectures.
 
-Create a new VMWare image in VMWare with at least 10 GB disk and select the downloaded Ubuntu Desktop image as start media. For the sake of example, we will use 'user' as username. VMWare should then be able to use easy install to finish installing Ubuntu in the VMWare image.
-
-After the installation is done, update the system to latest version but **do not** upgrade to new release (dist-upgrade).
-
-```bash
-$ sudo apt update
-$ sudo apt upgrade
-```
+Create a new VMWare image in VMWare with at least 20 GB disk and select the downloaded Ubuntu Desktop image as start media. For the sake of example, we will use `user` as username. VMWare should then be able to use easy install to finish installing Ubuntu in the VMWare image.
 
 ## Install development tools for Contiki-NG
 Note: since we set up a user called 'user' in our VMWare image above -- if you are setting up in a
 regular linux you need to change the user name to whatever user name you are using.
 
 ```bash
+$ sudo apt update
 $ sudo apt install build-essential doxygen git curl wireshark python-serial
 ```
 
