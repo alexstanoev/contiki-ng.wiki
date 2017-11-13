@@ -21,9 +21,7 @@ Note: since we set up a user called 'user' in our VMWare image above -- if you a
 regular linux you need to change the user name to whatever user name you are using.
 
 ```bash
-sudo apt install build-essential doxygen git curl mg wireshark
-sudo apt install lib32z1
-sudo apt install cmake autoconf python-serial
+sudo apt install build-essential doxygen git curl mg wireshark lib32z1 cmake autoconf python-serial
 sudo usermod -a -G wireshark user
 ```
 
