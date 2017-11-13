@@ -72,15 +72,8 @@ Nothing to configure.
 ```
 
 Set `JAVA_HOME` with the path found above in `.profile`
-
 ```bash
-mg ~/.profile
-```
-
-Add the following line:
-
-```bash
-export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64"
+echo 'export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64"' > ~/.profile
 ```
 
 Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
