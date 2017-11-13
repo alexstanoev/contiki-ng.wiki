@@ -120,20 +120,10 @@ $ sudo usermod -a -G dialout <user>
 ### Improve stability for CC2538
 
 The modem manager might interfere with the USB for CC2538.
-
-1. Edit `/lib/udev/rules.d/77-mm-usb-device-blacklist.rules`
-
-  ```bash
-$ sudo mg /lib/udev/rules.d/77-mm-usb-device-blacklist.rules
-  ```
-
-2. Add the following line
-
-  ```
-  ATTRS{idVendor}=="0451", ATTRS{idProduct}=="16c8", ENV{ID_MM_DEVICE_IGNORE}="1"
-  ```
-
-3. Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c
+Update the configuration with:
+```bash
+echo 'ATTRS{idVendor}=="0451", ATTRS{idProduct}=="16c8", ENV{ID_MM_DEVICE_IGNORE}="1"' >> /lib/udev/rules.d/77-mm-usb-device-blacklist.rules
+```
 
 ### After configuration
 Reboot the system after all configurations have been made.
