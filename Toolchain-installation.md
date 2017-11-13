@@ -22,6 +22,11 @@ regular linux you need to change the user name to whatever user name you are usi
 
 ```bash
 $ sudo apt install build-essential doxygen git curl wireshark python-serial
+```
+
+While installing Wireshark, select enable the feature that lets non-superuser capture packets (select "yes").
+Now add yourself to the `wireshark` group:
+```bash
 $ sudo usermod -a -G wireshark <user>
 ```
 
