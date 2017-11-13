@@ -22,7 +22,7 @@ regular linux you need to change the user name to whatever user name you are usi
 
 ```bash
 sudo apt install build-essential doxygen git curl mg wireshark lib32z1 cmake autoconf python-serial
-sudo usermod -a -G wireshark user
+sudo usermod -a -G wireshark <user>
 ```
 
 Then you will - if you intend to develop or re-configure examples - also need to install
@@ -121,8 +121,8 @@ sudo apt-mark hold firefox
 To be able to access the USB without using sudo, the user should be part of the groups `plugdev` and `dialout`.
 
 ```bash
-sudo usermod -a -G plugdev $USER
-sudo usermod -a -G dialout $USER
+sudo usermod -a -G plugdev <user>
+sudo usermod -a -G dialout <user>
 ```
 
 ### Improve stability for CC2538
