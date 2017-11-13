@@ -60,8 +60,7 @@ To get the NRF52dk platform to work you will need to add SDK and programming too
 ### Install Java for the Cooja network simulator
 
 ```bash
-sudo apt install default-jdk
-sudo apt install ant
+sudo apt install default-jdk ant
 ```
 
 Cooja needs to have the environment variable `JAVA_HOME` set to work with native Contiki nodes.
