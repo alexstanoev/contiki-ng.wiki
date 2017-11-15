@@ -5,7 +5,7 @@ Contiki-NG comes with a logging system that supports per-module log levels. It i
 * `LOG_LEVEL_ERR`: Errors,
 * `LOG_LEVEL_WARN`: Errors and warnings,
 * `LOG_LEVEL_INFO`: Errors, warnings, and information logs,
-* `LOG_LEVEL_BDG`: All the above and debug messages,
+* `LOG_LEVEL_DBG`: All the above and debug messages,
 
 The file `log-conf.h` shows the different modules that currently support logging: `LOG_CONF_LEVEL_RPL` for RPL, etc. Log levels can be set from a `project-conf.h` file (see [doc:configuration]), with for instance `#define LOG_CONF_LEVEL_RPL LOG_LEVEL_WARN`. See `log-conf.h` for more logging options, such as compact address logging, inclusion of the line of code that issues the log, etc.
 
