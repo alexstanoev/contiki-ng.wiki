@@ -69,9 +69,9 @@ There is only one alternative in link group java (providing /usr/bin/java): /usr
 Nothing to configure.
 ```
 
-Set `JAVA_HOME` with the path found above in `.profile`. **Note**: check the path you are setting, as it might differ between systems:
+Set `JAVA_HOME` with the path found above in `.profile`:
 ```bash
-$ echo 'export JAVA_HOME="/usr/lib/jvm/java-8-openjdk-i386"' > ~/.profile
+$ echo 'export JAVA_HOME="/usr/lib/jvm/default-java"' > ~/.profile
 ```
 
 Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
