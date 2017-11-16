@@ -129,13 +129,12 @@ Reboot the system after all configurations have been made.
 ## Clone Contiki-NG
 
 ```bash
-$ git clone --recursive https://github.com/contiki-ng/contiki-ng.git
-```
-
-If you clone the repository without option `--recursive`, then you can download all submodules with:
-```bash
+$ git clone https://github.com/contiki-ng/contiki-ng.git
 $ git submodule update --init --recursive
 ```
+
+*Note*: we recommend cloning and then initializing the submodules rather than using `git clone --recursive`.
+The latter results in submodules that use absolute paths to the top-level git, rather than relative paths, which are more flexible for a number of reasons.
 
 ## Cleaning up and compressing the VMWare image for distribution
 If you did a VMWare image and you would like to get down the disk sizes you can follow the
