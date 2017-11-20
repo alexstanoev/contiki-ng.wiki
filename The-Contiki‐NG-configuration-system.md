@@ -17,10 +17,16 @@ Regardless of the flag above, the `.h` file can specify their own implementation
 # Network Stack: NET Layer
 To select a NET layer, set the Make variable `MAKE_NET` with one of the following values:
 * `MAKE_NET_NULLNET`: A NET layer that does nothing. Packets are relayed up/down the stack, unmodified. See [doc:nullnet]
-* `MAKE_NET_IPV6` (default): The uIP low-power IPv6 stack, with 6LoWPAN and RPL. by default, RPL is enabled (`CONTIKI_WITH_RPL`) and more specifically the RPL-lite version (`CONTIKI_WITH_RPL_LITE`). See [doc:ipv6]
+* `MAKE_NET_IPV6` (default): The uIP low-power IPv6 stack, with 6LoWPAN and RPL. By default, RPL is enabled and more specifically the RPL-lite version. The next subsection details routing protocol configuration
 * `MAKE_NET_OTHER`: None of the above. Useful to specify a different, custom MAC.
 
 Regardless of the flag above, the `.h` file can specify their own implementation of the NET via the flag `NETSTACK_CONF_NET`. This enables alternative implementations of NullNet or IPv6. When `MAKE_NET_OTHER` is set, `NETSTACK_CONF_NET` is mandatory.
+
+# Routing protocol
+In the IPv6 case, you can select one of the three routing configurations by setting `MAKE_ROUTING` as:
+* `MAKE_ROUTING_NONE`: No routing protocol.
+* `MAKE_ROUTING_RPL_LITE` (default): The RPL-Lite implementation of RPL (see [doc:ipv6]).
+* `MAKE_ROUTING_RPL_CLASSIC`: The RPL-Classic implementation of RPL (see [doc:ipv6]).
 
 # System configuration
 All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`.
