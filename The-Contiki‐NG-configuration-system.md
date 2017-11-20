@@ -25,8 +25,8 @@ Regardless of the flag above, the `.h` file can specify their own implementation
 # Routing protocol
 In the IPv6 case, you can select one of the three routing configurations by setting `MAKE_ROUTING` as:
 * `MAKE_ROUTING_NONE`: No routing protocol.
-* `MAKE_ROUTING_RPL_LITE` (default): The RPL-Lite implementation of RPL (see [doc:ipv6]).
-* `MAKE_ROUTING_RPL_CLASSIC`: The RPL-Classic implementation of RPL (see [doc:ipv6]).
+* `MAKE_ROUTING_RPL_LITE` (default): The RPL-Lite implementation of RPL (see [doc:rpl]).
+* `MAKE_ROUTING_RPL_CLASSIC`: The RPL-Classic implementation of RPL (see [doc:rpl]).
 
 # System configuration
 All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`.
@@ -85,4 +85,5 @@ To view more C variables, edit ../../tools/viewconf.c
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-build-system
 [doc:6tisch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH
 [doc:ipv6]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6
+[doc:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL
 [doc:nullnet]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet
