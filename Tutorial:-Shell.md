@@ -16,6 +16,8 @@ Command not found. Type 'help' for a list of commands
 0012.4b00.0616.0fcc>
 ```
 
+If the shell is not responding to keystrokes, make sure your terminal emulator is sending the correct EOL character (Contiki-NG expects 0x0A (`\n`), whereas some terminal programs send 0x0D `\r`).
+
 `help` will show you the list of available commands:
 ```
 0012.4b00.0616.0fcc> help
