@@ -25,7 +25,6 @@ Online presence:
 * [Processes and events](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
-* [Multithreading](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multithreading)
 * [Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
 * [Energy monitoring with Energest](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Energest)
 * [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
