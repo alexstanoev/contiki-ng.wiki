@@ -29,7 +29,7 @@ Online presence:
 * [Energy monitoring with Energest](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Energest)
 * [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
 * [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
-* We also provide API documentation, albeit partial, via [Doxygen](http://www.contiki-ng.org/ngdoc/modules)
+* We also provide API documentation, albeit partial, via [Doxygen](https://contiki-ng.github.io/ngdoc/modules)
 
 ## Key networking modules and services
 
