@@ -13,14 +13,14 @@ Finally, the log level can be changed at run-time, e.g. using the Shell ([tutori
 
 # Supporting the logging system in a module
 
-To support per-module logging, a module must define its own flag, e.g. `LOG_CONF_LEVEL_RPL`. The `.c` files that implement the module must then set the following:
+To support per-module logging, `.c` files that implement must set the following:
 ```c
 #include "sys/log.h"
-#define LOG_MODULE "RPL"
-#define LOG_LEVEL LOG_LEVEL_RPL
+#define LOG_MODULE "Test"
+#define LOG_LEVEL LOG_LEVEL_INFO
 ```
 
-The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module. The log level is then set to `LOG_LEVEL_RPL`. It is perfectly possible, while in a debug process, to override the last line with a different log level, for per-file log level.
+The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module. The log level is then set to `LOG_LEVEL_INFO`. For examples of multi-file modules, see e.g. the RPL-Lite `.c` files.
 
 To issue a log, use:
 ```c
@@ -32,7 +32,7 @@ LOG_DBG("some debug message\n");
 
 At run-time, when the log level is set to e.g. LOG_LEVEL_ERR, this results in:
 ```
-[ ERR: RPL] some error code (42)
+[ ERR: Test] some error code (42)
 ```
 
 To append a string to the current line, use the variant of the macros that are suffixed with `_`. For instance:
@@ -43,7 +43,7 @@ LOG_ERR_("continued\n");
 
 Will issue:
 ```
-[ ERR: RPL] some error message.. continued
+[ ERR: Test] some error message.. continued
 ```
 
 Finally, the module provides macros suffixed with `_LLADDR` and `_6ADDR` for convenient logging of link-layer addresses and IPv6 addresses, respectively. Example usage:
@@ -55,11 +55,11 @@ LOG_INFO_("\n");
 
 Note the final `LOG_INFO_("\n");`, needed to end the line as none of the `LOG_` macros add a `\n`. This example will issue, e.g.:
 ```
-[INFO: RPL] adding global IP address fd00::aaaa:bbbb:cccc:dddd
+[INFO: Test] adding global IP address fd00::aaaa:bbbb:cccc:dddd
 ```
 or, with `LOG_CONF_WITH_COMPACT_ADDR` enabled:
 ```
-[INFO: RPL] adding global IP address 6G-dddd
+[INFO: Test] adding global IP address 6G-dddd
 ```
 
 [doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-configuration-system
