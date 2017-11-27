@@ -2,7 +2,7 @@ Contiki-NG makes use of github labels for issues and pull requests.
 
 Contributors cannot set labels, those are set by the maintainer team. This page briefly lists and explains the meaning of labels.
 
-## Labels for PRs
+## Labels exclusive to PRs
 Those will generally start with `pr/`.
 
 * `pr/bugfix`: This pull request implements a bugfix. If the bugfix has been reported previously as an issue, this PR will normally also close the respective issue.
@@ -10,7 +10,7 @@ Those will generally start with `pr/`.
 * `pr/review-needed`: The contributor has finished working on this PR, but is requesting feedback on it before it can be merged.
 * `pr/work-in-progress`: Signifies that this PR has been opened so that people can help with it or contribute to a discussion about it, but it is not ready for pulling in.
 
-## Labels for Issues
+## Labels exclusive to Issues
 
 ### Roadmap
 Roadmap-related labels are used for issues that are used to document upcoming functionality. Normally, those issues will be assigned to a milestone. The `roadmap` label will normally be used for issues that correspond to features intended for the next release. The `roadmap/long-term` label is used for issues that are part of a long-term feature wishlist.
