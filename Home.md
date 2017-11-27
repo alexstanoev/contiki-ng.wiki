@@ -80,5 +80,6 @@ Online presence:
 * [Development cycle](https://github.com/contiki-ng/contiki-ng/wiki/Development-cycle)
 * [Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
 * [Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
+* [Issue and PR labels](https://github.com/contiki-ng/contiki-ng/wiki/Issue-and-Pull-Request-Labels)
 
 [doc:more-about-contiki-ng]: https://github.com/contiki-ng/contiki-ng/wiki/More-about-Contiki%E2%80%90NG
