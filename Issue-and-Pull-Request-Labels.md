@@ -11,7 +11,7 @@ Those will generally start with `pr/`.
 * `pr/work-in-progress`: Signifies that this PR has been opened so that people can help with it or contribute to a discussion about it, but it is not ready for pulling in.
 
 ## Labels for Issues
-* 
+
 ### Roadmap
 Roadmap-related labels are used for issues that are used to document upcoming functionality. Normally, those issues will be assigned to a milestone. The `roadmap` label will normally be used for issues that correspond to features intended for the next release. The `roadmap/long-term` label is used for issues that are part of a long-term feature wishlist.
 
