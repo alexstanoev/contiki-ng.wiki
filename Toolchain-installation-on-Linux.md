@@ -1,5 +1,7 @@
-This page describes the steps how to setup Contiki-NG and the tools need to build for the different platforms.
-The focus is on Linux as a development environment.
+We recommend using the Contiki-NG Docker image for easy setup of a consistent development environment: [doc:docker].
+
+Alternatively, you can install the toolchains natively on your system.
+This page describes how to do so, for a Linux development environment.
 The full environment also works on OSX -- a guide on this will come soon!
 
 ## Install development tools for Contiki-NG
@@ -127,3 +129,5 @@ $ git submodule update --init --recursive
 
 *Note*: we recommend cloning and then initializing the submodules rather than using `git clone --recursive`.
 The latter results in submodules that use absolute paths to the top-level git, rather than relative paths, which are more flexible for a number of reasons.
+
+[doc:docker]: https://github.com/contiki-ng/contiki-ng/wiki/Docker
