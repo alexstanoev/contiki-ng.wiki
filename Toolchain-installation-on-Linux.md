@@ -2,15 +2,9 @@ This page describes the steps how to setup Contiki-NG and the tools need to buil
 The focus is on Linux as a development environment.
 The full environment also works on OSX -- a guide on this will come soon!
 
-## Creating a VMWare image with Ubuntu Desktop 16.10 (optional)
-Download Ubuntu Desktop 16.10 32-bit version from [Ubuntu](http://www.ubuntu.com/download/desktop). We recommend the 32-bit version because the Cooja JNI components do not support 64-bit architectures.
-
-Create a new VMWare image in VMWare with at least 20 GB disk and select the downloaded Ubuntu Desktop image as start media. For the sake of example, we will use `user` as username. VMWare should then be able to use easy install to finish installing Ubuntu in the VMWare image.
-
 ## Install development tools for Contiki-NG
-Note: since we set up a user called 'user' in our VMWare image above -- if you are setting up in a
-regular linux you need to change the user name to whatever user name you are using.
 
+Start by installing some necessary packages:
 ```bash
 $ sudo apt update
 $ sudo apt install build-essential doxygen git curl wireshark python-serial
@@ -133,17 +127,3 @@ $ git submodule update --init --recursive
 
 *Note*: we recommend cloning and then initializing the submodules rather than using `git clone --recursive`.
 The latter results in submodules that use absolute paths to the top-level git, rather than relative paths, which are more flexible for a number of reasons.
-
-## Cleaning up and compressing the VMWare image for distribution
-If you did a VMWare image and you would like to get down the disk sizes you can follow the
-suggestions below.
-
-### Remove unnecessary packages to free disk space
-
-Some packages are not needed for a development system and can be removed to free disk space.
-
-```bash
-$ sudo apt remove --purge libreoffice* shotwell* eog totem transmission-gtk thunderbird remmina usb-creator-gtk imagemagick* rhythmbox* cheese gnome-mahjongg gnome-sudoku aisleriot gnome-mines
-$ sudo apt autoremove
-$ sudo apt clean
-```
