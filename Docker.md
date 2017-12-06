@@ -15,6 +15,13 @@ $ docker pull simonduq/contiki-ng
 ```
 
 This will automatically download `simonduq/contiki-ng:latest`, which is the image used in Travis and which we recommend for development.
+The image is meant for use with Contiki-NG as a bind mount, which means you make the Contiki-NG repository on the host accessible from inside the container.
+This way, you can work on the codebase using host tools / editors, and build/run commands on the same codebase from the container.
+If you do not have it already, you need to check out Contiki-NG:
+```bash
+$ git clone git@github.com:contiki-ng/contiki-ng.git
+$ git submodule update --init --recursive
+```
 
 Then, it is a good idea to create an alias that will help start docker with all required options.
 On Linux, you can add the following to `~/.profile`:
@@ -22,9 +29,7 @@ On Linux, you can add the following to `~/.profile`:
 alias contiker="docker run --privileged -v $CNG_PATH:/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
 ```
 
-Make sure `CNG_PATH` is defined as an absolute path to where your local copy of Contiki-NG is.
-This will enable a bind mount, making the directory directly accessible from within the container.
-This way, you can work on the codebase using host tools / editors, and build/run commands on the same codebase from the container.
+Make sure `CNG_PATH` is defined as an absolute path to where your local copy of Contiki-NG is, to enable the bind mount.
 
 # Usage
 
