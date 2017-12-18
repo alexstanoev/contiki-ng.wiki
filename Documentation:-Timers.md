@@ -217,7 +217,7 @@ The API for the rtimer library is shown in the following table.
 |`rtimer_schedule_time(task)`                    | Get the scheduled time for the real-time task (or last scheduled time). |
 |`rtimer_last_duration(task)`                    | Get the task execution duration for last execution. |
 |`rtimer_time()`                                 | Get the current time. |
-|`RTIMER_CLOCK_LT(now,t0,t1)`                    | Check if the time `t0` is less than the time `t1` with respect to the current time `now`. |
+|`RTIMER_CLOCK_LT(t0,t1)`                        | Check if the time `t0` is less than the time `t1`. |
 |`RTIMER_SECOND`                                 | The number of ticks per second. |
 |`void rtimer_init(void)`                        | Initialize the rtimer library. |
 |`void rtimer_run_next(void)`                    | Called by the rtimer scheduler to run next real-time task.              |
