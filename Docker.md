@@ -4,7 +4,7 @@ As all Continuous Integration tests in Travis are run in a Docker container, it 
 
 # Setup
 
-To get started, install Docker. On Ubuntu for instance:
+To get started, install Docker. On Ubuntu for instance (see [install-docker-ce] for details):
 ```bash
 $ sudo apt-get install docker-ce
 ```
@@ -86,3 +86,4 @@ $ docker pull simonduq/contiki-ng:standalone
 ```
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
+[install-docker-ce]: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
