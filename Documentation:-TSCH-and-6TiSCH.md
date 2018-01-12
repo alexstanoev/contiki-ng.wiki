@@ -127,6 +127,16 @@ See `apps/orchestra/README.md` for more information.
 
 Finally, one can also implement his own scheduler, centralized or distributed, based on the scheduling API provides in `os/net/mac/tsch/tsch-schedule.h`.
 
+# Configuring the association process
+
+When attempting to associate to a network, nodes scan channels at random until they receive an enhanced beacon (EB).
+The beaconing interval and the channel hopping sequence play a key role in how fast and efficient the association process is.
+To fine-tune, experiment with the following defines:
+* `TSCH_CONF_EB_PERIOD`: The initial (and minimal) EB period in clock ticks. Smaller values will result in more traffic but faster association.
+* `TSCH_CONF_MAX_EB_PERIOD`: The maximum EB period. When running with RPL, the EB period is automatically mapped on the DIO period, but bounded by `TSCH_CONF_MAX_EB_PERIOD`. Here again, smaller values increase beaconing traffic for a faster association.
+* `TSCH_CONF_DEFAULT_HOPPING_SEQUENCE`: The default hopping sequence (optionally, a coordinator could choose advertise a different sequence). Use a sequence with fewer different channels for faster association (but less frequency diversity).
+* `TSCH_CONF_JOIN_HOPPING_SEQUENCE`: Optionally, set a different hopping sequence for scanning. Only use this if you also implement your own mechanism to restrict EBs to a subset of frequencies (e.g. using a slotframe of length 4 with one slot for EBs would result in hopping over only 4 channels).
+
 # Porting TSCH to a new platform
 
 Porting TSCH to a new platform requires a few new features in the radio driver, a number of timing-related configuration parameters.
