@@ -71,4 +71,15 @@ PING fd00::212:4b00:616:fc4(fd00::212:4b00:616:fc4) 56 data bytes
 64 bytes from fd00::212:4b00:616:fc4: icmp_seq=2 ttl=63 time=38.7 ms
 ```
 
+## Custom Border Router
+
+Note that you do not have to use the `rpl-border-router` example to build a border router.
+In Contiki-NG, you can simply turn any project into a border router by adding to your Makefile the following module:
+```
+MODULES += os/services/rpl-border-router
+```
+
+Projects with this module can be compiled to either a native border router (use `TARGET`=native) or an embedded border router (any other target).
+If you take a closer look to `examples/rpl-border-router`, it basically uses the border router module, with a Web server on top for servicing the list of routes over HTTP.
+
 [tutorials:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL
