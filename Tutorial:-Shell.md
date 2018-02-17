@@ -54,7 +54,7 @@ If you can see device output, but nothing happens after hitting the return key, 
 * Linux:
   * GNU screen: This is untested at the time or writing this section, but `stty onlcr` should do the trick.
   * PuTTY's behaviour is the same as above.
-* OSX: Coolterm sends `CR+LF` when hitting the return key, so the Contiki-NG shell should just work if you have done everything else correctly.
+* OSX: Coolterm sends `CR+LF` by default when hitting the return key (this is configurable), so the Contiki-NG shell should just work if you have done everything else correctly.
 
 ## It works, but I can't see what I'm typing
 
