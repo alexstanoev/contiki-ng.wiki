@@ -48,7 +48,9 @@ Awesome, our node already has an IPv6 address! This is a link-local address (pre
 ## It doesn't work!!!
 If you can see device output, but nothing happens after hitting the return key, the problem is most likely related to the End-of-Line character sent by your terminal emulator when you hit return. Contiki-NG's serial line code only interprets the `LF` char (`0x0A` / `\n`) as an EOL. Some terminal emulators send `CR` instead (`0x0D` / `\r`) and Contiki-NG's serial line code does not interpret this character as an EOL. This is a well-known problem with PuTTY.
 
-* Windows: PuTTY sends the `CR` char (`0x0D` / `\r`) when hitting the return key. At the time of writing this, there is no easy workaround.
+* Windows:
+  * PuTTY sends the `CR` char (`0x0D` / `\r`) when hitting the return key. At the time of writing this, there is no easy workaround.
+  * Tera Term is an alternative FLOSS that is known to work at the time of writing this page.
 * Linux:
   * GNU screen: This is untested at the time or writing this section, but `stty onlcr` should do the trick.
   * PuTTY's behaviour is the same as above.
