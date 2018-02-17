@@ -52,7 +52,11 @@ If you can see device output, but nothing happens after hitting the return key, 
 * Linux:
   * GNU screen: This is untested at the time or writing this section, but `stty onlcr` should do the trick.
   * PuTTY's behaviour is the same as above.
-* OSX: Coolterm sends the `LF` char (`0x0A` / `\n`) when hitting the return key, so the NG-shell should just work if you have done everything else correctly.
+* OSX: Coolterm sends `CR+LF` when hitting the return key, so the Contiki-NG shell should just work if you have done everything else correctly.
+
+## It works, but I can't see what I'm typing
+
+The Contiki-NG shell does not echo received keystrokes back. If you want to see what you are typing, as you are typing it, then enable the "local echo" option in your terminal emulator software. This is something that most (all?) terminal emulators support.
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [tutorial:logging]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging
