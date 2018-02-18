@@ -153,7 +153,7 @@ CLEAN += *.my-platform
 CONTIKI_CPU=$(CONTIKI)/arch/cpu/my-new-mcu
 include $(CONTIKI_CPU)/Makefile.my-new-mcu
 ```
-* Specify `MODULES` needed by your platform. For example, if you need the CC1200 radio driver, you will need to
+* Specify `MODULES` needed by your platform. For example, if you need the CC1200 radio driver, you will need to add:
 ```Makefile
 MODULES += arch/dev/cc1200
 ```
@@ -174,7 +174,7 @@ MODULES += arch/dev/cc1200
 As before, these are merely the basics to get you started. You will almost certainly want to add more content to your `Makefile.my-platform`, depending on your requirements. Before adding things, always think if there is something already in place that you can re-use. Also think whether adding something to the CPU Makefile is a more sane choice.
 
 ### Provide startup, main loop and low-power functions
-Contiki-NG has a platform-independent `main()` routine. The first thing you need to do is provide implementations for platform-specific functions that will be called by `main()` as part Contiki-NG's startup sequence. You will need to provide three functions:
+Contiki-NG has a platform-independent `main()` routine. The first thing you need to do is provide implementations for platform-specific functions that will be called by `main()` as part Contiki-NG's startup sequence. You will need to provide three functions, commonly in `platform.c`:
 
 * `platform_init_stage_one()`
 * `platform_init_stage_two()`
@@ -182,11 +182,11 @@ Contiki-NG has a platform-independent `main()` routine. The first thing you need
 
 See the documentation in `os/sys/platform.h` for details of what should go in which of those functions.
 
-You then need to decide whether you want to specify your own main loop (do so only if you have a good reason), or simply use the one provided by Contiki-NG. In the former case, you will need to implement the main loop inside a function called `platform_main_loop()` and to add to `my-platform-def.h`:
+You then need to decide whether you want to specify your own main loop (do so only if you have a good reason), or simply use the one provided by Contiki-NG. In the former case, you will need to implement the main loop inside a function called `platform_main_loop()` (again, commonly in `platform.c`) and to add to `my-platform-def.h`:
 ```C
 #define PLATFORM_CONF_PROVIDES_MAIN_LOOP 1
 ```
-Lastly, the main loop will periodically try to put your device to a low-power state. This is achieved by calling `platform_idle()`, which is one more function that you will need to provide an implementation for.
+Lastly, the main loop will periodically try to put your device to a low-power state. This is achieved by calling `platform_idle()`, which is one more function that you will need to provide an implementation for (once again in `platform.c`).
 
 ### Develop platform drivers
 At this stage, you can choose to start implementing driver for your other peripherals, such as:
