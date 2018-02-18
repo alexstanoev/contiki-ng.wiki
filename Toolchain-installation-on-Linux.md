@@ -2,7 +2,6 @@ We recommend using the Contiki-NG Docker image for easy setup of a consistent de
 
 Alternatively, you can install the toolchains natively on your system.
 This page describes how to do so, for a Linux development environment.
-The full environment also works on OSX -- a guide on this will come soon!
 
 ## Install development tools for Contiki-NG
 
