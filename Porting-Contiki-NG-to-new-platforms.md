@@ -173,7 +173,7 @@ MODULES += arch/dev/cc1200
 
 As before, these are merely the basics to get you started. You will almost certainly want to add more content to your `Makefile.my-platform`, depending on your requirements. Before adding things, always think if there is something already in place that you can re-use. Also think whether adding something to the CPU Makefile is a more sane choice.
 
-### Provide startup functions
+### Provide startup, main loop and low-power functions
 Contiki-NG has a platform-independent `main()` routine. The first thing you need to do is provide implementations for platform-specific functions that will be called by `main()` as part Contiki-NG's startup sequence. You will need to provide three functions:
 
 * `platform_init_stage_one`
