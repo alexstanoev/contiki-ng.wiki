@@ -61,4 +61,4 @@ The complete IPSO object example is available as examples/ipso-objects/example-i
 This example includes several sensors and also a control object in the form of a LED controller.
 
 Read the LWM2M and IPSO object tutorial for instructions on how to test LWM2M. It is available here:
-[LWM2M and IPSO Object Tutorial](wiki//Tutorial:-LWM2M-and-IPSO-Objects)
+[LWM2M and IPSO Object Tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
