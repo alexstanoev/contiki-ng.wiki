@@ -20,7 +20,7 @@ In a nutshell, creating a Contiki-NG port involves the following steps:
 * [Creating API docs and guides](#add-documentation).
 
 ## CPU code
-If your CPU is already supported by Contiki-NG, skip to the "[Platform Code](#platform-code)" section of this guide.
+If your CPU is already supported by Contiki-NG, skip to the "[Platform code](#platform-code)" section of this guide.
 
 If not, let's assume that your MCU is called `my-new-mcu`.
 
@@ -85,7 +85,7 @@ The following steps really depend on your priorities. On most cases and dependin
 * An implementation of the MCU-specific parts of the GPIO HAL (see `os/dev/gpio-hal`) for the API.
 * Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enabled usage of the [Contiki-NG shell][tutorial:shell].
 
-## Platform Code
+## Platform code
 If you are reading this, your CPU is either already supported by Contiki-NG, or you have already started adding support as per the instructions in the "[CPU code](#cpu-code)" section of this guide.
 
 Let's assume that your platform is called `my-platform` and that it is powered by a new CPU called `my-new-mcu`, for which you are adding support at the same time..
