@@ -78,7 +78,7 @@ Once timing drivers are in place, you will most likely want to implement a drive
 
 It is recommended to proceed with providing implementations of functions to manipulate the global interrupt flag. Have a look at the API in `os/sys/int-master.h`.
 
-When you reach this stage you should have all the CPU code you need to run a simple `hello-world` example [tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events.
+When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events.
 
 With interrupt manipulation in place, your MCU will support generic mutexes and critical sections. Generic mutexes rely on disabling/re-enabling interrupts. If your MCU features mutex-related instructions, you can choose to provide a mutex implementation that exploit those instructions and therefore does not rely on disabling the global interrupt. Such functions are already provided for Cortex-M MCUs. You may also choose to provide MCU-specific memory barriers (again, already supported for Cortex-M processors, as well as for msp430).
 
@@ -89,7 +89,7 @@ The following steps really depend on your priorities. On most cases and dependin
 * A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in `os/dev/radio.h`.
 * A driver for your MCU's internal RNG, if it has one (API in `os/lib/random.h`)
 * An implementation of the MCU-specific parts of the GPIO HAL (see `os/dev/gpio-hal`) for the API.
-* Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enabled usage of the Contiki-NG shell [tutorial:shell].
+* Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enabled usage of the [Contiki-NG shell][tutorial:shell].
 
 ## Create some examples
 You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the `rpl-border-router`, `sensniff` and `slip-radio` examples.
@@ -101,16 +101,16 @@ You will also likely want your users to use examples the fully expose your platf
 ## Add documentation
 if you are not planning to release the port then this section is of little relevance. However, if you _are_ planning to release your port and especially if you wish for it to be considered for upstream merge, you will be expected to provide the following:
 
-* A basic how-to page on the wiki, similar to those listed under [The Contiki-NG platforms](https://github.com/contiki-ng/contiki-ng/wiki#the-contiki-ng-platforms). Make sure to name a long-term maintainer.
+* A basic how-to page on the wiki, similar to those listed under [The Contiki-NG platforms][wiki-platforms]. Make sure to name a long-term maintainer.
 * README files in platform-specific examples.
 * API docs (doxygen) for new code modules that you may develop as part of your porting work. This is especially true if you are providing code that is likely to be used by other platform developers. As a bare minimum, you will be expected to document all non-static functions and their arguments, enums and configuration defines. Make sure to also document semantics: For example, don't just say that the argument `foo` can take values `true` or `false`, but also describe the function's expected behaviour for each of those two cases.
 
-If you are planning to contribute your port for inclusion, please also make sure to read "New platforms" in the [Contributing page](https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms).
+If you are planning to contribute your port for inclusion, please also make sure to read "New platforms" in the [Contributing page][wiki-contributing].
 
 # Some common good practice
 
 ## Observe the code style convention
-If you are planning to contribute your port for inclusion, make sure you observe the code style and naming convention described in the [respective wiki page](https://github.com/contiki-ng/contiki-ng/wiki/Code-style). 
+If you are planning to contribute your port for inclusion, make sure you observe the code style and naming convention described in the [respective wiki page][wiki-code-style]. 
 
 ## Avoid code duplication
 Try to avoid code duplication as much as possible. If a source file already exists that does what you need, try to compile it in-place instead of creating a copy of it. If the original source file does almost, but not quite, what you need to do, it is better to recommend modifications to the original file, instead of creating a copy. This is true for platform drivers, but also for examples. In the latter case, Contiki-NG provides mechanisms to write cross-platform examples that only require minor extensions to use on new devices. Before copying an entire example directory, make sure your goal cannot be achieved by extending an existing one.
@@ -142,3 +142,6 @@ Feel free to ask your porting questions in the "Developers" room on [gitter](htt
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell
+[wiki-platforms]: https://github.com/contiki-ng/contiki-ng/wiki#the-contiki-ng-platforms
+[wiki-code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
+[wiki-contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
