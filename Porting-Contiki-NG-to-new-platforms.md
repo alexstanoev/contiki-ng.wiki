@@ -1,6 +1,6 @@
 This page provides a basic guide on how to port Contiki-NG to a new hardware device. The guide assumes that your device is an IoT-type device with the following characteristics:
 
-* A microcontroller (e.g. Arm Cortex, msp430- or avr-based), plus on-chip peripherals (such as UART, SPI, I2C, DMA...)
+* A microcontroller (e.g. Arm Cortex, msp430- or avr-based), plus on-chip peripherals (such as UART, SPI, I2C, DMA...).
 * A radio (either integrated on the same chip as your MCU, or on a separate chip). This can be e.g. a standard IEEE 802.15.4 radio operating at the 2.4GHz band, a sub-ghz radio, or (soon) a BLE radio.
 * Various off-chip peripherals, e.g. LEDs, buttons, sensors.
 
@@ -29,7 +29,7 @@ If not, let's assume that your MCU is called `my-new-mcu`.
   * `Makefile.my-new-mcu`: This is where you will explain to the build system how to build firmware images suitable for your MCU.
   * `my-new-mcu-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify.
   * `my-new-mcu-def.h`: This is where you will put MCU-specific macros that users should _not_ modify.
-  * `doxygen-group.txt`: This is where you will define where your CPU code's documentation will be located in the API doc structure. See for example `arch/cpu/cc2538/doxygen-group.txt`
+  * `doxygen-group.txt`: This is where you will define where your CPU code's documentation will be located in the API doc structure. See for example `arch/cpu/cc2538/doxygen-group.txt`.
 
 ### Configure the build system
 In all cases, your `Makefile.my-new-mcu` will need to specify your CPU-dependent source files that you will implement later. These are specified by appending to the `CONTIKI_SOURCEFILES` make variable. For example, after you have developed your CPU code, you are likely to end up with something like this:
@@ -60,21 +60,21 @@ If your MCU is _not_ cortex-based, you have additional work to do. You will at l
 * Provide a compile rule. Here you have two options, either to use the rule in the top-level `Makefile.include` or create your own rule. To do the latter, you will have to set `CUSTOM_RULE_C_TO_OBJECTDIR_O = 1` in your Makefile.
 * Provide a link rule. Here you have two options, either to use the link rule in the top-level `Makefile.include` or create your own link rule. To do the latter, you will have to set `CUSTOM_RULE_LINK = 1` in your Makefile.
 
-Generally-speaking, a `Makefile.my-new-mcu` will be very different for different MCUs and its impossible to provide an exhaustive guide of what needs to go in it, this largely depends on your requirements. As a rule of thumb, try to re-use existing build infrastructure where possible.
+Generally-speaking, a `Makefile.my-new-mcu` will be very different for different MCUs and its impossible to provide an exhaustive guide of what needs to go in it, this largely depends on your requirements. As a rule of thumb, try to re-use existing build infrastructure where possible and consult existing CPU Makefiles for ideas and common practices. Do get in touch with questions if in doubt!
 
 ### Develop MCU drivers
-Contiki-NG provides its own platform-independent `main()` function (implemented in `os/contiki-main.c`). Depending on your CPU architecture/toolchain etc, you will need to specify that this function needs to be called at the end of any CPU initialisation code.
+Contiki-NG provides its own platform-independent `main()` function (implemented in `os/contiki-main.c`). Depending on your CPU architecture/toolchain etc, you will need to specify that this function needs to be called at the end of your firmware's entry point / CPU initialisation code.
 
-You will then need to implement code that initialises your MCU, followed by drivers to underpin the Contiki-NG timer infrastructure. As a bare minimum, you will need to provide:
+You will then need to implement drivers to underpin the Contiki-NG timer infrastructure. As a bare minimum, you will need to provide:
 
 * A source for the software clock. Commonly, you will create a `clock.c` file and implement the functions required by the clock API. You will also most likely need to implement an interrupt handler that will update the software clock counter each time your selected hardware clock source ticks. See `os/sys/clock.h` for the function prototypes.
-* The arch-specific implementation of rtimers: This is likely to be in files named `rtimer-arch.[ch]`. See `os/sys/rtimer.h`
+* The arch-specific implementation of rtimers: This is likely to be in files named `rtimer-arch.[ch]`. See `os/sys/rtimer.h`.
 
 Once timing drivers are in place, you will most likely want to implement a driver such that your device can print debugging output for you. Again, this is very CPU-dependent, but the main objective here is to reach a stage where `printf` in the code results in some console output that you are able to see. In some cases this means you will need to implement a UART driver and provide an implementation of `putchar` that outputs bytes over the UART. If your toolchain provides implementations of `printf` and related functions you can choose to use them. Or you can have a look at our lightweight implementations under `cpu/arm/common/dbg-io` (despite the misleading `arm` part of the path, these are _not_ arm-specific). 
 
 It is recommended to proceed with providing implementations of functions to manipulate the global interrupt flag. Have a look at the API in `os/sys/int-master.h`.
 
-When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events. You can continue with CPU drivers, or you can shift your attention to platform (off-chip) code ([previous section](#platform-code)).
+When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events. You can continue with CPU drivers, or you can shift your attention to platform (off-chip) code ([next section](#platform-code)).
 
 With interrupt manipulation in place, your MCU will support generic mutexes and critical sections. Generic mutexes rely on disabling/re-enabling interrupts. If your MCU features mutex-related instructions, you can choose to provide a mutex implementation that exploit those instructions and therefore does not rely on disabling the global interrupt. Such functions are already provided for Cortex-M MCUs. You may also choose to provide MCU-specific memory barriers (again, already supported for Cortex-M processors, as well as for msp430).
 
