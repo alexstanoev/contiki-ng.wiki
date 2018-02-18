@@ -9,26 +9,17 @@ This guide assumes that you understand the basics of the C programming language 
 # Port Contiki-NG to your board and MCU
 In a nutshell, creating a Contiki-NG port involves the following steps:
 
-* Developing drivers and other arch-specific modules
-* Extending the build system so it can build Contiki-NG for your hardware
-* Writing some examples
-* Adding some compile tests for your port
-* Creating API docs and guides
+* [Adding support for your CPU](#cpu-code). Simply speaking, this means adding support for everything that happens _inside_ your device's main chip. If your CPU is already supported, you can skip to the next step.
+  * Developing drivers and arch-specific modules for your CPU.
+  * Extending the Contiki-NG build system for your CPU.
+* [Adding support for your platform](#platform-code). Simply speaking, this means adding support for everything that happens _outside_ your device's main chip (e.g. LEDs, buttons, sensors).
+  * Developing drivers and arch-specific modules for your platform.
+  * Extending the Contiki-NG build system for your platform.
+* [Writing some examples](#create-some-examples).
+* [Adding some compile tests](#add-travis-tests) for your port.
+* [Creating API docs and guides](#add-documentation).
 
-## Write your drivers and extend the build system
-Your porting effort will fall inside one of the categories below:
-
-* Your hardware is powered by a CPU that is already supported (lower porting effort)
-* Your hardware is powered by a non-supported CPU (higher porting effort)
-
-We will discuss each of those categories separately, in ascending order of porting effort required.
-
-### MCU already supported
-Let's assume that your device is powered by a CPU that is already supported by Contiki-NG, for example the CC2538 r 
-
-Let's assume that your device is a variant of a board that is already supported by Contiki-NG, but features an additional one or two off-chip peripherals. For example, you developed 
-
-### MCU not supported
+### CPU code
 This requires the most effort, since you will need to add support for your MCU and on-chip peripherals first. Let's assume that your MCU is called `my-new-mcu`.
 
 * Create a directory under `arch/cpu/` and name it `my-new-mcu`.
@@ -49,6 +40,7 @@ DEBUG_IO_SOURCEFILES += dbg-printf.c dbg-snprintf.c dbg-sprintf.c strformat.c
 
 USB_SOURCEFILES += usb-core.c cdc-acm.c usb-arch.c usb-serial.c cdc-acm-descriptors.c
 
+### This is what will actually instruct the system to build all of the above
 CONTIKI_SOURCEFILES += $(CONTIKI_CPU_SOURCEFILES) $(DEBUG_IO_SOURCEFILES)
 CONTIKI_SOURCEFILES += $(USB_SOURCEFILES)
 
@@ -69,7 +61,7 @@ If your MCU is _not_ cortex-based, you have additional work to do. You will at l
 Generally-speaking, a `Makefile.my-new-mcu` will be very different for different MCUs and its impossible to provide an exhaustive guide of what needs to go in it, this largely depends on your requirements. As a rule of thumb, try to re-use existing build infrastructure where possible.
 
 #### Develop MCU drivers
-You will most likely need to start with code that initialises your MCU, followed by rivers to underpin the Contiki-NG timer infrastructure. As a bare minimum, you will need to provide:
+You will most likely need to start with code that initialises your MCU, followed by drivers to underpin the Contiki-NG timer infrastructure. As a bare minimum, you will need to provide:
 
 * A source for the software clock. Commonly, you will create a `clock.c` file and implement the functions required by the clock API. You will also most likely need to implement an interrupt handler that will update the software clock counter each time your selected hardware clock source ticks. See `os/sys/clock.h` for the function prototypes.
 * The arch-specific implementation of rtimers: This is likely to be in files named `rtimer-arch.[ch]`. See `os/sys/rtimer.h`
@@ -78,7 +70,7 @@ Once timing drivers are in place, you will most likely want to implement a drive
 
 It is recommended to proceed with providing implementations of functions to manipulate the global interrupt flag. Have a look at the API in `os/sys/int-master.h`.
 
-When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events.
+When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events. You can continue with CPU drivers, or you can shift your attention to platform (off-chip) code ([previous section](#platform-code)).
 
 With interrupt manipulation in place, your MCU will support generic mutexes and critical sections. Generic mutexes rely on disabling/re-enabling interrupts. If your MCU features mutex-related instructions, you can choose to provide a mutex implementation that exploit those instructions and therefore does not rely on disabling the global interrupt. Such functions are already provided for Cortex-M MCUs. You may also choose to provide MCU-specific memory barriers (again, already supported for Cortex-M processors, as well as for msp430).
 
@@ -101,9 +93,9 @@ You will also likely want your users to use examples the fully expose your platf
 ## Add documentation
 if you are not planning to release the port then this section is of little relevance. However, if you _are_ planning to release your port and especially if you wish for it to be considered for upstream merge, you will be expected to provide the following:
 
-* A basic how-to page on the wiki, similar to those listed under [The Contiki-NG platforms][wiki-platforms]. Make sure to name a long-term maintainer.
+* A basic how-to page on the wiki, similar to those listed under [The Contiki-NG platforms][wiki-platforms]. Make sure to name long-term maintainers.
 * README files in platform-specific examples.
-* API docs (doxygen) for new code modules that you may develop as part of your porting work. This is especially true if you are providing code that is likely to be used by other platform developers. As a bare minimum, you will be expected to document all non-static functions and their arguments, enums and configuration defines. Make sure to also document semantics: For example, don't just say that the argument `foo` can take values `true` or `false`, but also describe the function's expected behaviour for each of those two cases.
+* API docs (doxygen) for new code modules that you may have developed as part of your porting work. This is especially true if you are providing code that is likely to be used by other platform developers. As a bare minimum, you will be expected to document all non-static functions and their arguments, enums and configuration defines. Make sure to also document semantics: For example, don't just say that the argument `foo` can take values `true` or `false`, but also describe the function's expected behaviour for each of those two cases.
 
 If you are planning to contribute your port for inclusion, please also make sure to read "New platforms" in the [Contributing page][wiki-contributing].
 
