@@ -207,27 +207,27 @@ As part of this step, you will want to achieve two things:
 * Compile-test existing examples for your platform
 * Compile-test your new platform-specific examples
 
-All of those can be achieved by adding to the existing `Makefiles` under `tests/XX-compile-XYZ` (e.g. `tools/01-compile-base`. In all cases, you will simply need to add a single line for each example that you wish to compile-test for your platform. For example, assume:
+All of those can be achieved by adding to the existing `Makefiles` under `tests/NN-compile-XYZ` (e.g. `tools/01-compile-base`). In all cases, you will simply need to add a single line for each example that you wish to compile-test for your platform.
 
-* You have developed two platform-specific examples under `examples/platform-specific/my-platform` and those examples are `base-example` and `advanced-example`.
-* You also want to test `hello-world`, `rpl-border-router`, `rpl-udp` and `sensniff`.
+For example, assume that you have developed multiple board variants (eg. `board-a` and `board-b`). If `BOARD` is unspecified, your platform code builds for `board-a` by default. Assume also that:
+
+* You have developed two platform-specific examples under `examples/platform-specific/my-platform` and those examples are `base-example` and `advanced-example`. You want to test those for both boards.
+* You want to test `hello-world`, and `rpl-udp` for `board-a` only.
+* You want to test `rpl-border-router` and `sensniff` for `board-b` only.
 
 You then need to add the following lines (not all need to be added to the same `Makefile`/travis job):
 
 ```Makefile
 hello-world/my-platform \
-rpl-border-router/my-platform \
 rpl-udp/my-platform \
-sensniff/my-platform \
-platform-specific/my-platform/basic-example/my-platform \
-platform-specific/my-platform/advanced-example/my-platform \
-```
-If you have developed multiple board variants (eg. `board-a` and `board-b`) and you want to test the same example (e.g. `advanced example` for both, then you will need to do this:
-```Makefile
+rpl-border-router/my-platform:BOARD=board-b \
+sensniff/my-platform:BOARD=board-b \
+platform-specific/my-platform/basic-example/my-platform:BOARD=board-a \
+platform-specific/my-platform/basic-example/my-platform:BOARD=board-b \
 platform-specific/my-platform/advanced-example/my-platform:BOARD=board-a \
 platform-specific/my-platform/advanced-example/my-platform:BOARD=board-b \
 ```
-You do not need to add tests for every single example x board combination, apply common sense in terms of what tests will be sufficient to cover your entire platform/CPU code base and make sure that you consider to be the most important examples work.
+You do not need to add tests for every single example/board combination, apply common sense in terms of what tests will be sufficient to cover your entire platform/CPU code base. Test what _you_ consider to be the most key examples for your platform.
 
 If you are uncertain in terms of which `Makefile` to add your tests to, don't hesitate to get in touch.
 ## Add documentation
