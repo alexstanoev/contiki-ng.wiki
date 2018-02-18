@@ -223,7 +223,7 @@ platform-specific/my-platform/basic-example/my-platform \
 platform-specific/my-platform/advanced-example/my-platform \
 ```
 If you have developed multiple board variants (eg. `board-a` and `board-b`) and you want to test the same example (e.g. `advanced example` for both, then you will need to do this:
-```
+```Makefile
 platform-specific/my-platform/advanced-example/my-platform:BOARD=board-a \
 platform-specific/my-platform/advanced-example/my-platform:BOARD=board-b \
 ```
