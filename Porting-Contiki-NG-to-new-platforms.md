@@ -176,9 +176,9 @@ As before, these are merely the basics to get you started. You will almost certa
 ### Provide startup, main loop and low-power functions
 Contiki-NG has a platform-independent `main()` routine. The first thing you need to do is provide implementations for platform-specific functions that will be called by `main()` as part Contiki-NG's startup sequence. You will need to provide three functions:
 
-* `platform_init_stage_one`
-* `platform_init_stage_two`
-* `platform_init_stage_three`
+* `platform_init_stage_one()`
+* `platform_init_stage_two()`
+* `platform_init_stage_three()`
 
 See the documentation in `os/sys/platform.h` for details of what should go in which of those functions.
 
