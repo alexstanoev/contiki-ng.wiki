@@ -202,7 +202,34 @@ You will likely want your users to be able to use some of the existing Contiki-N
 You will also likely want your users to use examples the fully expose your platform's features (e.g. sensors). Under `examples/platform-specific`, create a sub-directory with the same name as your target's name and create such examples therein. Examples in this location are expected to contain any amount of platform-specific code.
 
 ## Add travis tests
+As part of this step, you will want to achieve two things:
 
+* Compile-test existing examples for your platform
+* Compile-test your new platform-specific examples
+
+All of those can be achieved by adding to the existing `Makefiles` under `tests/XX-compile-XYZ` (e.g. `tools/01-compile-base`. In all cases, you will simply need to add a single line for each example that you wish to compile-test for your platform. For example, assume:
+
+* You have developed two platform-specific examples under `examples/platform-specific/my-platform` and those examples are `base-example` and `advanced-example`.
+* You also want to test `hello-world`, `rpl-border-router`, `rpl-udp` and `sensniff`.
+
+You then need to add the following lines (not all need to be added to the same `Makefile`/travis job):
+
+```Makefile
+hello-world/my-platform \
+rpl-border-router/my-platform \
+rpl-udp/my-platform \
+sensniff/my-platform \
+platform-specific/my-platform/basic-example/my-platform \
+platform-specific/my-platform/advanced-example/my-platform \
+```
+If you have developed multiple board variants (eg. `board-a` and `board-b`) and you want to test the same example (e.g. `advanced example` for both, then you will need to do this:
+```
+platform-specific/my-platform/advanced-example/my-platform:BOARD=board-a \
+platform-specific/my-platform/advanced-example/my-platform:BOARD=board-b \
+```
+You do not need to add tests for every single example x board combination, apply common sense in terms of what tests will be sufficient to cover your entire platform/CPU code base and make sure that you consider to be the most important examples work.
+
+If you are uncertain in terms of which `Makefile` to add your tests to, don't hesitate to get in touch.
 ## Add documentation
 if you are not planning to release the port then this section is of little relevance. However, if you _are_ planning to release your port and especially if you wish for it to be considered for upstream merge, you will be expected to provide the following:
 
