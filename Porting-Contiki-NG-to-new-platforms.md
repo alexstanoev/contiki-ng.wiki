@@ -4,7 +4,7 @@ This page provides a basic guide on how to port Contiki-NG to a new hardware dev
 * A radio (either integrated on the same chip as your MCU, or on a separate chip). This can be e.g. a standard IEEE 802.15.4 radio operating at the 2.4GHz band, a sub-ghz radio, or (soon) a BLE radio.
 * Various off-chip peripherals, e.g. LEDs, buttons, sensors.
 
-This guide assumes that you understand the basics of the C programming language and of GNU make. It also assumes that you have already familiarised yourself with the basics of the Contiki-NG build system, especially the concepts of `TARGET` and `BOARD`.
+This guide assumes that you understand the basics of the C programming language and of GNU make. It also assumes that you have already familiarised yourself with the basics of the Contiki-NG build system, especially the concepts of `TARGET`, `BOARD` and `MODULES`.
 
 # Port Contiki-NG to your board and MCU
 In a nutshell, creating a Contiki-NG port involves the following steps:
@@ -19,8 +19,10 @@ In a nutshell, creating a Contiki-NG port involves the following steps:
 * [Adding some compile tests](#add-travis-tests) for your port.
 * [Creating API docs and guides](#add-documentation).
 
-### CPU code
-This requires the most effort, since you will need to add support for your MCU and on-chip peripherals first. Let's assume that your MCU is called `my-new-mcu`.
+## CPU code
+If your CPU is already supported by Contiki-NG, skip to the "[Platform Code](#platform-code)" section of this guide.
+
+If not, let's assume that your MCU is called `my-new-mcu`.
 
 * Create a directory under `arch/cpu/` and name it `my-new-mcu`.
 * Under `arch/cpu/my-new-mcu`, create the following files:
@@ -29,7 +31,7 @@ This requires the most effort, since you will need to add support for your MCU a
   * `my-new-mcu-def.h`: This is where you will put MCU-specific macros that users should _not_ modify.
   * `doxygen-group.txt`: This is where you will define where your CPU code's documentation will be located in the API doc structure. See for example `arch/cpu/cc2538/doxygen-group.txt`
 
-#### Configure the build system
+### Configure the build system
 In all cases, your `Makefile.my-new-mcu` will need to specify your CPU-dependent source files that you will implement later. These are specified by appending to the `CONTIKI_SOURCEFILES` make variable. For example, after you have developed your CPU code, you are likely to end up with something like this:
 
 ```Makefile
@@ -60,7 +62,7 @@ If your MCU is _not_ cortex-based, you have additional work to do. You will at l
 
 Generally-speaking, a `Makefile.my-new-mcu` will be very different for different MCUs and its impossible to provide an exhaustive guide of what needs to go in it, this largely depends on your requirements. As a rule of thumb, try to re-use existing build infrastructure where possible.
 
-#### Develop MCU drivers
+### Develop MCU drivers
 You will most likely need to start with code that initialises your MCU, followed by drivers to underpin the Contiki-NG timer infrastructure. As a bare minimum, you will need to provide:
 
 * A source for the software clock. Commonly, you will create a `clock.c` file and implement the functions required by the clock API. You will also most likely need to implement an interrupt handler that will update the software clock counter each time your selected hardware clock source ticks. See `os/sys/clock.h` for the function prototypes.
@@ -82,6 +84,93 @@ The following steps really depend on your priorities. On most cases and dependin
 * A driver for your MCU's internal RNG, if it has one (API in `os/lib/random.h`)
 * An implementation of the MCU-specific parts of the GPIO HAL (see `os/dev/gpio-hal`) for the API.
 * Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enabled usage of the [Contiki-NG shell][tutorial:shell].
+
+## Platform Code
+If you are reading this, your CPU is either already supported by Contiki-NG, or you have already started adding support as per the instructions in the "[CPU code](#cpu-code)" section of this guide.
+
+Let's assume that your platform is called `my-platform` and that it is powered by a new CPU called `my-new-mcu`, for which you are adding support at the same time..
+
+* Under `arch/platform`, create a directory called `my-platform`.
+* Under `arch/platform/my-platform`, create the following files:
+  * `Makefile.my-platform`: This is where you will explain to the build system how to build firmware images suitable for your platform and its variants.
+  * `contiki-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify.
+  * `my-platform-def.h` (optionally): This is where you will put MCU-specific macros that users should _not_ modify.
+  * `doxygen-group.txt`: This is where you will define where your platform code's documentation will be located in the API doc structure. See for example `arch/platform/nrf52dk/doxygen-group.txt`
+
+### Prepare the configuration system
+Open `contiki-conf.h` and:
+
+* Paste the boilerplate that includes example-specific configuration files at the top:
+```
+/* Include Project Specific conf */
+#ifdef PROJECT_CONF_PATH
+#include PROJECT_CONF_PATH
+#endif /* PROJECT_CONF_PATH */
+```
+
+* Include `my-platform-def.h`, `my-new-mcu-def.h` at the top, _before_ any user configuration
+* Include `my-new-mcu-conf.h` at the end, _after_ all user configuration.
+
+In the end, your `contiki-conf.h` should look something like this:
+
+```C
+#ifndef CONTIKI_CONF_H
+#define CONTIKI_CONF_H
+
+/* Possibly standard includes here, e.g. stdint.h */
+/*---------------------------------------------------------------------------*/
+/* Include Project Specific conf */
+#ifdef PROJECT_CONF_PATH
+#include PROJECT_CONF_PATH
+#endif /* PROJECT_CONF_PATH */
+/*---------------------------------------------------------------------------*/
+#include "my-platform-def.h"
+#include "my-new-mcu-def.h"
+/*---------------------------------------------------------------------------*/
+/* 
+ * All user configuration to go here
+ */
+/*---------------------------------------------------------------------------*/
+/* Include CPU-related configuration */
+#include "my-new-mcu-conf.h"
+/*---------------------------------------------------------------------------*/
+#endif /* CONTIKI_CONF_H */
+```
+
+### Configure the build system
+Edit your `Makefile.my-platform`. As a minimum, you will need to:
+
+* Add to the `CLEAN` variable, so that your port's firmware images will get cleaned when you run `make clean`.
+```
+CLEAN += *.my-platform
+```
+* Append platform sourcefiles to the `CONTIKI_SOURCEFILES` make variable.
+* Define the path to the CPU dir and include `Makefile.my-new-mcu`.
+```
+CONTIKI_CPU=$(CONTIKI)/arch/cpu/my-new-mcu
+include $(CONTIKI_CPU)/Makefile.my-new-mcu
+```
+* Specify `MODULES` needed by your platform. For example, if you need the CC1200 radio driver, you will need to
+```Makefile
+MODULES += arch/dev/cc1200
+```
+* Specify additional, platform-specific make rules. For example, you may wish to specify rules for the `upload` and `login` targets. See existing platform Makefiles for more info on those.
+
+In the end, your `Makefile.my-platform` will look something like that
+```Makefile
+CONTIKI_SOURCEFILES += platform.c <platform sourcefiles here>
+
+CLEAN += *.my-platform
+
+CONTIKI_CPU=$(CONTIKI)/arch/cpu/my-new-mcu
+include $(CONTIKI_CPU)/Makefile.my-new-mcu
+
+MODULES += arch/dev/cc1200
+```
+
+As before, these are merely the basics to get you started. You will almost certainly want to add more content to your `Makefile.my-platform`, depending on your requirements. Before adding things, always think if there is something already in place that you can re-use. Also think whether adding something to the CPU Makefile is a more sane choice.
+
+### Develop platform drivers
 
 ## Create some examples
 You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the `rpl-border-router`, `sensniff` and `slip-radio` examples.
