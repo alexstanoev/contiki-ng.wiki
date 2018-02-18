@@ -88,7 +88,7 @@ The following steps really depend on your priorities. On most cases and dependin
 ## Platform code
 If you are reading this, your CPU is either already supported by Contiki-NG, or you have already started adding support as per the instructions in the "[CPU code](#cpu-code)" section of this guide.
 
-Let's assume that your platform is called `my-platform` and that it is powered by a new CPU called `my-new-mcu`, for which you are adding support at the same time..
+Let's assume that your platform is called `my-platform` and that it is powered by a new CPU called `my-new-mcu`, for which you are adding support at the same time.
 
 * Under `arch/platform`, create a directory called `my-platform`.
 * Under `arch/platform/my-platform`, create the following files:
