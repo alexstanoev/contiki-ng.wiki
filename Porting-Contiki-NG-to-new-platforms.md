@@ -196,8 +196,34 @@ At this stage, you can choose to start implementing driver for your other periph
 * External storage (e.g. SPI flash)
 * Displays (e.g. LCD displays)
 
-### Develop board variants
-`BOARD`
+### Add support for similar board variants
+Imagine that you are adding support for two very similar, but not quite identical devices. For example, imagine that you are porting Contiki-NG for two devices. Both devices have the same CPU and the same LED and button configuration, but:
+
+* One device has a USB connector and is primarily meant to be used as a border router or slip radio. Let's assume this is called `usb-board`.
+* The second device does not have a USB connector, but has additional sensing elements and a battery holder. Let's call this `sensing-board`.
+
+In this scenario, it makes sense to re-use as much as possible platform code for both device variants. In terms of the Contiki-NG build system, the `TARGET` make variable for both devices will be `my-platform`, but the `BOARD` make variable will be different for the two (`usb-board` and `sensing-board` respectively).
+
+The best way to support this is by creating two subdirectories under `arch/platform/my-platform`, each with the name of the respective board. Within each of those subdirectories, you can optionally create a Makefile using the board's name as its extension. So in this example, you will end up with:
+
+* `platform/my-platform/usb-board/Makefile.usb-board`
+* `platform/my-platform/sensing-board/Makefile.sensing-board`
+
+Then edit your platform's top-level `Makefile.my-platform` and add this line:
+```Makefile
+### Include the board dir if one exists
+-include $(PLATFORM_ROOT_DIR)/$(BOARD)/Makefile.$(BOARD)
+```
+
+Within these newly-created Makefiles, you can specify board-specific Make variables and, importantly, board-specific source files to be included in the build. You will want to place those source-files in the board-specific directory. An example of this approach is adopted in `arch/platform/zoul`.
+
+Following our example above, here is what you should put where:
+* In `platform/my-platform`: Everything common for both boards, e.g. the LED driver and button driver.
+* In `platform/my-platform/sensing-board`: Drivers for the sensing elements on this board. You will append them to `CONTIKI_SOURCEFILES` inside `Makefile.sensing-board`.
+* In `platform/my-platform/usb-board`: Drivers for anything specific to the `usb-board`. If there is nothing specific to this board, then note that you do not _have_ to create the sub-directory in the first place.
+
+As a final comment, imagine that you have a number of different boards, featuring partially overlapping sets of peripherals. In this scenario, one approach is to create a directory called `common` under your `arch/platform/my-platform`. You can place all peripheral drivers in this directory and then pick and choose what to compile for each board using the `CONTIKI_SOURCEFILES` make variable within each individual board's `$(BOARD)/Makefile.$(board)`. For an example of this approach, see `arch/platform/srf06-cc26xx`.
+
 ## Create some examples
 You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the `rpl-border-router`, `sensniff` and `slip-radio` examples.
 
