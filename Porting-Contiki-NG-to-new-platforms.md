@@ -82,7 +82,7 @@ The following steps really depend on your priorities. On most cases and dependin
 
 * A driver for your MCU's internal watchdog timer, if it has one (API in `os/dev/watchdog.h`).
 * Drivers that will allow you to use external peripherals, for example SPI, I2C, ADC. HALs are not defined for those (yet!).
-* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in `os/dev/radio.h`.
+* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in `os/dev/radio.h`. Special attention must be paid if you wish for your radio to support TSCH. Detailed information on adding TSCH support to your radio can be found in the [respective wiki page][documentation:tsch].
 * A driver for your MCU's internal RNG, if it has one (API in `os/lib/random.h`)
 * An implementation of the MCU-specific parts of the GPIO HAL (see `os/dev/gpio-hal`) for the API.
 * Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enabled usage of the [Contiki-NG shell][tutorial:shell].
@@ -196,6 +196,8 @@ At this stage, you can choose to start implementing driver for your other periph
 * External storage (e.g. SPI flash)
 * Displays (e.g. LCD displays)
 
+### Develop board variants
+`BOARD`
 ## Create some examples
 You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the `rpl-border-router`, `sensniff` and `slip-radio` examples.
 
@@ -277,3 +279,4 @@ Feel free to ask your porting questions in the "Developers" room on [gitter](htt
 [wiki-platforms]: https://github.com/contiki-ng/contiki-ng/wiki#the-contiki-ng-platforms
 [wiki-code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
 [wiki-contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
+[documentation:tsch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH#porting-tsch-to-a-new-platform
