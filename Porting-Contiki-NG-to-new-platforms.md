@@ -104,7 +104,7 @@ Let's assume that your platform is called `my-platform` and that it is powered b
 Open `contiki-conf.h` and:
 
 * Paste the boilerplate that includes example-specific configuration files at the top:
-```
+```C
 /* Include Project Specific conf */
 #ifdef PROJECT_CONF_PATH
 #include PROJECT_CONF_PATH
@@ -144,12 +144,12 @@ In the end, your `contiki-conf.h` should look something like this:
 Edit your `Makefile.my-platform`. As a minimum, you will need to:
 
 * Add to the `CLEAN` variable, so that your port's firmware images will get cleaned when you run `make clean`.
-```
+```Makefile
 CLEAN += *.my-platform
 ```
 * Append platform sourcefiles to the `CONTIKI_SOURCEFILES` make variable.
 * Define the path to the CPU dir and include `Makefile.my-new-mcu`.
-```
+```Makefile
 CONTIKI_CPU=$(CONTIKI)/arch/cpu/my-new-mcu
 include $(CONTIKI_CPU)/Makefile.my-new-mcu
 ```
@@ -183,7 +183,7 @@ Contiki-NG has a platform-independent `main()` routine. The first thing you need
 See the documentation in `os/sys/platform.h` for details of what should go in which of those functions.
 
 You then need to decide whether you want to specify your own main loop (do so only if you have a good reason), or simply use the one provided by Contiki-NG. In the former case, you will need to implement the main loop inside a function called `platform_main_loop()` and to add to `my-platform-def.h`:
-```
+```C
 #define PLATFORM_CONF_PROVIDES_MAIN_LOOP 1
 ```
 Lastly, the main loop will periodically try to put your device to a low-power state. This is achieved by calling `platform_idle()`, which is one more function that you will need to provide an implementation for.
