@@ -186,12 +186,12 @@ You then need to decide whether you want to specify your own main loop (do so on
 ```C
 #define PLATFORM_CONF_PROVIDES_MAIN_LOOP 1
 ```
-One platform that defines its own main loop is the jn516x platform.
+One platform that defines its own main loop is the [jn516x](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/platform/jn516x/platform.c) platform.
 
 Lastly, the main loop will periodically try to put your device to a low-power state. This is achieved by calling `platform_idle()`, which is one more function that you will need to provide an implementation for (once again in `platform.c`).
 
 ### Develop platform drivers
-At this stage, you can choose to start implementing driver for your other peripherals, such as:
+At this stage, you can choose to start implementing drivers for your other peripherals, such as:
 * LEDs, in a file commonly called `leds-arch.c` (see the API under [`os/dev/leds/h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/leds.h))
 * Buttons
 * Sensors/Actuators
@@ -227,7 +227,7 @@ Following our example above, here is what you should put where:
 As a final comment, imagine that you have a number of different boards, featuring partially overlapping sets of peripherals. In this scenario, one approach is to create a directory called `common` under your `arch/platform/my-platform`. You can place all peripheral drivers in this directory and then pick and choose what to compile for each board using the `CONTIKI_SOURCEFILES` make variable within each individual board's `$(BOARD)/Makefile.$(board)`. For an example of this approach, see [`arch/platform/srf06-cc26xx`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/platform/srf06-cc26xx).
 
 ## Create some examples
-You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the `rpl-border-router`, `sensniff` and `slip-radio` examples.
+You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the [`rpl-border-router`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/rpl-border-router), [`sensniff`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/sensniff) and [`slip-radio`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/slip-radio) examples.
 
 You will also likely want your users to use examples the fully expose your platform's features (e.g. sensors). Under `examples/platform-specific`, create a sub-directory with the same name as your target's name and create such examples therein. Examples in this location are expected to contain any amount of platform-specific code.
 
@@ -237,13 +237,13 @@ As part of this step, you will want to achieve two things:
 * Compile-test existing examples for your platform
 * Compile-test your new platform-specific examples
 
-All of those can be achieved by adding to the existing `Makefiles` under `tests/NN-compile-XYZ` (e.g. `tools/01-compile-base`). In all cases, you will simply need to add a single line for each example that you wish to compile-test for your platform.
+All of those can be achieved by adding to the existing `Makefiles` under `tests/NN-compile-XYZ` (e.g. [`tools/01-compile-base/Makefile`](https://github.com/contiki-ng/contiki-ng/tree/develop/tests/01-compile-base/Makefile)). In all cases, you will simply need to add a single line for each example that you wish to compile-test for your platform.
 
 For example, assume that you have developed multiple board variants (eg. `board-a` and `board-b`). If `BOARD` is unspecified, your platform code builds for `board-a` by default. Assume also that:
 
 * You have developed two platform-specific examples under `examples/platform-specific/my-platform` and those examples are `base-example` and `advanced-example`. You want to test those for both boards.
-* You want to test `hello-world`, and `rpl-udp` for `board-a` only.
-* You want to test `rpl-border-router` and `sensniff` for `board-b` only.
+* You want to test [`hello-world`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/hello-world), and [`rpl-udp`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/rpl-udp) for `board-a` only.
+* You want to test [`rpl-border-router`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/rpl-border-router) and [`sensniff`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/sensniff) for `board-b` only.
 
 You then need to add the following lines (not all need to be added to the same `Makefile`/travis job):
 
