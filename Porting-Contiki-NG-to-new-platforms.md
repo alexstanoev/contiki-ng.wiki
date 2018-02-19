@@ -27,8 +27,8 @@ If not, let's assume that your MCU is called `my-new-mcu`.
 * Create a directory under `arch/cpu/` and name it `my-new-mcu`.
 * Under `arch/cpu/my-new-mcu`, create the following files:
   * `Makefile.my-new-mcu`: This is where you will explain to the build system how to build firmware images suitable for your MCU.
-  * `my-new-mcu-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify.
-  * `my-new-mcu-def.h`: This is where you will put MCU-specific macros that users should _not_ modify.
+  * `my-new-mcu-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify (for example whether you want your internal watchdog timer to be enabled/disabled).
+  * `my-new-mcu-def.h`: This is where you will put MCU-specific macros that users should _not_ modify. One such example is the `typedef` for `clock_time_t` and the number of software clock ticks per second `CLOCK_CONF_SECOND`
   * `doxygen-group.txt`: This is where you will define where your CPU code's documentation will be located in the API doc structure. See for example [`arch/cpu/cc2538/doxygen-group.txt`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/cpu/cc2538/doxygen-group.txt).
 
 ### Configure the build system
@@ -97,7 +97,7 @@ Let's assume that your platform is called `my-platform` and that it is powered b
   * `Makefile.my-platform`: This is where you will explain to the build system how to build firmware images suitable for your platform and its variants.
   * `platform.c`: This is where you will provide platform-specific functions needed by Contiki-NG's `main()` routine. Using `platform.c` as the filename is a convention, not a strictly technical requirement.
   * `contiki-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify.
-  * `my-platform-def.h` (optionally): This is where you will put MCU-specific macros that users should _not_ modify.
+  * `my-platform-def.h` (optionally): This is where you will put MCU-specific macros that users should _not_ modify (for example, LED pin mappings).
   * `doxygen-group.txt`: This is where you will define where your platform code's documentation will be located in the API doc structure. See for example [`arch/platform/nrf52dk/doxygen-group.txt`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/platform/nrf52dk/doxygen-group.txt).
 
 ### Prepare the configuration system
