@@ -120,6 +120,22 @@ How to Program your Device
 --------------------------
 To program your device on Windows, use TI's [SmartRF Flash Programmer][smart-rf-flashprog] (FLASH-PROGRAMMER-2).
 
+Make sure the "Enable UART" jumper is set.
+
+On Linux and OS X, check that the USB device shows up under `/dev/ttyUSB*`.
+If not, on Linux, look for the device with `lsusb`:
+```bash
+$ lsusb
+...
+Bus 001 Device 002: ID 0403:a6d1 Future Technology Devices International, Ltd
+```
+
+If kernel version is above 3.12 use:
+```bash
+modprobe ftdi_sio
+echo 0403 a6d1 > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
+```
+
 On Linux and OS X, you can program your device via the chip's serial ROM boot loader. In order for this to work, the following conditions need to be met:
 
 * The board can support the bootloader. This is the case for SmartRF06EB with CC26xx/CC13xx EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
