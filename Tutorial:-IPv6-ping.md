@@ -7,7 +7,7 @@ Node IPv6 addresses:
 -- fe80::212:4b00:616:fc4
 ```
 
-The, log in to the other node, and ping the first node's MAC address, e.g.:
+The, log in to the other node, and ping the first node's IPv6 address, e.g.:
 ```
 > ping fe80::212:4b00:616:fc4
 Pinging fe80::212:4b00:616:fc4
