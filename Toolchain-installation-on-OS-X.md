@@ -54,8 +54,16 @@ To get the NRF52dk platform to work you will need two things:
 * The ARM GCC toolchain (If you have installed it by following the steps above, you don't need to do anything extra).
 * The Nordic SDK, see [Platform-nrf52dk](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52dk).
 
-### Install Java JDK 
-Nothing exciting here, just download and install Java for OSX. You will need the JDK, not just the runtime.
+### Install Java JDK for the Cooja network simulator
+Nothing exciting here, just download and install Java for OSX. You will need the JDK 8, not just the runtime. 
+
+Then, install `ant`.
+
+```bash
+$ brew install ant
+```
+
+Note Cooja doesn't work with JDK 9 since it uses a deprecated API, `javax.xml.bind.DatatypeConverter`, by JDK 9.
 
 ## Clone Contiki-NG
 
