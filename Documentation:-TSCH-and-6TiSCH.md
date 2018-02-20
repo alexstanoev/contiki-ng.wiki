@@ -85,7 +85,7 @@ Orchestra is implemented in:
 
 # Using TSCH
 
-A simple TSCH+RPL example is included under `examples/ipv6/rpl-tsch`.
+A simple TSCH+RPL example is included under `examples/6tisch/simple-node`.
 To use TSCH, first make sure your platform supports it.
 Currently, `jn516x`, `sky`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`, and `cooja` are the supported platforms.
 To add your own, we refer the reader to the next section.
