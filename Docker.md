@@ -26,7 +26,7 @@ $ git submodule update --init --recursive
 Then, it is a good idea to create an alias that will help start docker with all required options.
 On Linux, you can add the following to `~/.profile`:
 ```bash
-alias contiker="docker run --privileged -v $CNG_PATH:/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
+alias contiker="docker run --privileged --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
 ```
 
 Make sure `CNG_PATH` is defined as an absolute path to where your local copy of Contiki-NG is, to enable the bind mount.
@@ -85,5 +85,22 @@ In addition to the default image, we provide a tag `standalone` which is intende
 $ docker pull simonduq/contiki-ng:standalone
 ```
 
+# On Windows
+
+Testing only on Windows 10. To get started, install Docker. On Windows for instance (see [install-windows-docker-ce] for details):
+1. Install VcXsrv v1.19.6.0 ([download-vcxsrv])
+2. Open PowerShell and set variable for DISPLAY
+```
+PS> Set-Variable -name DISPLAY <YOUR_LOCAL_IP:0.0>
+```
+3. Running your docker
+```
+PS> docker run --privileged --mount type=bind,source=/d/contiki-ng,destination=/
+home/user/contiki-ng -e DISPLAY=$DISPLAY -v /d/.X11-unix:/tmp/.X11-unix -v //dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng
+```
+`source=/d/contiki-ng` is your D:\contiki-ng directory on Windows contains contiki-ng repository
+
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [install-docker-ce]: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+[install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
+[download-vcxsrv]:https://sourceforge.net/projects/vcxsrv/
