@@ -98,7 +98,7 @@ PS> Set-Variable -name DISPLAY <YOUR_LOCAL_IP:0.0>
 PS> docker run --privileged --mount type=bind,source=/d/contiki-ng,destination=/
 home/user/contiki-ng -e DISPLAY=$DISPLAY -v /d/.X11-unix:/tmp/.X11-unix -v //dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng
 ```
-`source=/d/contiki-ng` is your D:\contiki-ng directory on Windows contains contiki-ng repository
+`source=/d/contiki-ng` is your D:\contiki-ng directory on Windows contains contiki-ng repository.
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [install-docker-ce]: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
