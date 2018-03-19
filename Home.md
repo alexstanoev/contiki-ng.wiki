@@ -24,7 +24,7 @@ Online presence:
 ## Programming Contiki-NG
 
 * [Repository structure](https://github.com/contiki-ng/contiki-ng/wiki/Repository-structure)
-* [Introduction to Contiki-NG Programming](https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming)
+* [Introduction to Contiki-NG Programming](https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki%E2%80%90NG-programming)
 * [Processes and events](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
