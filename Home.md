@@ -32,7 +32,7 @@ Online presence:
 * [Energy monitoring with Energest](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Energest)
 * [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
 * [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
-* [A guide on porting Contiki-NG to new platforms](https://github.com/contiki-ng/contiki-ng/wiki/Porting-Contiki-NG-to-new-platforms)
+* [A guide on porting Contiki-NG to new platforms](https://github.com/contiki-ng/contiki-ng/wiki/Porting-Contiki%E2%80%90NG-to-new-platforms)
 * We also provide API documentation, albeit partial, via [Doxygen](https://contiki-ng.github.io/ngdoc/modules)
 
 ## Key networking modules and services
