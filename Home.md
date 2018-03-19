@@ -14,6 +14,7 @@ Online presence:
 ## Setting up Contiki-NG
 
 * [Docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker)
+* [Vagrant image](https://github.com/contiki-ng/contiki-ng/wiki/Vagrant)
 * [Native toolchain installation (Linux)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux)
 * [Native toolchain installation (OS X)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)
 * [The Contiki-NG build system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system)
