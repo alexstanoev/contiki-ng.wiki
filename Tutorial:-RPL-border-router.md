@@ -71,6 +71,20 @@ PING fd00::212:4b00:616:fc4(fd00::212:4b00:616:fc4) 56 data bytes
 64 bytes from fd00::212:4b00:616:fc4: icmp_seq=2 ttl=63 time=38.7 ms
 ```
 
+## Native Border Router
+
+In the example above, we used the so-called "embedded border router".
+This means the border router (BR) runs on the constrained device, and the host computer runs `tunslip6`.
+Alternatively, it is possible to run the BR directly on the host computer, and have the constrained device just act as a radio dongle.
+To do this, follow these two steps:
+1. Program your node with `slip-radio` instead `rpl-border-router`.
+1. On the host computer, go to `examples/rpl-border-router` and run `make TARGET=native connect-router`
+
+This approach has the advantage of running the BR on an unconstrained device.
+The main downside, however, is that it separates the low layers (radio and MAC) from the rest of the stack (NET and up).
+In networks with TSCH, this is a problem as we do not have yet a way to communicate schedules to the `slip-radio` over the serial interface.
+Currently only usable with CSMA or TSCH with 6TiSCH minimal schedule.
+
 ## Custom Border Router
 
 Note that you do not have to use the `rpl-border-router` example to build a border router.
