@@ -1,11 +1,17 @@
 # Instructions
 
-* Install Vagrant from [www.vagrantup.com/downloads](www.vagrantup.com/downloads)
+* Install Vagrant from [www.vagrantup.com/downloads](https://www.vagrantup.com/downloads.html)
 * Initialize Vagrant image
 ```bash
 cd contiki-ng/tools/vagrant
 vagrant up
 ``` 
+
+* If you get an error "Vagrant failed to initialize at a very early stage", you might need to cleanup your pluging as follows:
+```
+vagrant plugin expunge --reinstall
+```
+
 * Log in to the Vagrant image
 ```bash
 vagrant ssh
@@ -23,4 +29,10 @@ sudo ./contiki-ng/tools/vagrant/bootstrap.sh
 
 That's it :)
 You have a provisioned Linux box with all the required dependencies to get started with Contiki-NG.
-If you want to enable the VirtualBox GUI, edit the Vagrantfile, comment out the section that contains `vb.gui = true`.
+If you want to enable the VirtualBox GUI, edit the Vagrantfile, comment out this section:
+```
+config.vm.provider "virtualbox" do |vb|
+    vb.gui = true
+    vb.memory = 1024
+end
+```
