@@ -82,6 +82,10 @@ To use the port you need:
 operating system and so that you can use the chip's UART for I/O. Please read
 the section ["Drivers" in the CC2538DK readme](https://github.com/contiki-os/contiki/tree/master/platform/cc2538dk#drivers).
 
+For additional help on how to set your system up, you may also find the guides below useful:
+* [Native toolchain installation (Linux)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux)
+* [Native toolchain installation (OS X)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)
+
 Examples
 ========
 The port comes with three examples:
@@ -118,9 +122,19 @@ To generate an assembly listing of the compiled firmware, run `make cc26xx-demo.
 
 How to Program your Device
 --------------------------
-To program your device on Windows, use TI's [SmartRF Flash Programmer][smart-rf-flashprog] (FLASH-PROGRAMMER-2).
+In general terms, there are two possible ways to program your device:
+* Over JTAG. This is always possible.
+* Using the serial ROM bootloader. Some conditions need to be met before this is possible.
 
-Make sure the "Enable UART" jumper is set.
+The build process will output firmware in multiple formats, a `.bin` file, a `.elf` file and an Intel HEX file (`.hex`). The correct file to upload to your device depends on the tool you use to do the programming. More information in the corresponding subsection.
+
+### Over JTAG
+Again two options:
+* TI's [SmartRF Flash Programmer][smart-rf-flashprog] (FLASH-PROGRAMMER-2). Windows only. You can use the `.bin` as well as the `.hex` file.
+* TI's [UniFlash](http://www.ti.com/tool/UNIFLASH). Linux, OS X and Windows. Use the `.bin`. It may also be possible to use the `.elf` or `.hex`, but at the time of writing this page this is not tested.
+
+### Using the ROM bootloader
+For SmartRF06 Eval Board, make sure the "Enable UART" jumper is set.
 
 On Linux and OS X, check that the USB device shows up under `/dev/ttyUSB*`.
 If not, on Linux, look for the device with `lsusb`:
@@ -139,7 +153,7 @@ echo 0403 a6d1 > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
 On Linux and OS X, you can program your device via the chip's serial ROM boot loader. In order for this to work, the following conditions need to be met:
 
 * The board can support the bootloader. This is the case for SmartRF06EB with CC26xx/CC13xx EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
-* The chip is not programmed with a valid image, or the image has the bootloader backdoor unlocked. To enable the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`.
+* The chip is not programmed with a valid image, or the image has the bootloader backdoor unlocked. To enable the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. Note: The first time you use a device, it will be programmed with a factory firmware. This firmware will have the bootloader locked, so this method here cannot be used unless you first erase the device's flash contents using either SmartRF Flash Programmer or UniFlash (see previous subsection).
 
 You will then need to manually enter the boot loader and use the `.upload` make target (e.g. `make cc26xx-demo.upload` for the `cc26xx-demo`). On the SmartRF06, you enter the boot loader by resetting the EM (EM RESET button) while holding the `select` button. For the LaunchPad, you enter the bootloader by resetting the chip while holding `BTN_1`. It is possible to change the pin and its corresponding level (High/Low) that will trigger bootloader mode by changing `SET_CCFG_BL_CONFIG_BL_LEVEL` and `SET_CCFG_BL_CONFIG_BL_PIN_NUMBER` in `board.h`.
 
