@@ -5,6 +5,8 @@ Projects can include their own modules, that is, sub-directories of the top-leve
 
 The networking stack has two main layers: the MAC (Medium Access Control) layer and the NET (Network) layer. These are also configured from the project Makefile, as described next.
 
+Note: whenever adding or modifying a module, networking stack, or editing the Makefile in general, do not forget to clean your build artifacts with `make distclean`.
+
 # Network Stack: MAC Layer
 To select a MAC layer, set the Make variable `MAKE_MAC` with one of the following values:
 * `MAKE_MAC_NULLMAC`: A MAC layer that does nothing. No packet transmission nor reception.
