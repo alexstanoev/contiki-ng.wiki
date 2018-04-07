@@ -9,7 +9,7 @@ This will configure the system for TSCH, and if IPv6 and RPL is enabled (which i
 
 As you have modified the Makefile, you need to clean:
 ```
-make TARGET=zoul clean
+$ make distclean
 ```
 
 Compile your example again. Depending on the platform you are using, enabling TSCH and the shell might result in a too large RAM or ROM footprint. Read this tutorial to mitigate the issue: [tutorial:ram-rom-usage]. Now program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
