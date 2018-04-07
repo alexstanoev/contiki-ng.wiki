@@ -3,8 +3,9 @@ To make an application in Contiki that enable the IPSO Object and LWM2M function
 build the example: examples/ipso-objects/example-ipso-objects.c
 The platform that have most sensors available is the TI Sensortag - and that can be programmed
 using the following:
-
-     > make TARGET=srf06-cc26xx BOARD=sensortag/cc2650
+```bash
+$ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650
+```
      
 Note: upload must be done via the Windows and the SmartRF tools as there is no way to program
 the sensortag otherwise. You can program the IPSO object example on most platform but you will
@@ -33,8 +34,8 @@ to set up a globally routable IPv6 network so that you can register with any IPv
 Assuming that you have set up a border router with the fd00::1/64 address you should do the following:
 
 ```bash
-wget https://hudson.eclipse.org/leshan/job/leshan/lastSuccessfulBuild/artifact/leshan-server-demo.jar
-java -jar ./leshan-server-demo.jar
+$ wget https://hudson.eclipse.org/leshan/job/leshan/lastSuccessfulBuild/artifact/leshan-server-demo.jar
+$ java -jar ./leshan-server-demo.jar
 ```
 
 This will setup the leshan LWM2M server which makes it possible for your device to register.
