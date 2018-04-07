@@ -45,7 +45,7 @@ Node IPv6 addresses:
 
 Awesome, our node already has an IPv6 address! This is a link-local address (prefix `fe80`), auto-configured from the node's MAC address through EUI-64. We will get started with IPv6 communication in [tutorial:ipv6-ping].
 
-## Troubleshooting: It doesn't work!!!
+## Troubleshooting: it doesn't work!!!
 If you can see device output, but nothing happens after hitting the return key, the problem is most likely related to the End-of-Line character sent by your terminal emulator when you hit return. Contiki-NG's serial line code only interprets the `LF` char (`0x0A` / `\n`) as an EOL. Some terminal emulators send `CR` instead (`0x0D` / `\r`) and Contiki-NG's serial line code does not interpret this character as an EOL. This is a well-known problem with PuTTY.
 
 * Windows:
