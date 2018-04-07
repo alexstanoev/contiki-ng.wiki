@@ -40,7 +40,8 @@ Online presence:
 * [IPv6 networking stack](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6)
 * [IPv6 multicast](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-multicast)
 * [The RPL routing protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL)
-* [The CoAP application-layer protocol](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
+* [CoAP and CoAPs](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP)
+* [OMA LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-LWM2M)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
@@ -73,6 +74,7 @@ Online presence:
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
 * [Energy monitoring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
 * [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
+* [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 
 Simulation:
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
