@@ -1,5 +1,5 @@
 # Using LWM2M / IPSO objects
-To make an application in Contiki that enable the IPSO Object and LWM2M functionality you can 
+To make an application in Contiki-NG that enable the IPSO Object and LWM2M functionality you can 
 build the example: examples/ipso-objects/example-ipso-objects.c
 The platform that have most sensors available is the TI Sensortag - and that can be programmed
 using the following:
