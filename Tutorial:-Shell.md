@@ -7,7 +7,7 @@ MODULES += os/services/shell
 
 As you have modified the Makefile, you need to clean:
 ```
-make TARGET=zoul clean
+$ make distclean
 ```
 
 Now compile the firmware, flash a node, and connect to its serial interface (see [tutorial:hello-world]). Press enter to get a prompt:
@@ -20,7 +20,7 @@ If the shell is not responding to keystrokes, make sure your terminal emulator i
 
 `help` will show you the list of available commands:
 ```
-0012.4b00.0616.0fcc> help
+> help
 Available commands:
 '> help': Shows this help
 '> reboot': Reboot the board by watchdog_reboot()
@@ -38,14 +38,14 @@ Note that depending on your compile-time configuration, different commands might
 
 Try `ip-addr`:
 ```
-0012.4b00.0616.0fcc> ip-addr
+> ip-addr
 Node IPv6 addresses:
 -- fe80::212:4b00:616:fcc
 ```
 
 Awesome, our node already has an IPv6 address! This is a link-local address (prefix `fe80`), auto-configured from the node's MAC address through EUI-64. We will get started with IPv6 communication in [tutorial:ipv6-ping].
 
-## It doesn't work!!!
+## Troubleshooting: It doesn't work!!!
 If you can see device output, but nothing happens after hitting the return key, the problem is most likely related to the End-of-Line character sent by your terminal emulator when you hit return. Contiki-NG's serial line code only interprets the `LF` char (`0x0A` / `\n`) as an EOL. Some terminal emulators send `CR` instead (`0x0D` / `\r`) and Contiki-NG's serial line code does not interpret this character as an EOL. This is a well-known problem with PuTTY.
 
 * Windows:
@@ -56,7 +56,7 @@ If you can see device output, but nothing happens after hitting the return key, 
   * PuTTY's behaviour is the same as above.
 * OSX: Coolterm sends `CR+LF` by default when hitting the return key (this is configurable), so the Contiki-NG shell should just work if you have done everything else correctly.
 
-## It works, but I can't see what I'm typing
+## Troubleshooting: it works, but I can't see what I'm typing
 
 The Contiki-NG shell does not echo received keystrokes back. If you want to see what you are typing, as you are typing it, then enable the "local echo" option in your terminal emulator software. This is something that most (all?) terminal emulators support.
 
