@@ -11,6 +11,10 @@ After defining the project name and Contiki-NG path, the common makefile is simp
 
 To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=zoul`. On some platforms, an additional `BOARD` is necessary to further specify the target.
 
+To clean built artifacts, use:
+* `clean`: cleans for `TARGET`
+* `distclean`: cleans for all Contiki-NG targets
+
 # More options
 
 The following `make` target are provided:
@@ -24,7 +28,7 @@ The following `make` target are provided:
 * `%.s`: produces an assembly file from a given source file
 * `%.ramprof`: shows a RAM profile of a given firmware
 * `%.flashprof`: shows a Flash/ROM profile of a given firmware
-* `usage`: shows a brief help
+* `usage` and `help`: shows a brief help
 
 # Makefiles used in the Contiki-NG build system
 
