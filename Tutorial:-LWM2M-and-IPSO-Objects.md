@@ -42,7 +42,7 @@ This will setup the leshan LWM2M server which makes it possible for your device 
 Default address for registration is fd00::1 so the IPSO object example should register with
 the leshan sever.
 
-NOTE: on OS-X you will need to add -lh fd00::1 to make it bind to the correct interface - otherwise
+NOTE: on OS-X you will need to add `-lh fd00::1` to make it bind to the correct interface - otherwise
 the registration will not work well.
 
 To access the demo server go to http://localhost:8080 and you should see the registration page
