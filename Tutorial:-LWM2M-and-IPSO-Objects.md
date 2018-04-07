@@ -26,7 +26,7 @@ If you want to enable bootstrapping you can add a define like this:
 Then it will bootstrap to the specified server and from the bootstrap server it will
 get the registration server to register with.
 
-NOTE: in order to get anything registered you will need to setup a 6LoWPAN network with a border-router on
+Note: in order to get anything registered you will need to setup a 6LoWPAN network with a border-router on
 an prefix and interface address such as fd00::1/64. Then also ensure that your LWM2M server is started and
 also listens on this interface (the tun interface corresponding to the 6LoWPAN network). Another option is
 to set up a globally routable IPv6 network so that you can register with any IPv6 enabled LWM2M server.
@@ -42,8 +42,8 @@ This will setup the leshan LWM2M server which makes it possible for your device 
 Default address for registration is fd00::1 so the IPSO object example should register with
 the leshan sever.
 
-NOTE: on OS-X you will need to add `-lh fd00::1` to make it bind to the correct interface - otherwise
-the registration will not work well.
+Note: on OS-X you will need to add `-lh fd00::1` to make it bind to the correct interface.
+Otherwise the registration will not succeed.
 
 To access the demo server go to http://localhost:8080 and you should see the registration page
 of the leshan server.
