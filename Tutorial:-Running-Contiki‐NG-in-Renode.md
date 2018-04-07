@@ -25,7 +25,7 @@ virtual client node which run the respective binaries.
 
 If you want to supply a different script, just use:
 
-    make renode TARGET=cc2538dk SCRIPT=<SCRIPT_NAME>
+    $ make renode TARGET=cc2538dk SCRIPT=<SCRIPT_NAME>
 
 ## Running Renode from an arbitrary location
 
