@@ -88,7 +88,7 @@ Currently only usable with CSMA or TSCH with 6TiSCH minimal schedule.
 ## Custom Border Router
 
 Note that you do not have to use the `rpl-border-router` example to build a border router.
-In Contiki-NG, you can simply turn any project into a border router by adding to your Makefile the following module:
+In Contiki-NG, you can simply turn any project into a border router by adding to your Makefile the following module (and as always, `make distclean`):
 ```
 MODULES += os/services/rpl-border-router
 ```
