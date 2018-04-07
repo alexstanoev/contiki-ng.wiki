@@ -34,9 +34,10 @@ In the IPv6 case, you can select one of the three routing configurations by sett
 All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`.
 
 There are a number of different `.h` files included in the following order:
-* `project-conf.h`: Project-specific configuration. Comes first, i.e., can set flags to any value.
-* `contiki-conf.h`. This is a platform-specific configuration file. Often also includes CPU-specific `.h` files. Comes second, i.e., will set a number of platform-specific flags that match what the project needs.
-* `contiki-default-conf.h`. This comes third, and defines defaults for a number of Contiki-NG parameters. This is also useful as a reference of common configuration flags.
+* `module-macros.h`: For each module included in the build, a set of macros that are included first. Used to define constants values rather than to configure other Contiki-NG module parameters.
+* `project-conf.h`: Project-specific configuration. Used to configure various Contiki-NG modules.
+* `contiki-conf.h`. This is a platform-specific configuration file. Often also includes CPU-specific `.h` files. Sets a number of platform-specific flags that match what the project needs.
+* `contiki-default-conf.h`. This defines defaults for a number of Contiki-NG parameters. This is also useful as a reference of common configuration flags.
 * Module-specific `.h` files: These, such as for instance `uip.h`, come last, i.e., they set default values for parameters not defined in any of the above files.
 
 It is sometimes easy to lose track of which flags are set or not. To inspect your current configuration, try target `viewconf`:
