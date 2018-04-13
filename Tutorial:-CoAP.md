@@ -48,6 +48,21 @@ $ coap get coap://[fd00::302:304:506:708]/.well-known/core
 The client outputs the resource content to `stdin` and the CoAP status code (here `(2.05)`) to `stderr`.
 You can then try and query other resources listed in `.well-known/core`.
 
+## Build your own CoAP application
+
+To build your own CoAP application, add the following to your `Makefile`:
+```
+# Include the CoAP implementation
+MODULES += os/net/app-layer/coap
+```
+
+Then, provide an implementation for your CoAP resources, as exemplified in `examples/coap/coap-example-server/resources`.
+From your main process, activate your resources with `coap_activate_resource`.
+
+## CoAP client
+
+We have no tutorial for a Contiki-NG CoAP client yet, but we do provide an example firmware under `examples/coap/coap-example-client`.
+
 [tutorial:ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
 [doc:coap]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP
 [doc:docker]: https://github.com/contiki-ng/contiki-ng/wiki/Docker
