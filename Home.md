@@ -71,10 +71,11 @@ Online presence:
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
 * [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
+* [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
+* [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
 * [Energy monitoring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
 * [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
-* [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 
 Simulation:
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
