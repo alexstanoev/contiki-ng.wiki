@@ -78,7 +78,7 @@ This means the border router (BR) runs on the constrained device, and the host c
 Alternatively, it is possible to run the BR directly on the host computer, and have the constrained device just act as a radio dongle.
 To do this, follow these two steps:
 1. Program your node with `slip-radio` instead `rpl-border-router`.
-1. On the host computer, go to `examples/rpl-border-router` and run `make TARGET=native connect-router`
+1. On the host computer, go to `examples/rpl-border-router` and run `sudo ./border-router.native fd00::1/64`. If the USB serial port is not found, specify it via option `-s`.
 
 This approach has the advantage of running the BR on an unconstrained device.
 The main downside, however, is that it separates the low layers (radio and MAC) from the rest of the stack (NET and up).
