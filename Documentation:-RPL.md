@@ -75,5 +75,5 @@ When a node is part of a DAG, it will constantly maintain link estimates via pro
 When a node finds no more suitable preferred parent, it will start poisoning, i.e., advertise an infinite rank to let its sub-DAG know it no longer is a valid parent. It will then leave the network after a delay:
 * `RPL_CONF_DELAY_BEFORE_LEAVING`: the delay after which a node actually leaves a network, by default, 5 minutes.
 
-During this delay, the node performs poisoning. Meanwhile, it also starts sending periodic DIS again, in hope to discover a new usable parent. If this happens, the node will directly stop poisoning and consider itself part of the DAG again. If note, it will effectively leave the DAG after the delay and send DIS until it joins a new DAG.
+During this delay, the node performs poisoning. Meanwhile, it also starts sending periodic DIS again, in hope to discover a new usable parent. If this happens, the node will directly stop poisoning and consider itself part of the DAG again. If not, it will effectively leave the DAG after the delay and send DIS until it joins a new DAG.
 
