@@ -64,7 +64,7 @@ Nothing to configure.
 
 Set `JAVA_HOME` with the path found above in `.profile`:
 ```bash
-$ echo 'export JAVA_HOME="/usr/lib/jvm/default-java"' > ~/.profile
+$ echo 'export JAVA_HOME="/usr/lib/jvm/default-java"' >> ~/.profile
 ```
 
 Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
