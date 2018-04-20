@@ -10,6 +10,10 @@ with an ACK) you can reliably transfer larger datasets than what can be fit in o
 size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
 
 ### Main parts of the CoAP implementation
+* CoAP Engine - The main CoAP receive and resource handler module. All CoAP resources are registered with the CoAP Engine via `void coap_activate_resource(coap_resource_t *resource, const char *path)`. More complex resource handlers are also registered in the CoAP engine. A resource handler will get a call for all incoming CoAP messages and can either provide logging for all incoming messages or more complex services such as a complete LWM2M implementation. The Contiki-NG LWM2M implementation is based on this type of CoAP resource handler. The API for adding a handler is `coap_add_handler(coap_handler_t *handler)`.
+
+* CoAP Handler - An API for implementing CoAP resource handler that takes care of incoming CoAP messages. The Contiki-NG LWM2M engine is an example of a CoAP Handler.
+
 * CoAP Endpoint - An API for handling different kinds of CoAP endpoints. The Endpoint API supports connecting to an endpoint (a server) and checking is the endpoint is connected and if it is secure or not. The default endpoint implementation is done on top of uIP6 and handles both insecure and secure connections (CoAP and CoAPs).
 The default implementation is in the file `coap-uip.c`.
 * CoAP Transport - An API for handing over CoAP data from the CoAP stack to the transport protocol (default UDP). The API call for getting the CoAP payload is `int coap_sendto(const coap_endpoint_t *ep, const uint8_t *data, uint16_t length)`.
