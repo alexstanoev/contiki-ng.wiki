@@ -9,6 +9,8 @@ large data sets into multiple pieces and as CoAP supports confirmable messages (
 with an ACK) you can reliably transfer larger datasets than what can be fit in one single CoAP message. The
 size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
 
+
+
 ## Limitations
 - Dedicated Observe buffers
 - Optimize message struct variable access (directly access struct without copying)
@@ -16,6 +18,9 @@ size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
 - Multiple If-Match ETags
 - (Message deduplication)
 
+## Changes 4.0 -> 4.1
+COAP_MAX_CHUNK_SIZE is used instead of the old REST_MAX_CHUNK_SIZE as this is now a pure CoAP implementation 
+and not a generic REST server/client framework.
 
 [RFC 7252]: https://tools.ietf.org/html/rfc7252
 [RFC 7959]: https://tools.ietf.org/html/rfc72959
