@@ -20,6 +20,8 @@ in coap-example-server.c.  In general, coap supports:
 - Observing Resources (see EVENT_ and PERIODIC_RESOURCE, note
   COAP_MAX_OBSERVERS)
 
+## Limitations
+
 TODOs
 -----
 
