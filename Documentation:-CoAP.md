@@ -13,8 +13,7 @@ size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
 * CoAP Endpoint - An API for handling different kinds of CoAP endpoints. The Endpoint API supports connecting to an endpoint (a server) and checking is the endpoint is connected and if it is secure or not. The default endpoint implementation is done on top of uIP6 and handles both insecure and secure connections (CoAP and CoAPs).
 The default implementation is in the file `coap-uip.c`.
 * CoAP Transport - An API for handing over CoAP data from the CoAP stack to the transport protocol (default UDP). The API call for getting the CoAP payload is `int coap_sendto(const coap_endpoint_t *ep, const uint8_t *data, uint16_t length)`.
-The CoAP transport implementation hand over its incoming data to the CoAP stack via the API   `coap_receive(coap_endpoint_t *src_endpoint, uint8_t *data, uint16_t len);`
-
+The CoAP transport implementation hand over its incoming data to the CoAP stack via the API   `coap_receive(coap_endpoint_t *src_endpoint, uint8_t *data, uint16_t len);`. The default implementation is in `coap-uip.c`.
 
 ## Limitations
 - Dedicated Observe buffers
