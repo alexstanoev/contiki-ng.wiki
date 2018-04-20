@@ -1,13 +1,9 @@
 # About CoAP
 CoAP is an application-layer protocol similar to HTTP but is transported over UDP instead of TCP. CoAP is 
-defined in [RFC 7252]. It is implemented under `/os/net/app-layer/coap`. The Contiki-NG CoAP implementation
-is based on the Erbium implementation by Mattias Kovatsch but have been refactored to make it easier to port.
+defined in [RFC 7252]. It is implemented under `/os/net/app-layer/coap`. As CoAP is designed to be used over UDP it can not by itself use very large messages unless using block  transfer - this feature is specified in [RFC 7959]. Block transfer basically simulates TCP by fragmenting large data sets into multiple pieces and as CoAP supports confirmable messages (where messages are responded with an ACK) you can reliably transfer larger datasets than what can be fit in one single CoAP message. 
 
-As CoAP is designed to be used over UDP it can not by itself use very large messages unless using block 
-transfer - this feature is specified in [RFC 7959]. Block transfer basically simulates TCP by fragmenting
-large data sets into multiple pieces and as CoAP supports confirmable messages (where messages are responded
-with an ACK) you can reliably transfer larger datasets than what can be fit in one single CoAP message. The
-max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
+# CoAP in Contiki-NG
+The Contiki-NG CoAP implementation is based on the Erbium implementation by Mattias Kovatsch but have been refactored to make it easier to port. 
 
 ### Main parts of the CoAP implementation
 * CoAP Engine - The main CoAP receive and resource handler module. All CoAP resources are registered with the CoAP Engine via `void coap_activate_resource(coap_resource_t *resource, const char *path)`. More complex resource handlers are also registered in the CoAP engine. A resource handler will get a call for all incoming CoAP messages and can either provide logging for all incoming messages or more complex services such as a complete LWM2M implementation. The Contiki-NG LWM2M implementation is based on this type of CoAP resource handler. The API for adding a handler is `coap_add_handler(coap_handler_t *handler)`.
@@ -21,6 +17,9 @@ The default implementation is in the file `coap-uip.c`.
 The CoAP transport implementation hand over its incoming data to the CoAP stack via the API   `coap_receive(coap_endpoint_t *src_endpoint, uint8_t *data, uint16_t len);`. The default implementation is in `coap-uip.c`.
 
 * CoAP Messages - CoAP messages are handled by the `coap.c` file. Functions for parsing and generating messages, etc.
+
+## Configuration
+The max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
 
 ## Limitations
 - Dedicated Observe buffers
