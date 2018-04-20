@@ -18,6 +18,8 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 
 * CoAP Messages - CoAP messages are handled by the `coap.c` file. Functions for parsing and generating messages, etc.
 
+* CoAP Timer - a timer API that provides timers for timeouts (retransmissions, etc) for the CoAP implementation. The default implementation is in coap-timer-default.c (using etimer to implement the timer).
+
 ## Configuration
 * Max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`, default 64.
 * Max number of open transactions (e.g. sending a confirmable packet that needs to get an ACK) `COAP_MAX_OPEN_TRANSACTIONS`, default 4.
