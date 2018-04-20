@@ -19,6 +19,8 @@ The default implementation is in the file `coap-uip.c`.
 * CoAP Transport - An API for handing over CoAP data from the CoAP stack to the transport protocol (default UDP). The API call for getting the CoAP payload is `int coap_sendto(const coap_endpoint_t *ep, const uint8_t *data, uint16_t length)`.
 The CoAP transport implementation hand over its incoming data to the CoAP stack via the API   `coap_receive(coap_endpoint_t *src_endpoint, uint8_t *data, uint16_t len);`. The default implementation is in `coap-uip.c`.
 
+* CoAP Messages - CoAP messages are handled by the `coap.c` file. Functions for parsing and generating messages, etc.
+
 ## Limitations
 - Dedicated Observe buffers
 - Optimize message struct variable access (directly access struct without copying)
