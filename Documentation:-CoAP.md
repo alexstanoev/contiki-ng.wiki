@@ -19,7 +19,10 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 * CoAP Messages - CoAP messages are handled by the `coap.c` file. Functions for parsing and generating messages, etc.
 
 ## Configuration
-The max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`.
+* Max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`, default 64.
+* Max number of open transactions (e.g. sending a confirmable packet that needs to get an ACK) `COAP_MAX_OPEN_TRANSACTIONS`, default 4.
+* Max number of observers, `COAP_MAX_OBSERVERS`, default 3 (or `COAP_MAX_OPEN_TRANSACTIONS` - 1)
+
 
 ## Limitations
 - Dedicated Observe buffers
