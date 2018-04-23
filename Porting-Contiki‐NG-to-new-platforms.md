@@ -192,10 +192,10 @@ Lastly, the main loop will periodically try to put your device to a low-power st
 
 ### Develop platform drivers
 At this stage, you can choose to start implementing drivers for your other peripherals, such as:
-* LEDs, in a file commonly called `leds-arch.c` (see the API under [`os/dev/leds/h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/leds.h))
-* Buttons
+* LEDs, in a file commonly called `leds-arch.c` (see the HAL/API under [`os/dev/leds.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/leds.h))
+* Buttons, in a file commonly called `board-buttons.c` (see the HAL/API under [`os/dev/button-hal.h`](https://github.com/contiki-ng/contiki-ng/blob/develop/os/dev/button-hal.h))
 * Sensors/Actuators
-* External storage (e.g. SPI flash)
+* External storage (e.g. SPI flash). Have a look at a generic driver available under [`arch/dev/ext-flash`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/dev/ext-flash), it may prove suitable for your needs.
 * Displays (e.g. LCD displays)
 
 ### Add support for similar board variants
@@ -227,7 +227,7 @@ Following our example above, here is what you should put where:
 As a final comment, imagine that you have a number of different boards, featuring partially overlapping sets of peripherals. In this scenario, one approach is to create a directory called `common` under your `arch/platform/my-platform`. You can place all peripheral drivers in this directory and then pick and choose what to compile for each board using the `CONTIKI_SOURCEFILES` make variable within each individual board's `$(BOARD)/Makefile.$(board)`. For an example of this approach, see [`arch/platform/srf06-cc26xx`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/platform/srf06-cc26xx).
 
 ## Create some examples
-You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the [`rpl-border-router`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/rpl-border-router), [`sensniff`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/sensniff) and [`slip-radio`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/slip-radio) examples.
+You will likely want your users to be able to use some of the existing Contiki-NG platform-independent examples on your device. For those examples, either make sure they run off-the-shelf, or extend them accordingly. If you want an existing example to do something slightly different on your hardware, _do not_ create a copy of the entire example in a separate directory. It is always better to change the examples so it can provide for platform-specific extensions. For some ideas of how this can be achieved, see the [`mqtt-client`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/mqtt-client), [`sensniff`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/sensniff) and [`slip-radio`](https://github.com/contiki-ng/contiki-ng/tree/develop/examples/slip-radio) examples.
 
 You will also likely want your users to use examples the fully expose your platform's features (e.g. sensors). Under `examples/platform-specific`, create a sub-directory with the same name as your target's name and create such examples therein. Examples in this location are expected to contain any amount of platform-specific code.
 
