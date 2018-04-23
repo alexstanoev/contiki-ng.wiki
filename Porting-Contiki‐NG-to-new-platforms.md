@@ -70,22 +70,22 @@ You will then need to implement drivers to underpin the Contiki-NG timer infrast
 * A source for the software clock. Commonly, you will create a `clock.c` file and implement the functions required by the clock API. You will also most likely need to implement an interrupt handler that will update the software clock counter each time your selected hardware clock source ticks. See [`os/sys/clock.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/sys/clock.h) for the function prototypes.
 * The arch-specific implementation of rtimers: This is likely to be in files named `rtimer-arch.[ch]`. See [`os/sys/rtimer.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/sys/rtimer.h).
 
-Once timing drivers are in place, you will most likely want to implement a driver such that your device can print debugging output for you. Again, this is very CPU-dependent, but the main objective here is to reach a stage where `printf` in the code results in some console output that you are able to see. In some cases this means you will need to implement a UART driver and provide an implementation of `putchar` that outputs bytes over the UART. If your toolchain provides implementations of `printf` and related functions you can choose to use them. Or you can have a look at our lightweight implementations under [`arch/cpu/arm/common/dbg-io`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/cpu/arm/common/dbg-io) (despite the misleading `arm` part of the path, these are _not_ arm-specific). 
+Once timing drivers are in place, you will most likely want to implement a driver such that your device can print debugging output for you. Again, this is very CPU-dependent, but the main objective here is to reach a stage where `printf` in the code results in some console output that you are able to see. In some cases this means you will need to implement a UART driver and provide an implementation of `putchar` that outputs bytes over the UART. If your toolchain provides implementations of `printf` and related functions you can choose to use them. Or you can have a look at our lightweight implementations under [`os/lib/dbg-io`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/lib/dbg-io).
 
 It is recommended to proceed with providing implementations of functions to manipulate the global interrupt flag. Have a look at the API in [`os/sys/int-master.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/sys/int-master.h).
 
 When you reach this stage you should have all the CPU code you need to run a simple `hello-world` [example][tutorial:hello-world] and a simple example that uses Contiki-NG's timers and events. You can continue with CPU drivers, or you can shift your attention to platform (off-chip) code ([next section](#platform-code)).
 
-With interrupt manipulation in place, your MCU will support generic mutexes and critical sections. Generic mutexes rely on disabling/re-enabling interrupts. If your MCU features mutex-related instructions, you can choose to provide a mutex implementation that exploit those instructions and therefore does not rely on disabling the global interrupt. Such functions are already provided for Cortex-M MCUs. You may also choose to provide MCU-specific memory barriers (again, already supported for Cortex-M processors, as well as for msp430).
+With interrupt manipulation in place, your MCU will support generic mutexes and critical sections. Generic mutexes rely on disabling/re-enabling interrupts. If your MCU features mutex-related instructions, you can choose to provide a mutex implementation that exploits those instructions and therefore does not rely on disabling the global interrupt. Such functions are already provided for Cortex-M MCUs. You may also choose to provide MCU-specific memory barriers (again, already supported for Cortex-M processors, as well as for msp430).
 
 The following steps really depend on your priorities. On most cases and depending on your requirements, you will want to consider developing the following drivers:
 
 * A driver for your MCU's internal watchdog timer, if it has one (API in [`os/dev/watchdog.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/watchdog.h)).
-* Drivers that will allow you to use external peripherals, for example SPI, I2C, ADC. HALs are not defined for those (yet!).
-* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in [`os/dev/radio.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/radio.h). Special attention must be paid if you wish for your radio to support TSCH. Detailed information on adding TSCH support to your radio can be found in the [respective wiki page][documentation:tsch].
-* A driver for your MCU's internal RNG, if it has one (API in [`os/lib/random.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/lib/random.h))
 * An implementation of the MCU-specific parts of the GPIO HAL (see [`os/dev/gpio-hal`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/gpio-hal)) for the API.
 * Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enable usage of the [Contiki-NG shell][tutorial:shell].
+* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in [`os/dev/radio.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/radio.h). Special attention must be paid if you wish for your radio to support TSCH. Detailed information on adding TSCH support to your radio can be found in the [respective wiki page][documentation:tsch].
+* A driver for your MCU's internal RNG, if it has one (API in [`os/lib/random.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/lib/random.h)).
+* Drivers that will allow you to use external peripherals, for example SPI ([`os/dev/spi.h`](https://github.com/contiki-ng/contiki-ng/blob/develop/os/dev/spi.h)), I2C, ADC. A HAL is defined for SPI (), but not for the rest (yet!).
 
 ## Platform code
 If you are reading this, your CPU is either already supported by Contiki-NG, or you have already started adding support as per the instructions in the "[CPU code](#cpu-code)" section of this guide.
@@ -96,8 +96,8 @@ Let's assume that your platform is called `my-platform` and that it is powered b
 * Under `arch/platform/my-platform`, create the following files:
   * `Makefile.my-platform`: This is where you will explain to the build system how to build firmware images suitable for your platform and its variants.
   * `platform.c`: This is where you will provide platform-specific functions needed by Contiki-NG's `main()` routine. Using `platform.c` as the filename is a convention, not a strictly technical requirement.
-  * `contiki-conf.h`: This is where you will put MCU-specific macros that users are expected to be able to modify.
-  * `my-platform-def.h` (optionally): This is where you will put MCU-specific macros that users should _not_ modify (for example, LED pin mappings).
+  * `contiki-conf.h`: This is where you will put platform-specific macros that users are expected to be able to modify.
+  * `my-platform-def.h` (optionally): This is where you will put platform-specific macros that users should _not_ modify (for example, LED pin mappings).
   * `doxygen-group.txt`: This is where you will define where your platform code's documentation will be located in the API doc structure. See for example [`arch/platform/nrf52dk/doxygen-group.txt`](https://github.com/contiki-ng/contiki-ng/tree/develop/arch/platform/nrf52dk/doxygen-group.txt).
 
 ### Prepare the configuration system
