@@ -3,7 +3,7 @@ This tutorial was built in the context of the SMART(ER) project: http://smartere
 # Setup
 
 This tutorial will get you started with Contiki-NG, both systems and networking aspects.
-As a development environment, you can download the virtual machine image we provide: **[TODO]**, or run everything natively on Linux ([doc:toolchain-linux]) or OSX ([doc:toolchain-osx]), or use the Docker image ([doc:docker]).
+As a development environment, you can use the virtual machine image we provide on a USB stick, or run everything natively on Linux ([doc:toolchain-linux]) or OSX ([doc:toolchain-osx]), or use the Docker image ([doc:docker]).
 
 In this tutorial, we will be exploring different development tools:
 * Real devices: you program use a Zolertia Firefly device (`make` parameters: `TARGET=zoul BOARD=firefly`).
