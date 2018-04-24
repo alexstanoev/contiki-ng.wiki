@@ -30,7 +30,6 @@ We will now look into a number of tools provided by Contiki-NG:
 We now turn our attention to the IPv6 stack:
 * [IPv6 ping](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping)
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
-* [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 
