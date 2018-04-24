@@ -51,7 +51,7 @@ $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 
 # Running the example in Cooja
 
-To run this, or any other example in Cooja, follow: [tutorial:cooja].
+To run this, or any other example, in Cooja, follow: [tutorial:cooja].
 
 # Tips
 
