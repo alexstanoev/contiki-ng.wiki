@@ -1,3 +1,5 @@
+This tutorial was built in the context of the SMART(ER) project: http://smarteredu.se.
+
 # Setup
 
 This tutorial will get you started with Contiki-NG, both systems and networking aspects.
