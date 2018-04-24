@@ -71,7 +71,23 @@ Let's write our own CoAP resource, that returns the current button counter. Star
 
 # Homework assignment
 
-TO BE DONE
+As homework assignment, you will investigate end-to-end retransmissions in a lossy 6LoWPAN+RPL network.
+Your starting point is under `contiki-ng/smarter-home-assignment`, in particular the Cooja simulation file `simulation.csc`:
+![Cooja](https://contiki-ng.github.io/images/Cooja-SMARTER.png)
+
+The setup is a RPL network, and a UDP client (node 6) sending data to a UDP server (node 1) 5 hops away.
+The network environment is set up such as only 10% of the packets are received!
+This is an extremely adverse scenario, to better challenge the various reliability mechanisms in Contiki-NG.
+RPL will manage to build a network in spite of the losses, but UDP traffic, on the other end, suffers losses.
+This can be observed from the logs: some of the requests sent are never received.
+
+The assignment is twofold:
+1. Implement an end-to-end reliability mechanism on top of UDP. You will need to use ACKs or NACKs sent by the server to let the client know when retransmissions are needed. You can try different policies.
+2. Measure the performance of the baseline versus your reliable extension. Metrics of interest here are end-to-end packet delivery ratio (PDR) and end-to-end latency.
+
+NB: you may not change the MAC layer nor MAC-layer configuration.
+In particular, leave the number of MAC-layer retrnamissions to 3.
+The focus here is on end-to-end reliability.
 
 [doc:toolchain-linux]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux
 [doc:toolchain-osx]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X
