@@ -4,10 +4,9 @@ A number of example applications for Contiki-NG are provided under `examples` in
 
 Contiki-NG can be compiled as a native Unix process.
 This is useful for instance to implement the RPL native Border Router, and in general for testing: the networking stack of native nodes is reachable through a tun interface they create.
-One can use this interface to e.g. ping the node [tutorial:ping] or send CoAP requests [tutorial:coap].
+One can use this interface to e.g. ping the node (see [tutorial:ping]) or send CoAP requests (see [tutorial:coap]).
 
-Type the following commands in a shell to run the example in native mode, i.e., directly in on your workstation.
-
+To run `hello-world` in native mode, type:
 ```shell
 $ cd examples/hello-world
 $ make TARGET=native
