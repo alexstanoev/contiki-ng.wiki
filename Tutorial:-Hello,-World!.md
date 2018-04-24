@@ -49,6 +49,10 @@ To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above co
 $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
 
+# Running the example in Cooja
+
+To run this, or any other example in Cooja, follow: [tutorial:cooja].
+
 # Tips
 
 Note that you can use `maketarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
@@ -111,3 +115,4 @@ To view more C variables, edit ../../tools/viewconf.c
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
+[tutorial]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
