@@ -34,6 +34,16 @@ On OS-X you will need to add `-lh fd00::1` to make it bind to the correct interf
 
 To access the demo server go to http://localhost:8080 and you should see the registration page of the Leshan server.
 
+## Registering with global LWM2M server via NAT64
+If you like to register with the demo server at Eclipse you can change the registration address in the code to the NAT64 format. Note: this requires your 6LoWPAN border router to have a NAT64 running on the same network (so that the IPv6 address is converted into an IPv4 address). You can use the Jool NAT64 for that.
+
+```c
+#define LWM2M_SERVER_ADDRESS "coap://[64:ff9b::68fa:9016]"
+```
+
+When you run a successful registration here you should see your device at the URL:
+http://leshan.eclipse.org
+
 ## References
 Here are some references to used standards and LWM2M servers.
 
