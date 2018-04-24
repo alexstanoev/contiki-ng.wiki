@@ -64,18 +64,21 @@ Online presence:
 
 # Tutorials
 
+Basics:
 * [Hello, World!](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!)
 * [Logging](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging)
 * [NG shell](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell)
+* [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
+* [Energy monitoring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
+* [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
+
+Networking:
 * [IPv6 ping](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping)
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
 * [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
 * [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
-* [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
-* [Energy monitoring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
-* [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
 
 Simulation:
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
