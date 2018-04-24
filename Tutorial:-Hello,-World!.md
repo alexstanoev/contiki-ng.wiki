@@ -51,6 +51,7 @@ $ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
 
 # Running the example in Cooja
 
+Cooja is a very useful development tool, allowing fine-grained simulation/emulation of Contiki-NG networks.
 To run this, or any other example, in Cooja, follow: [tutorial:cooja].
 
 # Tips
