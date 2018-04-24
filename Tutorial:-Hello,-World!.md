@@ -115,4 +115,4 @@ To view more C variables, edit ../../tools/viewconf.c
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
-[tutorial]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
+[tutorial:cooja]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
