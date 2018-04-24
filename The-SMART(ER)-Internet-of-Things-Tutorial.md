@@ -56,18 +56,18 @@ static uip_ip6addr_t allnodes_ipaddr;
 uip_create_linklocal_allnodes_mcast(&allnodes_ipaddr);
 ```
 
-# Contiki-NG networking: upper layer
+# Contiki-NG networking: upper layers
 
 Let's take a look at CoAP and LWM2M:
 * [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 
 **Exercise**
+Let's write our own CoAP resource, that returns the current button counter. Start from `examples/coap/coap-example-server/resources`, add your own resource and implement it. Test it simply from your local machine.
 
+# Homework assignment
 
-# Homework assignement
-
-
+TO BE DONE
 
 [doc:toolchain-linux]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux
 [doc:toolchain-osx]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X
