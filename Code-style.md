@@ -161,15 +161,11 @@ code_style_example_function(char c)
     }
   }
 
-  /*
-   * Indent "case" statement and "default" label by two spaces in "switch"
-   * statement.
-   */
   switch(c) {
-    case 19:
-      return 1;
-    default:
-      break;
+  case 19:
+    return 1;
+  default:
+    break;
   }
 
   return 0;
