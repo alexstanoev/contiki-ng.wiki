@@ -75,7 +75,7 @@ As homework assignment, you will investigate end-to-end retransmissions in a los
 Your starting point is under `contiki-ng/smarter-home-assignment`, in particular the Cooja simulation file `simulation.csc`:
 ![Cooja](https://contiki-ng.github.io/images/Cooja-SMARTER.png)
 
-The setup is a RPL network, and a UDP client (node 6) sending data to a UDP server (node 1) 5 hops away.
+The setup is a RPL network, and a UDP client (node 6) sending data to a UDP server (node 1) five hops away.
 The network environment is set up such as only 10% of the packets are received!
 This is an extremely adverse scenario, to better challenge the various reliability mechanisms in Contiki-NG.
 RPL will manage to build a network in spite of the losses, but UDP traffic, on the other end, suffers losses.
