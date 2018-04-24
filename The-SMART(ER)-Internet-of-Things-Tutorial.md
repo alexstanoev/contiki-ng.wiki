@@ -16,7 +16,13 @@ First, run the `hello-world` example, on real devices, native node, and Cooja:
 * [Hello, World!](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!)
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
 
-**Exercise**:
+## Exercise
+Let's play with buttons and LEDs.
+The Firefly has a user button (there are two buttons, one that resets the node, the other one marked with `USER`) and an RGB LED.
+First try the existing examples `examples/dev/button-hal` and `examples/dev/leds.h`.
+
+1. From the two examples above, write your own that counts button presses, and sets the LED to the value in the counter.
+2. Extend your code such as whenever holding the button for 2s, the counter is reset.
 
 # Contiki-NG tools
 
@@ -24,6 +30,8 @@ We will now look into a number of tools provided by Contiki-NG:
 * [Logging](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging)
 * [NG shell](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell)
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
+
+
 
 **Exercise**:
 
