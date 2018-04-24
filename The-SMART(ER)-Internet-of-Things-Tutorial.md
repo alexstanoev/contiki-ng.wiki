@@ -86,7 +86,7 @@ The assignment is twofold:
 2. Measure the performance of the baseline versus your reliable extension. Metrics of interest here are end-to-end packet delivery ratio (PDR) and end-to-end latency.
 
 NB: you may not change the MAC layer nor MAC-layer configuration.
-In particular, leave the number of MAC-layer retrnamissions to 3.
+In particular, leave the number of MAC-layer retranmissions to 3.
 The focus here is on end-to-end reliability.
 
 [doc:toolchain-linux]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux
