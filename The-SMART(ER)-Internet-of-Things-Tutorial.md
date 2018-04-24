@@ -17,6 +17,7 @@ First, run the `hello-world` example, on real devices, native node, and Cooja:
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
 
 **Exercise**
+
 Let's play with buttons and LEDs.
 The Firefly has a user button (there are two buttons, one that resets the node, the other one marked with `USER`) and an RGB LED.
 First try the existing examples `examples/dev/button-hal` and `examples/dev/leds.h`.
@@ -32,6 +33,7 @@ We will now look into a number of tools provided by Contiki-NG:
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
 
 **Exercise**
+
 1. In `contiki/contiki-default-conf.h`, look for the configuration parameter that defines the routing table and neighbor table size.
 Set their value to different values, and observe the effect on the firmware size.
 What happens if you set it to a large number, say, 100?
@@ -45,6 +47,7 @@ We now turn our attention to the IPv6 stack:
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
 
 **Exercise**
+
 Let's now extend our button-LED counter example to now have the button trigger the LED on all neighbors in range.
 We will implement that over UDP.
 Take a look at the UDP API at [doc:udp-communication].
@@ -63,6 +66,7 @@ Let's take a look at CoAP and LWM2M:
 * [LWM2M](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 
 **Exercise**
+
 Let's write our own CoAP resource, that returns the current button counter. Start from `examples/coap/coap-example-server/resources`, add your own resource and implement it. Test it simply from your local machine.
 
 # Homework assignment
