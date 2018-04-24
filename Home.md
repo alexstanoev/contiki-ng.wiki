@@ -79,7 +79,8 @@ Online presence:
 
 Simulation:
 * [Cooja: getting started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja)
-* [Cooja: simulating a border router](https://github.com/contiki-ng/contiki-ng/wiki/Cooja:-simulating-a-border-router)
+* [Cooja: simulating a RPL network](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-running-a-RPL-network-in-Cooja)
+* [Cooja: simulating a RPL network with a border router](https://github.com/contiki-ng/contiki-ng/wiki/Cooja:-simulating-a-border-router)
 * [Running Contiki-NG in Renode](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Renode)
 
 # Organization, etc.
