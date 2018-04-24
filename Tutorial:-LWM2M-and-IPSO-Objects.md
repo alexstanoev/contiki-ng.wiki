@@ -1,7 +1,7 @@
 To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/ipso-objects/example-ipso-objects.c`.
 Build this platform for instance on the TI Sensortag, as follows:
 ```bash
-$ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects.upload
+$ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
 ```
 
 Then, program your device with the firmware (see documentation of the platform you are using).
