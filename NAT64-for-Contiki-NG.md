@@ -20,3 +20,9 @@ If you like to resolve hostnames into NAT64 addresses you can use the DNS server
 Read more on bind installation and configuration here:
 https://www.jool.mx/en/dns64.html
 
+For converting all IPv4 addresses even the ones with support for IPv6 (AAAA entries) use the following configuration (in named.conf.options):
+
+    # Add prefix for Jool's `pool6`
+    dns64 64:ff9b::/96 {
+        exclude { any; };
+    } ; 
