@@ -2,6 +2,10 @@ A number of example applications for Contiki-NG are provided under `examples` in
 
 # Running the example as a native node
 
+Contiki-NG can be compiled as a native Unix process.
+This is useful for instance to implement the RPL native Border Router, and in general for testing: the networking stack of native nodes is reachable through a tun interface they create.
+One can use this interface to e.g. ping the node [tutorial:ping] or send CoAP requests [tutorial:coap].
+
 Type the following commands in a shell to run the example in native mode, i.e., directly in on your workstation.
 
 ```shell
@@ -117,3 +121,5 @@ To view more C variables, edit ../../tools/viewconf.c
 [doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
 [tutorial:cooja]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
+[tutorial:ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
+[tutorial:coap]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP
