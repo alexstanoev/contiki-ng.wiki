@@ -1,4 +1,4 @@
-This tutorial assumes you already know the Cooja basics (see [tutorial]).
+This tutorial assumes you already know the Cooja basics (see [tutorial:cooja]).
 
 We will create a simulation involving RPL and UDP communication.
 Create a first mote type with `examples/rpl-udp/udp-server.c`, and add one node of this type (one UDP server).
