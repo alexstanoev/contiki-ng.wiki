@@ -9,7 +9,7 @@ In this tutorial, we will be exploring different development tools:
 * Real devices: you program use a Zolertia Firefly device. For convenience, set the following:
 ```bash
 export TARGET=zoul
-export BOARD=firefly
+export BOARD=firefly-reva
 ```
 * Native node: you will run Contiki-NG as a native Unix process, for simple testing of the network stack.
 * Cooja simulation: you will use the Cooja network simulator to run networks without the need to program any physical device.
