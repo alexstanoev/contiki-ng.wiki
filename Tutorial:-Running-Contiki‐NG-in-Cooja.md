@@ -3,6 +3,12 @@ First, make sure you have Cooja installed (see [doc:toolchain-installation]).
 Make sure the right Java virtual machine is installed along with Ant, the right environment variables set, and the Cooja submodule downloaded (`git submodule update --init --recursive`).
 
 Go to the Cooja directory, build and start it with `ant`.
+
+```
+$ cd tools/cooja
+$ ant
+```
+
 Cooja will start with an empty window:
 ![Cooja](https://contiki-ng.github.io/images/Cooja1.png)
 
