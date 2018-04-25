@@ -30,7 +30,8 @@ Hello, world
 To run the same project on an IoT device such as the Zolertia RE-Mote (make sure the necessary toolchains are installed, see [doc:toolchain-installation]), you can instead run the following shell command:
 
 ```shell
-$ make TARGET=zoul hello-world.upload login
+$ make TARGET=zoul BOARD=firefly hello-world.upload
+$ make TARGET=zoul BOARD=firefly login
 ```
 
 You should get the following output:
