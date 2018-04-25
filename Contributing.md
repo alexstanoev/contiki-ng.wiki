@@ -16,14 +16,14 @@ Contributions to Contiki-NG must be sent via a GitHub Pull Request (see [github:
 In short, you first need to clone the repository, push the changes as a branch of your copy, and submit a pull request from there.
 
 Please adhere to the following guidelines:
-* Make sure your pull request has one single focus
-* Identify the right target branch (see next section)
-* Rebase on the latest version of the target branch and clean up the commit history. "git rebase -i" is useful for this purpose
-* For new features, Travis tests are mandatory. For bug fixes, they are encouraged
-* For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page
-* Doxygen comments are encouraged
-* Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files
-* Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes
+* Make sure your pull request has one single focus.
+* Identify the right target branch (see next section).
+* Rebase on the latest version of the target branch and clean up the code and the commit history. "git rebase -i" is useful for this purpose.
+* For new features, Travis tests are mandatory. For bug fixes, they are encouraged.
+* For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page.
+* Doxygen comments are encouraged.
+* Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files.
+* Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes.
 
 # To which branch do I submit my PR?
 
