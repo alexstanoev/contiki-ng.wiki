@@ -50,7 +50,7 @@ This will first program the IoT device with the compiled system firmware, and th
 To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
 ```shell
-$ make TARGET=zoul MOTES=/dev/ttyUSB3 hello-world.upload login
+$ make TARGET=zoul BOARD=firefly MOTES=/dev/ttyUSB3 hello-world.upload login
 ```
 
 # Running the example in Cooja
@@ -62,7 +62,7 @@ To run this, or any other example, in Cooja, follow: [tutorial:cooja].
 
 Note that you can use `maketarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
 ```
-$ make TARGET=zoul savetarget
+$ make TARGET=zoul BOARD=remote-revb savetarget
 ```
 
 Next times you type use make, you should see the message:
