@@ -97,7 +97,7 @@ Contiki-NG uses a based of system-defined events for common operations, as liste
 
 |Event                         | ID   | Description                                            |
 |------------------------------|------|--------------------------------------------------------|
-|PROCESS_EVENT_NONE            | 0x80 | Unused.                                                |
+|PROCESS_EVENT_NONE            | 0x80 | No event.                                              |
 |PROCESS_EVENT_INIT            | 0x81 | Delivered to a process when it is started.             |
 |PROCESS_EVENT_POLL            | 0x82 | Delivered to a process being polled.                   |
 |PROCESS_EVENT_EXIT            | 0x83 | Delivered to an exiting a process.                     |
