@@ -71,4 +71,6 @@ By default, the Energest module will use the [the Rtimer Library](https://github
 
 ## Using the Energest Module
 
-[tutorial:energest]:https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
+For an example how to use Energest from an application, see [tutorial:energest].
+
+[tutorial:energest]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
