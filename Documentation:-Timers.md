@@ -1,4 +1,4 @@
-The Contiki-NG operating system provides a set of timer libraries that are used both by application programs and by Contiki-NG itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling. The timers are also used by applications to let the system work with other things or enter low power mode for a time period before resuming execution.
+Contiki-NG provides a set of timer libraries that are used both by applications and by the OS itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling. The timers are also used by applications to let the system work with other things or enter low power mode for a time period before resuming execution.
 
 The clock module provides functionality to handle the system time and also to block the CPU for short time periods. The timer libraries are implemented with the functionality of the clock module as base.
 
@@ -28,10 +28,6 @@ The function `clock_time()` returns the current system time in clock ticks. The 
 The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
 
 The function `clock_init()` is called by the system during the boot-up procedure to initialize the clock module.
-
-### Porting the Clock Module
-
-The clock module is platform dependent and is implemented in the file `clock.c`. Since the clock module handles the system time, the clock module implementation usually also handles the notifications to the etimer library when it is time to check for expired event timers.
 
 ## The Timer Library
 
@@ -143,16 +139,6 @@ PROCESS_THREAD(example_process, ev, data)
 
 The etimer library cannot safely be used from interrupts.
 
-### Porting the Etimer Library
-
-The etimer library implementation in `os/sys/etimer.c` is platform-independent, but requires a callback to `etimer_request_poll()` for handling the event timers. This allows the etimer library to wakeup the system from low power mode when an event timer expires. The etimer library provides three functions for this:
-
-* `etimer_pending()` Check if there are any non-expired event timers.
-* `etimer_next_expiration_time()` Get the next event timer expiration time.
-* `etimer_request_poll()` Inform the etimer library that the system clock has changed and that an etimer might have expired. This function is safe to call from interrupts.
-
-The implementation of the clock module usually also handles the callbacks to the etimer library since the module already handles the system time. This can be implemented simply by calling `etimer_request_poll()` periodically, or by taking advantage of `etimer_next_expiration_time()` and only notify the etimer library when needed.
-
 ## The Ctimer Library
 
 The Contiki-NG ctimer library provides a timer mechanism that calls a specified function when a callback timer expires. The ctimer library use `clock_time()` in the clock module to get the current system time.
@@ -192,10 +178,6 @@ init(void)
 Note that although the callback timers are calling a specified callback function, the process context for the callback is set to the process used to schedule the ctimer. Do not assume any specific process context in the callback unless you are sure about how the callback timers are scheduled.
 
 The ctimer library cannot safely be used from interrupts.
-
-### Porting the Ctimer Library
-
-The ctimer library is implemented using the etimer library and no further porting is needed.
 
 ## The Rtimer Library
 
@@ -250,18 +232,3 @@ init(void)
 ```
 
 The rtimer library can be safely used from interrupts.
-
-### Porting the Rtimer Library
-
-The rtimer library implementation in `os/sys/rtimer.c` is platform-independent and depends on the `rtimer-arch.c` to handle
-the platform-dependent functionality such as scheduling. The following three functions need to be implemented when porting the rtimer library.
-
-| Function                                                                  | Purpose                                  |
-|---------------------------------------------------------------------------|------------------------------------------|
-|`void rtimer_arch_init(void)`                                              | Initialize the rtimer architecture code. |
-|`rtimer_clock_t rtimer_time()`                                             | Get the current time.                    |
-|`int rtimer_arch_schedule(rtimer_clock_t now, rtimer_clock_t wakeup_time)` | Schedule a call to `rtimer_run_next()`.  |
-
-`rtimer_arch_init()` is called by the rtimer library to initialize the rtimer architecture code, whereas `rtimer_time()` is used to get the current rtimer system time. `rtimer_arch_schedule()` is used to schedule a call to `rtimer_run_next()` at a specific time. `rtimer_arch_schedule()` takes two times as arguments, `now` and `wakeup_time`, where the first is the start time of the schedule request and the latter is the requested time for the wakeup callback. Scheduling is only possible when the current time is between the start time and the wakeup time to ensure that the wakeup time has not already been passed. Two times are needed to separate short time intervals from long time intervals on platforms where the times are represented as unsigned values that wrap around when they become too large. `rtimer_arch_schedule()` returns 0 if it was not possible to schedule the wakeup callback and 1 otherwise. The wakeup callback is normally implemented using an interrupt to ensure that `rtimer_run_next()` is called at the requested time.
-
-Beside these three functions, the rtimer architecture code needs to define `RTIMER_ARCH_SECOND` as the number of ticks per second and the data type `rtimer_clock_t` that is used for rtimer times. These are declared in the file `rtimer-arch.h`.
