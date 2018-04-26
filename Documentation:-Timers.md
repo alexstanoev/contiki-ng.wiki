@@ -1,14 +1,11 @@
-Contiki-NG provides a set of timer libraries that are used both by applications and by the OS itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling. The timers are also used by applications to let the system work with other things or enter low power mode for a time period before resuming execution.
+Contiki-NG provides a set of timer libraries that are used both by applications and by the OS itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling.
 
-The clock module provides functionality to handle the system time. All timer libraries are implemented with the functionality of the clock module as base.
-
-The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed (they do not send any notification). The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. *Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.*
-
-The etimer library provides event timers and are used to schedule events to Contiki-NG processes after a period of time. They are used in processes to wait for a time period while the rest of the system can work or enter low power mode.
-
-The ctimer library provides callback timers and are used to schedule calls to callback functions after a period of time. Like event timers, they are used to wait for some time while the rest of the system can work or enter low power mode. Since the callback timers call a function when a timer expires, they are especially useful in any code that do not have an explicit Contiki-NG process such as protocol implementations. The callback timers are, among other things, used throughout the protocol stack to handle communication timeouts.
-
-The rtimer library provides scheduling of real-time tasks. The rtimer library pre-empt any running Contiki-NG process in order to let the real-time tasks execute at the scheduled time. The real-time tasks are used in time critical code such as MAC implementations, where the radio needs to be turned on or off at scheduled times without delay.
+All the timers build on the `clock` module, in charge of basic system time:
+* `timer`: a simple timer, without built-in notification (caller must check if expired). Safe from interrupt.
+* `stimer`: same as `timer`, but in seconds and with significantly longer wrapping period. Safe from interrupt.
+* `etimer`: schedules events to Contiki-NG processes. Unsafe from interrupt.
+* `etimer`: schedules calls to a callback function. Unsafe from interrupt.
+* `rtimer`: real-time task scheduling, with execution from ISR. Safe from interrupt.
 
 ## The Clock Module
 
