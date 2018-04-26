@@ -78,4 +78,5 @@ The Energest modules is enabled by configuring `ENERGEST_CONF_ON` to 1. This is 
 ```
 
 For an example how to use Energest in an application, see [tutorial:energest].
+
 [tutorial:energest]:https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
