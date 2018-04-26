@@ -1,10 +1,10 @@
 This page provides a basic guide on how to port Contiki-NG to a new hardware device. The guide assumes that your device is an IoT-type device with the following characteristics:
 
 * A microcontroller (e.g. Arm Cortex, msp430- or avr-based), plus on-chip peripherals (such as UART, SPI, I2C, DMA...).
-* A radio (either integrated on the same chip as your MCU, or on a separate chip). This can be e.g. a standard IEEE 802.15.4 radio operating at the 2.4GHz band, a sub-ghz radio, or (soon) a BLE radio.
+* A radio (either integrated on the same chip as your MCU, or on a separate chip). This can be e.g. a standard IEEE 802.15.4 radio operating at the 2.4GHz band, a sub-ghz radio, or a BLE radio.
 * Various off-chip peripherals, e.g. LEDs, buttons, sensors.
 
-This guide assumes that you understand the basics of the C programming language and of GNU make. It also assumes that you have already familiarised yourself with the basics of the Contiki-NG build system, especially the concepts of `TARGET`, `BOARD` and `MODULES`.
+This guide assumes that you understand the basics of the C programming language and of GNU make. It also assumes that you have already familiarised yourself with the basics of the Contiki-NG build system ([doc:build-system]), especially the concepts of `TARGET`, `BOARD` and `MODULES`.
 
 # Port Contiki-NG to your board and MCU
 In a nutshell, creating a Contiki-NG port involves the following steps:
@@ -83,7 +83,7 @@ The following steps really depend on your priorities. On most cases and dependin
 * A driver for your MCU's internal watchdog timer, if it has one (API in [`os/dev/watchdog.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/watchdog.h)).
 * An implementation of the MCU-specific parts of the GPIO HAL (see [`os/dev/gpio-hal`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/gpio-hal)) for the API.
 * Serial line input. Commonly, by extending your UART driver so it can receive characters from a console. This will enable usage of the [Contiki-NG shell][tutorial:shell].
-* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in [`os/dev/radio.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/radio.h). Special attention must be paid if you wish for your radio to support TSCH. Detailed information on adding TSCH support to your radio can be found in the [respective wiki page][documentation:tsch].
+* A driver for your radio, if your MCU has on-chip radio capability. If it does, you will need to implement the arch-specific components of the API defined in [`os/dev/radio.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/dev/radio.h). Special attention must be paid if you wish for your radio to support TSCH. Detailed information on adding TSCH support to your radio can be found in the [respective wiki page][doc:tsch].
 * A driver for your MCU's internal RNG, if it has one (API in [`os/lib/random.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/lib/random.h)).
 * Drivers that will allow you to use external peripherals, for example SPI, I2C, ADC. A HAL is defined for SPI ([`os/dev/spi.h`](https://github.com/contiki-ng/contiki-ng/blob/develop/os/dev/spi.h)), but not for the rest (yet!).
 
@@ -231,7 +231,7 @@ You will likely want your users to be able to use some of the existing Contiki-N
 
 You will also likely want your users to use examples the fully expose your platform's features (e.g. sensors). Under `examples/platform-specific`, create a sub-directory with the same name as your target's name and create such examples therein. Examples in this location are expected to contain any amount of platform-specific code.
 
-## Add travis tests
+## Add Travis tests
 As part of this step, you will want to achieve two things:
 
 * Compile-test existing examples for your platform
@@ -307,4 +307,5 @@ Feel free to ask your porting questions in the "Developers" room on [gitter](htt
 [wiki-platforms]: https://github.com/contiki-ng/contiki-ng/wiki#the-contiki-ng-platforms
 [wiki-code-style]: https://github.com/contiki-ng/contiki-ng/wiki/Code-style
 [wiki-contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
-[documentation:tsch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH#porting-tsch-to-a-new-platform
+[doc:tsch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH#porting-tsch-to-a-new-platform
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
