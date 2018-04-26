@@ -51,8 +51,9 @@ PROCESS_THREAD(test, ev, data)
   PROCESS_BEGIN();
 
   etimer_set(&et, CLOCK_SECOND); /* Trigger a timer after 1 second. */
-  for(;;) {
+  while(1) {
     PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&et));
+    etimer_reset(&et);
   }
 
   PROCESS_END();
