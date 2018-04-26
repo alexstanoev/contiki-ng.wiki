@@ -87,9 +87,6 @@ Simulation:
 * [Cooja: simulating a RPL network with a border router](https://github.com/contiki-ng/contiki-ng/wiki/Cooja:-simulating-a-border-router)
 * [Running Contiki-NG in Renode](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Renode)
 
-Integrated tutorials:
-* [The SMART(ER) Internet of Things Tutorial](https://github.com/contiki-ng/contiki-ng/wiki/The-SMART(ER)-Internet-of-Things-Tutorial)
-
 # Organization, etc.
 
 * [Organization](https://github.com/contiki-ng/contiki-ng/wiki/Organization)
