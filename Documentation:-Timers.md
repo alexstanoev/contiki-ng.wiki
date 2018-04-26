@@ -1,8 +1,8 @@
 Contiki-NG provides a set of timer libraries that are used both by applications and by the OS itself. The timer libraries contain functionality for checking if a time period has passed, waking up the system from low power mode at scheduled times, and real-time tasks scheduling. The timers are also used by applications to let the system work with other things or enter low power mode for a time period before resuming execution.
 
-The clock module provides functionality to handle the system time and also to block the CPU for short time periods. The timer libraries are implemented with the functionality of the clock module as base.
+The clock module provides functionality to handle the system time. All timer libraries are implemented with the functionality of the clock module as base.
 
-The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed. The applications need to ask the timers if they have expired. The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.
+The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed (they do not send any notification). The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.
 
 The etimer library provides event timers and are used to schedule events to Contiki-NG processes after a period of time. They are used in processes to wait for a time period while the rest of the system can work or enter low power mode.
 
@@ -14,16 +14,16 @@ The rtimer library provides scheduling of real-time tasks. The rtimer library pr
 
 The clock module provides functions for handling system time. The API for the clock module is shown in the following table.
 
-| Function                              | Purpose                                    |
-|---------------------------------------|--------------------------------------------|
-|`clock_time_t clock_time()`            | Get the system time.                       |
-|`unsigned long clock_seconds()`        | Get the system time in seconds.            |
-|`void clock_delay(unsigned int delay)` | Delay the CPU.                             |
-|`void clock_wait(int delay)`           | Delay the CPU for a number of clock ticks. |
-|`void clock_init(void)`                | Initialize the clock module.               |
-|`CLOCK_SECOND`                         | The number of ticks per second.            |
+| Function                              | Purpose                                      |
+|---------------------------------------|----------------------------------------------|
+|`clock_time_t clock_time()`            | Get the system time in `clock_time_t` ticks. |
+|`unsigned long clock_seconds()`        | Get the system time in seconds.              |
+|`void clock_delay(unsigned int delay)` | Delay the CPU.                               |
+|`void clock_wait(int delay)`           | Delay the CPU for a number of clock ticks.   |
+|`void clock_init(void)`                | Initialize the clock module.                 |
+|`CLOCK_SECOND`                         | The number of ticks per second.              |
 
-The function `clock_time()` returns the current system time in clock ticks. The number of clock ticks per second is platform dependent and is specified with the constant `CLOCK_SECOND`. The system time is specified as the platform dependent type `clock_time_t` and in most platforms this is a limited unsigned value which wraps around when getting to large. The clock module also provides a function `clock_seconds()` for getting the system time in seconds as an unsigned long and this time value can become much larger before it wraps after around 136 years on MSP430 based platforms). The system time starts from zero when the Contiki-NG system starts.
+The function `clock_time()` returns the current system time in clock ticks. The number of clock ticks per second is platform dependent and is specified with the constant `CLOCK_SECOND`. The system time is specified as the platform dependent type `clock_time_t` and in most platforms this is a limited unsigned value which wraps around when getting to large. The clock module also provides a function `clock_seconds()` for getting the system time in seconds as an unsigned long and this time value can become much larger before it wraps after around 136 years on MSP430 based platforms). The system time starts from zero at boot.
 
 The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
 
