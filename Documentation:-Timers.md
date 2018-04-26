@@ -2,7 +2,7 @@ Contiki-NG provides a set of timer libraries that are used both by applications 
 
 The clock module provides functionality to handle the system time. All timer libraries are implemented with the functionality of the clock module as base.
 
-The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed (they do not send any notification). The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.
+The timer and stimer libraries provides the simplest form of timers and are used to check if a time period has passed (they do not send any notification). The difference between these is the resolution of time: timers use system clock ticks while stimers use seconds to allow much longer time periods. *Unlike the other timers, the timer and stimer libraries can be safely used from interrupts which makes them especially useful in low level drivers.*
 
 The etimer library provides event timers and are used to schedule events to Contiki-NG processes after a period of time. They are used in processes to wait for a time period while the rest of the system can work or enter low power mode.
 
@@ -18,24 +18,16 @@ The clock module provides functions for handling system time. The API for the cl
 |---------------------------------------|----------------------------------------------|
 |`clock_time_t clock_time()`            | Get the system time in `clock_time_t` ticks. |
 |`unsigned long clock_seconds()`        | Get the system time in seconds.              |
-|`void clock_delay(unsigned int delay)` | Delay the CPU.                               |
 |`void clock_wait(int delay)`           | Delay the CPU for a number of clock ticks.   |
 |`void clock_init(void)`                | Initialize the clock module.                 |
 |`CLOCK_SECOND`                         | The number of ticks per second.              |
 
-The function `clock_time()` returns the current system time in clock ticks. The number of clock ticks per second is platform dependent and is specified with the constant `CLOCK_SECOND`. The system time is specified as the platform dependent type `clock_time_t` and in most platforms this is a limited unsigned value which wraps around when getting to large. The clock module also provides a function `clock_seconds()` for getting the system time in seconds as an unsigned long and this time value can become much larger before it wraps after around 136 years on MSP430 based platforms). The system time starts from zero at boot.
-
-The clock module provides two functions for blocking the CPU: `clock_delay()`, which blocks the CPU for a specified delay, and `clock_wait()`, which blocks the CPU for a specified number of clock ticks. These functions are normally only used in low-level drivers where it sometimes is necessary to wait a short time without giving up the control over the CPU.
-
-The function `clock_init()` is called by the system during the boot-up procedure to initialize the clock module.
+The system time is specified as the platform dependent type `clock_time_t` and in most platforms this is a limited unsigned value which wraps around when getting to large. The system time starts from zero at boot.
+In addition, `clock_wait()` blocks the CPU for a specified number of clock ticks.
 
 ## The Timer Library
 
-The Contiki-NG timer library provides functions for setting, resetting and restarting timers, and for checking if a timer has expired. An application must "manually" check if its timers have expired; this is not done automatically.  The timer library use `clock_time()` in the clock module to get the current system time.
-
-A timer is declared as a `struct timer` and all access to the timer is made by a pointer to the declared timer.
-
-The API for the Contiki-NG timer library is shown in the following table.
+The Contiki-NG timer library provides functions for setting, resetting and restarting timers, and for checking if a timer has expired. A timer is declared as a `struct timer` and all access to the timer is made by a pointer to the declared timer. The API for the Contiki-NG timer library is shown in the following table.
 
 | Function                                                | Purpose                                          |
 |---------------------------------------------------------|--------------------------------------------------|
@@ -45,10 +37,7 @@ The API for the Contiki-NG timer library is shown in the following table.
 |`int timer_expired(struct timer *t)`                     | Check if the timer has expired.                  |
 |`clock_time_t timer_remaining(struct timer *t)`          | Get the time until the timer expires.            |
 
-A timer is always initialized by a call to `timer_set()` which sets the timer to expire the specified delay from current time and also stores the time interval in the timer. `timer_reset()` can then be used to restart the timer from previous expire time and `timer_restart()` to restart the timer from current time. Both `timer_reset()` and `timer_restart()` uses the time interval set in the timer by the call to `timer_set()`. The difference between these functions is that `timer_reset()` set the timer to expire at exactly the same time interval while `timer_restart()` set the timer to expire some time interval from current time, thus allowing time drift.
-
-The function `timer_expired()` is used to determine if the timer has expired and `timer_remaining()` to get an estimate of the remaining time until the timer expires. The return value of the latter function is undefined if the timer already has expired.
-
+A timer is always initialized by a call to `timer_set()` which sets the timer to expire the specified delay from current time and also stores the time interval. Áll the other function operate on this delay.
 The following example shows how a timer can be used to detect timeouts in an interrupt.
 
 ```c
@@ -71,8 +60,6 @@ uart1_rx_interrupt(void)
   ...
 }
 ```
-
-The timer library can safely be used from interrupts.
 
 ## The Stimer Library
 
@@ -109,12 +96,9 @@ The API for the etimer library is shown in the following table.
 |`clock_time_t etimer_next_expiration_time()`               | Get the next event timer expiration time.                    |
 |`void etimer_request_poll()`                               | Inform the etimer library that the system clock has changed. |
 
-Like the previous timers, an event timer is always initialized by a call to `etimer_set()` which sets the timer to expire the specified delay from current time. `etimer_reset()` can then be used to restart the timer from previous expire time and `etimer_restart()` to restart the timer from current time, both using the same time interval that was originally set by `etimer_set()`. The difference between etimer_reset()` and `etimer_restart()` is that the former schedules the timer from previous expiration time while the latter schedules the timer from current time thus allowing time drift. An event timer can be stopped by a call to `etimer_stop()`, which means that it will be immediately expired without posting a timer event. `etimer_expired()` is used to determine if the event timer has expired.
-
 Note that the timer event is sent to the Contiki-NG process used to schedule the event timer. If an event timer should be scheduled from a callback function or another process, `PROCESS_CONTEXT_BEGIN()` and `PROCESS_CONTEXT_END()` can be used to temporary change the process context.
 
-The following example shows how an etimer can be used to schedule a process to run
-once per second.
+The following example shows how an etimer can be used to schedule a process to run once per second.
 
 ```c
 #include "sys/etimer.h"
@@ -136,8 +120,6 @@ PROCESS_THREAD(example_process, ev, data)
   PROCESS_END();
 }
 ```
-
-The etimer library cannot safely be used from interrupts.
 
 ## The Ctimer Library
 
@@ -177,35 +159,24 @@ init(void)
 
 Note that although the callback timers are calling a specified callback function, the process context for the callback is set to the process used to schedule the ctimer. Do not assume any specific process context in the callback unless you are sure about how the callback timers are scheduled.
 
-The ctimer library cannot safely be used from interrupts.
-
 ## The Rtimer Library
 
-The Contiki-NG rtimer library provides scheduling and execution of real-time tasks (with predictable execution times). The rtimer library uses its own clock module for scheduling to allow higher clock resolution. The function `rtimer_time()` is used to get the current system time in ticks and `RTIMER_SECOND` specifies the number of ticks per second.
+The Contiki-NG rtimer library provides scheduling and execution of real-time tasks. The rtimer library uses its own clock module for scheduling to allow higher clock resolution. The macro `RTIMER_NOW()` is used to get the current system time in ticks and `RTIMER_SECOND` specifies the number of ticks per second.
 
-Unlike the other timer libraries in Contiki-NG, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle pre-emption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
-
-There are two types of real-time tasks: hard and soft. The hard real-time tasks have priority over the soft that will be delayed when needed to allow the hard real-time tasks to execute on time.
-
-A maximal execution time (duration) must be specified when scheduling real-time tasks. This is needed for the scheduler to determine when it is safe to schedule soft real-time tasks. A real-time task can use the function `rtimer_last_duration()` to retrieve the execution time required when the task was executed last time.
+Unlike the other timer libraries in Contiki-NG, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle preemption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
 
 The API for the rtimer library is shown in the following table.
 
 | Function | Purpose |
 |------------------------------------------------|-------------------------------------------------------------------------|
 |`void rtimer_set(struct rtimer *task, timer_clock_t time, rtimer_clock_t duration, rtimer_callback_t func, void *ptr)` | Setup a real-time task. |
-|`int rtimer_schedule(struct rtimer *task, rtimer_clock_t delay, rtimer_clock_t duration)` | Schedule the real-time task after the specified delay. |
-|`int rtimer_reschedule(struct rtimer *task, rtimer_clock_t delta_time, rtimer_clock_t duration)` | Schedule the real-time task based on its current time plus delta. |
-|`rtimer_schedule_time(task)`                    | Get the scheduled time for the real-time task (or last scheduled time). |
-|`rtimer_last_duration(task)`                    | Get the task execution duration for last execution. |
-|`rtimer_time()`                                 | Get the current time. |
+|`RTIMER_NOW()`                                  | Get the current time. |
 |`RTIMER_CLOCK_LT(t0,t1)`                        | Check if the time `t0` is less than the time `t1`. |
 |`RTIMER_SECOND`                                 | The number of ticks per second. |
 |`void rtimer_init(void)`                        | Initialize the rtimer library. |
 |`void rtimer_run_next(void)`                    | Called by the rtimer scheduler to run next real-time task.              |
 
-A real time task is always initialized by a call to the function `rtimer_set()`, which sets the type (hard or soft), callback function pointer, and data pointer. The rtimer can then be scheduled to expire after a specified time using `rtimer_schedule()`. After a rtimer has expired, it can also be rescheduled using `rtimer_reschedule()`. The difference between `rtimer_reschedule()` and `rtimer_schedule()` is that the former schedules the timer from previous expiration time while the latter schedules the timer from current time thus allowing time drift. Note that `rtimer_reschedule()` will fail if the next scheduled expire time has already passed due to a real time task being late and it is important to always check the return code. Once scheduled, real-time tasks can not be rescheduled until they have expired. When a rtimer expires, it calls a callback function with a pointer to the expired rtimer, a pre-set data pointer, and a status as arguments. The status is `RTIMER_ONTIME` in the normal case and `RTIMER_DELAYED` if the real-time task by some reason failed to execute on time.
-
+A real time task is always initialized by a call to the function `rtimer_set()`, which sets the delay (`time`) callback function pointer, and data pointer. The `duration` field is currently unused.
 The following example shows how a real-time task can be setup to execute four times per second.
 
 ```c
@@ -230,5 +201,3 @@ init(void)
   rtimer_schedule(&task, RTIMER_SECOND / 4, DURATION);
 }
 ```
-
-The rtimer library can be safely used from interrupts.
