@@ -115,7 +115,7 @@ One can also specify new events that are not covered in the system-defined event
 
 ```c
 static process_event_t my_app_event;
-...
+[...]
 my_app_event = process_alloc_event();
 ```
 
