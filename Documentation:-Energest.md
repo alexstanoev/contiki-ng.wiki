@@ -71,12 +71,4 @@ By default, the Energest module will use the [the Rtimer Library](https://github
 
 ## Using the Energest Module
 
-The Energest modules is enabled by configuring `ENERGEST_CONF_ON` to 1. This is easiest done by adding a `project-conf.h` file to the product build with the following content.
-
-```c
-#define ENERGEST_CONF_ON 1
-```
-
-For an example how to use Energest in an application, see [tutorial:energest].
-
 [tutorial:energest]:https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
