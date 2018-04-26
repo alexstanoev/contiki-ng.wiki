@@ -24,7 +24,7 @@ struct memb {
 };
 ```
 
-The expansion of the `MEMB` macro yields three statements that define static memory. One statement stores the amount of object that the memory block can hold. Since the amount is stored in a variable of type `unsigned short`, the memory block can hold at most USHRT_MAX objects. The second statement allocates an array of `num` structures of the type referenced to by the `structure` parameter.
+The expansion of the `MEMB` macro yields three statements that define static memory. One statement stores the amount of object that the memory block can hold. Since the amount is stored in a variable of type `unsigned short`, the memory block can hold at most `USHRT_MAX` objects. The second statement allocates an array of `num` structures of the type referenced to by the `structure` parameter.
 
 Once the memory block has been declared by using `MEMB()`, it has to be initialized by calling `memb_init()`. This function takes a parameter of `struct memb`, identifying the memory block.
 
@@ -35,7 +35,7 @@ After initializing a `struct memb`, we are ready to start allocating objects fro
 Any pointer can be checked to determine whether it is within the data area of a memory block. `memb_inmemb()` returns 1 if `ptr` is inside the memory block `m`, and 0 if it points to unknown memory.
 
 We show an example of how the MEMB module can be used. The `open_connection()` function allocates a new `struct 
-connection variable for each new connection identified by `socket`. When a connection is closed, we free the memory block for the `struct connection` variable.
+connection` variable for each new connection identified by `socket`. When a connection is closed, we free the memory block for the `struct connection` variable.
 
 ```c
 #include "contiki.h"
