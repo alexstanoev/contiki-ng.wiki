@@ -4,7 +4,7 @@ Contiki-NG's event-driven kernel schedules a given process whenever an event has
 
 # A simple Hello-World application.
 
-A Hello-World application, which simply prints the string "Hello, world" to the serial port and then exits, can be written in the C programming language as follows (also see `examples/hello-world/hello-world.c`).
+A Hello-World application, which simply prints the string "Hello, world" to the serial port and then exits, can be written in the C programming language as follows.
 
 ```c
 #include "contiki.h"
