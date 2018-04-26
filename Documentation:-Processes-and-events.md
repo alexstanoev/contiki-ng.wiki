@@ -84,8 +84,7 @@ To poll a process declared with the variable `test_proc`, one can call `process_
 
 ## Stopping processes
 
-A process can be stopped in three ways.
-
+A process can be stopped in three ways:
 1. The process implicitly exits by allowing the `PROCESS_END()` statement to be reached and executed.
 2. The process explicitly exits by calling `PROCESS_EXIT()` in the `PROCESS_THREAD` body.
 3. Another process kills the process by calling `process_exit()`.
@@ -116,7 +115,7 @@ One can also specify new events that are not covered in the system-defined event
 
 ```c
 static process_event_t my_app_event;
-
+...
 my_app_event = process_alloc_event();
 ```
 
