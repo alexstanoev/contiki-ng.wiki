@@ -118,7 +118,7 @@ Using a terminal window, you can use `mosquitto_pub` to send a publish message t
 mosquitto_pub -h localhost -t iot-2/cmd/leds/fmt/json -m "1"
 ```
 
-If your device has leds, the red one will blink! If you built the example with logging level set to debug, you will see something like this in the device's output:
+If your device has leds, the red one will blink! If you built the example with logging level set to debug (in `mqtt-client.c`), you will see something like this in the device's output:
 
 ```
 [DBG : mqtt-client] Application received publish for topic 'iot-2/cmd/leds/fmt/json'. Payload size is 1 bytes.
