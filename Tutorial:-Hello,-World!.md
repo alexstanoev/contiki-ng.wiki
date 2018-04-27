@@ -12,9 +12,8 @@ $ cd examples/hello-world
 $ make TARGET=native
 $ ./hello-world.native
 ```
-Depending on your operating system, you may need to run the example as root or with `sudo`.
 
-You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
+You first see the Contiki-NG boot messages and then a line with the string "Hello, world". This line will repeat periodically. Contiki-NG debugging messages will also be printed. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
 
 ```
 [INFO: Main      ] Starting Contiki-NG-4.0
@@ -23,6 +22,7 @@ You first see the Contiki-NG boot messages and then a line with the string "Hell
 [WARN: Tun6      ] Failed to open tun device (you may be lacking permission). Running without network.
 [INFO: Main      ] Link-layer address 0102.0304.0506.0708
 [INFO: Main      ] Tentative link-local IPv6 address fe80::302:304:506:708
+Hello, world
 Hello, world
 ```
 
