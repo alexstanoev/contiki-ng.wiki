@@ -9,3 +9,5 @@ Module-specific documentation below:
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
+
+For documentation on how the IPv6 stack uses buffers: [Packet buffers documentation](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
