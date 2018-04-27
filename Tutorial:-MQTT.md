@@ -115,7 +115,7 @@ The MQTT client will also subscribe to topic `iot-2/cmd/leds/fmt/json`.
 Using a terminal window, you can use `mosquitto_pub` to send a publish message to this topic in order to control your device.
 
 ```
-mosquitto_pub -h localhost -m "1" -t iot-2/cmd/+/fmt/json
+mosquitto_pub -h localhost -t iot-2/cmd/leds/fmt/json -m "1"
 ```
 
 If your device has leds, the red one will blink! If you built the example with logging level set to debug, you will see something like this in the device's output:
