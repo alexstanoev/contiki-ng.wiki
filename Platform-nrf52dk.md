@@ -1,6 +1,6 @@
-Contiki for nRF52 Development Kit
+Contiki-NG for nRF52 Development Kit
 =================================
-This guide's aim is to help you with using Contiki for 
+This guide's aim is to help you with using Contiki-NG for 
 Nordic Semiconductor's nRF52 DK. 
 
 The port depends on Nordic Semiconductor IoT SDK for nRF52. 
@@ -17,8 +17,8 @@ This port supports DK versions PCA10040 and PCA10036.
 Port Features
 =============
 The following features have been implemented:
-* Support for IPv6 over BLE using Contiki 6LoWPAN implementation
-* Contiki system clock and rtimers (using 32kHz and 1MHz timers)
+* Support for IPv6 over BLE using Contiki-NG 6LoWPAN implementation
+* Contiki-NG system clock and rtimers (using 32kHz and 1MHz timers)
 * UART driver
 * Watchdog driver
 * Hardware RNG
@@ -109,7 +109,7 @@ To compile the example, go to `examples/hello-world` and execute:
 
     make TARGET=nrf52dk
 
-If you haven't used the device with Contiki before we advise to
+If you haven't used the device with Contiki-NG before we advise to
 erase the device and flash new SoftDevice:
 
     make TARGET=nrf52dk erase
@@ -120,7 +120,7 @@ If the compilation is completed without errors flash the board:
     make TARGET=nrf52dk hello-world.flash
 
 The device will start BLE advertising as soon as initialized. By
-default the device name is set to 'Contiki nRF52 DK'. To verify
+default the device name is set to 'Contiki-NG nRF52 DK'. To verify
 that the device is advertising properly run:
 
     sudo hcitool lescan
@@ -143,7 +143,7 @@ generic examples.
 
 Compilation Options
 ===================
-The Contiki TARGET name for this port is `nrf52dk`, so in order to compile 
+The Contiki-NG TARGET name for this port is `nrf52dk`, so in order to compile 
 an application you need to invoke GNU make as follows:
 
     make TARGET=nrf52dk
@@ -234,7 +234,7 @@ This port provides doxygen source code docummentation. To build the
 docummentation please run:
 
     sudo apt-get install doxygen
-    cd <CONTIKI_ROOT>\doc
+    cd <Contiki-NG_ROOT>\doc
     make
 
 Support
