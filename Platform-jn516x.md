@@ -41,8 +41,8 @@ The following features have been implemented:
   * A radio driver with two modes (polling and interrupt based)
   * CCM* driver with HW accelerated AES
   * UART driver (with HW and SW flow control, 1'000'000 baudrate by default)
-  * Contiki tickless clock
-  * Contiki rtimers based on either
+  * Contiki-NG tickless clock
+  * Contiki-NG rtimers based on either
     * the 32 kHz external oscillator
     * or the internal 32 MHz oscillator (which gives a 16 MHz rtimer)
   * CPU low-power mdoes
@@ -67,13 +67,13 @@ The following features are planned:
 ## Requirements
 
 To start using JN516x with Contiki, the following are required:
- * The toolchain and Software Development Kit to compile Contiki for JN516x
+ * The toolchain and Software Development Kit to compile Contiki-NG for JN516x
  * Drivers so that your OS can communicate with your hardware
  * Software to upload images to the JN516x
 
 ### Install the Toolchain
 
-The toolchain used to build Contiki for JN516x is `ba-elf-gcc`.
+The toolchain used to build Contiki-NG for JN516x is `ba-elf-gcc`.
 The compiler as well as the binary libraries required to link the executables can be downloaded from NXP. To obtain them, go to [NXP 802.15.4 software page][NXP-802.15.4-software], select "JN-SW-4163", and contact the NXP support through the web form. The download link is then obtained via e-mail (allow 1+ working day for a reply).
 The example applications in this port have been tested with compiler version `gcc-4.7.4-ba-r36379`.
 
@@ -96,13 +96,13 @@ Once all drivers have been installed correctly:
 
 The JN516x can be programmed via the serial boot loader on the chip.
 * On Linux, nodes can be programmed via the serial boot loader using the [JennicModuleProgrammer] tool. It is pre-installed under `tools/jn516x/JennicModuleProgrammer`.
-* On Windows, nodes are programmed using NXP's Flash Programmer. There are two versions of it: GUI and command line. The Contiki make system is configured to use the command line version. By default it looks for the programmer in the SDK base directory under `Tools/flashprogrammer/FlashCLI.exe`. With the default SDK installation path the file should be located under `C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Tools/flashprogrammer/FlashCLI.exe`. Modify `platforms/jn516x/Makefile.common` to change this default location.
+* On Windows, nodes are programmed using NXP's Flash Programmer. There are two versions of it: GUI and command line. The Contiki-NG make system is configured to use the command line version. By default it looks for the programmer in the SDK base directory under `Tools/flashprogrammer/FlashCLI.exe`. With the default SDK installation path the file should be located under `C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Tools/flashprogrammer/FlashCLI.exe`. Modify `platforms/jn516x/Makefile.common` to change this default location.
 
 ## Using the Port
 
 The following examples are intended to work off-the-shelf:
 * Platform-specific examples under `examples/jn516x`
-* All platform-independent Contiki application examples
+* All platform-independent Contiki-NG application examples
 
 ### Building an example
 
@@ -174,11 +174,11 @@ The following platform-specific configurations are supported:
 
 ### Enabling specific hardware features
 
-The JN516X Contiki platform supports sleep mode (with RAM retention and keeping the external oscillator on). To enable sleeping, configure `JN516X_SLEEP_CONF_ENABLED=1`.
+The JN516X Contiki-NG platform supports sleep mode (with RAM retention and keeping the external oscillator on). To enable sleeping, configure `JN516X_SLEEP_CONF_ENABLED=1`.
 
 Sleeping will only happen if there at least 50 ms until the next rtimer or etimer. Also, the system will wake up ~10 ms before the next timer should fire in order to reinitialize all hardware peripherals.
 
-The JN516X Contiki platform also supports rtimers at two different speeds: 16 MHz and 32 kHz. By default, the high-speed timer is used. The two timers have similar expected accuracy (drift ppm), but the 16 MHz one has higher precision. However, the low-speed timers are also kept running during sleeping. 
+The JN516X Contiki-NG platform also supports rtimers at two different speeds: 16 MHz and 32 kHz. By default, the high-speed timer is used. The two timers have similar expected accuracy (drift ppm), but the 16 MHz one has higher precision. However, the low-speed timers are also kept running during sleeping. 
 
 To enable the low-frequency timer option, set `RTIMER_USE_32KHZ=1`. An external crystal oscillator is required to achieve reasonable accuracy in this case. This oscilator is present on most platforms, and is enabled automatically if either 32kHz timers or sleeping are enabled.
 
