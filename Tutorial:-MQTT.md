@@ -25,7 +25,7 @@ Open a new terminal window and run:
 $ mosquitto_sub -h localhost -t "#"
 ```
 
-Switch to the terminal window where you ran the MQTT broker. You should see information about the incoming subscription:
+On the terminal window where you ran the MQTT broker. You should see information about the incoming subscription:
 ```
 1524857760: New connection from ::1 on port 1883.
 1524857760: New client connected from ::1 as mosqsub/5439-IT000519.l (c1, k60).
@@ -41,7 +41,7 @@ Open yet another terminal window and send an MQTT publish message:
 mosquitto_pub -h localhost -t "iot-2/evt/status/fmt/json" -m "Test publish message"
 ```
 
-Switch to the terminal window where you ran the MQTT broker. You should see information about the incoming publish:
+On the terminal window where you ran the MQTT broker. You should see information about the incoming publish:
 ```
 1524857792: New connection from ::1 on port 1883.
 1524857792: New client connected from ::1 as mosqpub/5442-IT000519.l (c1, k60).
@@ -51,7 +51,7 @@ Switch to the terminal window where you ran the MQTT broker. You should see info
 1524857792: Received DISCONNECT from mosqpub/5442-IT000519.l
 ```
 
-See how the broker has received the message and sent it over to subscribers. Switch to the terminal window where you ran the subscriber. It should have received the publish message and it should have printed its payload:
+See how the broker has received the message and sent it over to subscribers. The terminal window where you ran the subscriber should have received the publish message and it should have printed its payload:
 
 ```
 Test publish message
