@@ -3,13 +3,7 @@ This tutorial will show you how to set up a Contiki-NG node that runs a CoAP ser
 We will need a CoAP client on the Unix side.
 This tutorial uses `coap-cli`.
 It is readily available in the Docker image (see [doc:docker]).
-For a native install, run:
-```bash
-$ sudo apt-get install -y npm \
-  && sudo apt-get clean \
-  && sudo npm install coap-cli -g \
-  && sudo ln -s /usr/bin/nodejs /usr/bin/node
-```
+For a native install, see [doc:install-linux] or [doc:install-osx].
 
 Let us use the example under `examples/coap/coap-examples-server`.
 We will try it on server native here, but the same thing can be done on a device, as described in [tutorial:ping].
@@ -66,3 +60,5 @@ We have no tutorial for a Contiki-NG CoAP client yet, but we do provide an examp
 [tutorial:ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
 [doc:coap]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-CoAP
 [doc:docker]: https://github.com/contiki-ng/contiki-ng/wiki/Docker
+[doc:install-linux]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux
+[doc:install-osx]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X
