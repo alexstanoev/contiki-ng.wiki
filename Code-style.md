@@ -154,13 +154,14 @@ code_style_example_function(char c)
      * are less error prone.
      */
     if(i == c) {
-      return 1;           /* No parentesis around return values. */
+      return 1;           /* No parenthesis around return values. */
     } else {              /* The else keyword is placed inbetween
-                             curly brackers, always on its own line. */
+                             curly braces, always on its own line. */
       c++;
     }
   }
 
+  /* Do not indent case and default within a switch block */
   switch(c) {
   case 19:
     return 1;
