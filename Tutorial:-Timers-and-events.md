@@ -1,7 +1,7 @@
 This tutorial will show how to make use of timers in Contiki-NG. It will also give a basic into to events. For more extensive documentation on these aspects, see [doc:timers].
 
 ## The etimer
-The etimer will post an event when the timer is expiring. Since it posts an event you will
+The etimer (Event timer) will post an event when the timer is expiring. Since it posts an event you will
 need to have a process around it to handle the event.
 
 ```c
@@ -40,11 +40,11 @@ the first approach is more flexible as this will enable handling multiple types 
 events more easily. 
 
 ## The ctimer 
-The ctimer is very similar to the e-timer but instead of posting an event it will call a callback
+The ctimer (callback timer) is very similar to the etimer but instead of posting an event it will call a callback
 function. This means that there is no need to set-up a process.
 
 First -- somewhere in the code -- just set the ctimer's timeout and its callback (plus a pointer to
-data if you have any data that the timer needs a pointe to when being called -- `NULL` -- in the below example):
+data if you have any data that the timer needs a pointer to when being called -- `NULL` -- in the below example):
      
 ```c
 ctimer_set(&timer_ctimer, CLOCK_SECOND, ctimer_callback, NULL);
