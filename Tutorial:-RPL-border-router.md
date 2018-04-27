@@ -77,8 +77,10 @@ In the example above, we used the so-called "embedded border router".
 This means the border router (BR) runs on the constrained device, and the host computer runs `tunslip6`.
 Alternatively, it is possible to run the BR directly on the host computer, and have the constrained device just act as a radio dongle.
 To do this, follow these two steps:
-1. Program your node with `slip-radio` instead `rpl-border-router`.
-1. On the host computer, go to `examples/rpl-border-router` and run `sudo ./border-router.native fd00::1/64`. If the USB serial port is not found, specify it via option `-s`.
+1. Program your node with `slip-radio` instead of `rpl-border-router`.
+1. On the host computer, go to `examples/rpl-border-router`
+    * Build the example for the native platform `make TARGET=native`
+    * Run `sudo ./border-router.native fd00::1/64`. If the USB serial port is not found, specify it via option `-s`.
 
 This approach has the advantage of running the BR on an unconstrained device.
 The main downside, however, is that it separates the low layers (radio and MAC) from the rest of the stack (NET and up).
@@ -93,7 +95,7 @@ In Contiki-NG, you can simply turn any project into a border router by adding to
 MODULES += os/services/rpl-border-router
 ```
 
-Projects with this module can be compiled to either a native border router (use `TARGET`=native) or an embedded border router (any other target).
+Projects with this module can be compiled to either a native border router (use `TARGET=native`) or an embedded border router (any other target).
 If you take a closer look to `examples/rpl-border-router`, it basically uses the border router module, with a Web server on top for servicing the list of routes over HTTP.
 
 [tutorials:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL
