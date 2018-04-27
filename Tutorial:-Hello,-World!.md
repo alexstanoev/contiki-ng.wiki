@@ -12,6 +12,7 @@ $ cd examples/hello-world
 $ make TARGET=native
 $ ./hello-world.native
 ```
+Depending on your operating system, you may need to run the example as root or with `sudo`.
 
 You first see the Contiki-NG boot messages and then a line with the string "Hello, world". After executing the application, the system will continue to run, but you will not receive any user application output. Once the only remaining user application process has exited, it will mainly be the network stack that continues to generate system activity, and it will not print anything unless debugging has been enabled. Note that the warning regarding opening the tun device can be ignored, as this example does not depend on the networking functionality.
 
@@ -118,7 +119,7 @@ To view more C variables, edit ../../tools/viewconf.c
 
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
-[doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki-NG-Programming
+[doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki%E2%80%90NG-programming
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
 [tutorial:cooja]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
 [tutorial:ping]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping
