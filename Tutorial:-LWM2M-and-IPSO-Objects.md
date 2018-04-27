@@ -1,5 +1,5 @@
 To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/ipso-objects/example-ipso-objects.c`.
-Build this platform for instance on the TI Sensortag, as follows:
+Build this example for instance on the TI Sensortag, as follows:
 ```bash
 $ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
 ```
@@ -19,7 +19,7 @@ If you want to enable bootstrapping you can set the following flag:
 The node will then bootstrap via hardcoded server, and from there, obtain the server to actually register with.
 
 In order to get anything registered you will need to setup a 6LoWPAN network with a border-router on an prefix and interface address such as `fd00::1/64` (see [tutorial:rpl-br]).
-Then also ensures that your LWM2M server is started and also listens on this interface (the tun interface corresponding to the 6LoWPAN network).
+Then also make sure that your LWM2M server is started and is listening on this interface (the tun interface corresponding to the 6LoWPAN network).
 Another option is to set up a globally routable IPv6 network so that you can register with any IPv6 enabled LWM2M server.
 
 Assuming that you have set up a border router with the `fd00::1/64` address you should do the following:
