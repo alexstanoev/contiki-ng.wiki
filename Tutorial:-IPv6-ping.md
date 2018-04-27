@@ -48,6 +48,6 @@ Node IPv6 neighbors:
 ```
 
 [doc:ipv6]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6
-[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-configuration-system
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell
