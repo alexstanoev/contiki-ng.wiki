@@ -126,7 +126,7 @@ If your device has leds, the red one will blink! If you built the example with l
 ```
 
 # Use with the IBM Watson IoT platform
-The example is written such that it will also work with the Watson IoT platform. Firstly you will need to make sure your device can communicate with the IPv4 Internet. To achieve this, you will likely need to set up NAT64 [as per this guide][nat64].
+The example is written such that it will also work with the [Watson IoT platform](https://www.ibm.com/watson/). Firstly you will need to make sure your device can communicate with the IPv4 Internet. To achieve this, you will likely need to set up NAT64 [as per this guide][nat64].
 
 You will then need to configure the example such that it attempts to use the Watson functionality. Edit the example's `project-conf.h` and delete the definition of `MQTT_CLIENT_CONF_BROKER_IP_ADDR`.
 
