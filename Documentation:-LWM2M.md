@@ -1,5 +1,6 @@
 ## OMA Lightweight M2M and IPSO Smart Objects
-OMA have defined a new suggested standard for IoT or M2M devices. The OMA part is focused around bootstrap and device management but the standards define an object model that can be used by other standards to define all sorts of objects. IPSO Alliance have defined a set of IPSO Smart Objects that describe common sensors and actuators.
+
+OMA has defined a standard for IoT or M2M devices, building on CoAP (and DTLS). It defines bootstrap and device management, as well as an object model. On top of LWM2M, the IPSO Alliance has defined a set of IPSO Smart Objects that describe common sensors and actuators.
 
 <img src="images/lwm2m-object-model.png" alt="LWM2M illustration" width="400px">
 
@@ -7,15 +8,14 @@ Each object in LWM2M has a 16-bit object id that is unique and each object can h
 the instances have a number of resources defined by the object's type (object id). Resources also have a 16-bit id that is unique - each resource is of a specific type and OMA allow ints, floats, string and opaque byte arrays. OMA LWM2M defines a set of objects such as security object with security related information, server object that describe LWM2M servers - both these are typically written during the bootstrap process. Then there are objects for access control, firmware upgrade, network/connection monitoring and other management related things.
 
 ### LWM2M in Contiki-NG
-In the Contik-NG we have developed a OMA LWM2M implementation on top of Erbium CoAP engine. It supports bootstrapping and works with both Leshan and Wakaama LWM2M servers. The current implementation supports TLV and JSON data format for the objects.
+In the Contik-NG we have developed a OMA LWM2M implementation on top of Erbium CoAP engine. It supports bootstrapping and works with both [Leshan](https://www.eclipse.org/leshan/) and [Wakaama LWM2M](https://www.eclipse.org/wakaama/) servers. The current implementation supports TLV and JSON data format for the objects.
 
 <img src="images/lwm2m-modules.png" alt="LWM2M illustration" width="400px">
 
 The illustration show the LWM2M data object to the right and the implementation modules to the left. The object instance data is resource values. These can either be constants or the can be variables or callbacks if there is processing needed to create the value (sensor reading, etc). There are callbacks for all the LWM2M operations: read, write and execute.
 
 ### Creating an IPSO Object
-Using the LWM2M engine and the IPSO object support it is fairly easy to create a new IPSO Object. The implementation is partly code that is used for reading out data values or setting control values or configurations. The other part is a section that set-up the data model for the object. This section is setting
-values in a IPSO sensor or control struct.
+Using the LWM2M engine and the IPSO object support it is fairly easy to create a new IPSO Object. The implementation is partly code that is used for reading out data values or setting control values or configurations. The other part is a section that set-up the data model for the object. This section is setting values in a IPSO sensor or control struct.
 
 **For Sensors**
 An example of a temperature sensor could look like:
@@ -57,8 +57,5 @@ to add this LWM2M object into the LWM2M engine.
 ipso_sensor_add(&temp_sensor);
 ```
 
-The complete IPSO object example is available as examples/ipso-objects/example-ipso-objects.c
-This example includes several sensors and also a control object in the form of a LED controller.
-
-Read the LWM2M and IPSO object tutorial for instructions on how to test LWM2M. It is available here:
+Read the LWM2M and IPSO object tutorial for instructions on how to test LWM2M at:
 [LWM2M and IPSO Object Tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
