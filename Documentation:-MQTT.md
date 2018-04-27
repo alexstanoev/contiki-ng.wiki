@@ -5,6 +5,8 @@ Contiki-NG features a client implementation of [MQTT version 3.1][mqtt-3-1-spec]
 
 The MQTT engine is implemented in `os/net/app-layer/mqtt/mqtt.[ch]`. The implementation does not currently offer any configuration options.
 
+The MQTT client engine has been tested against the [Mosquitto MQTT broker][mosquitto], as well as against IBM's Quickstart / Watson IoT Platform.
+
 Visit [Tutorial: MQTT][tutorial:mqtt] for an example on how to use the MQTT client on your device.
 
 # Limitations
@@ -13,3 +15,4 @@ Visit [Tutorial: MQTT][tutorial:mqtt] for an example on how to use the MQTT clie
 
 [mqtt-3-1-spec]: http://public.dhe.ibm.com/software/dw/webservices/ws-mqtt/mqtt-v3r1.html
 [tutorial:mqtt]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-MQTT
+[mosquitto]: https://mosquitto.org/
