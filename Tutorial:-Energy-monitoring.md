@@ -45,7 +45,7 @@ PROCESS_THREAD(energest_example_process, ev, data)
 }
 ```
 
-The Energest modules is enabled by configuring `ENERGEST_CONF_ON` to 1. This is easiest done by adding a `project-conf.h` file to the product build with the following content.
+The Energest module is enabled by configuring `ENERGEST_CONF_ON` to 1. This is easiest done by adding a `project-conf.h` file to the product build with the following content.
 
 ```c
 #define ENERGEST_CONF_ON 1
@@ -53,7 +53,7 @@ The Energest modules is enabled by configuring `ENERGEST_CONF_ON` to 1. This is 
 
 ## Running the energest example
 
-To test the Energest module you can go to the `examples/libs/energest` directory and build the example. It is possible to build for the native platform but since the native platform do not sleep, it is more interesting to run on an embedded device such as the Zolertia Firefly.
+To test the Energest module you can go to the `examples/libs/energest` directory and build the example. It is possible to build for the native platform but since the native platform does not sleep, it is more interesting to run on an embedded device such as the Zolertia Firefly.
 
 ```bash
 $ cd examples/libs/energest
