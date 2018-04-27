@@ -79,7 +79,7 @@ $ sudo dpkg --install jlink_4.98.5_i386.deb
 
 ### Install a CoAP client (optional)
 
-Optionally and if you want to use CoAP examples, you can install the CoAP client distributed with [libcoap]:
+Optionally and if you want to use CoAP examples, you can install the CoAP client `coap-cli`:
 ```bash
 $ sudo apt-get install -y npm \
   && sudo apt-get clean \
