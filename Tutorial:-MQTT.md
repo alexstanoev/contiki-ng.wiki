@@ -101,16 +101,43 @@ Switch to the mosquitto broker console. The broker's debugging output will show 
 1524858419: Received PUBLISH from d:contiki-ng:mqtt-client:010203060708 (d0, q0, r0, m0, 'iot-2/evt/status/fmt/json', ... (97 bytes))
 1524858419: Sending PUBLISH to mosqsub/5439-IT000519.l (d0, q0, r0, m0, 'iot-2/evt/status/fmt/json', ... (97 bytes))
 ```
-# Run on embedded device
+# Run on an embedded device
 You can run the same example on various embedded platforms too, such as zoul- or CC26x0/CC13x0-based ones. The example will work off-the-shelf for those platforms.
 
 Firstly, you will need establish network communication between your 6LoWPAN mesh and the device that hosts your mosquitto MQTT broker. You will need a border router to achieve this, see the [corresponding guide][tutorial:rpl-br] if uncertain how to achieve this.
 
 Build the example for your device and program your device with the corresponding firmware. Once the device has connected to the mesh network, it will try to connect with an MQTT broker running at address `fd00::1`. If you have correctly set up your border router, your device should already have an interface with this address. Once the MQTT connection has been established, the device will start publishing periodically, in a fashion similar to what is shown above.
 
-# Use with IBM Watson IoT platform
+# Control your device using MQTT subscriptions
+The MQTT client will also subscribe to topic `iot-2/cmd/leds/fmt/json`.
+
+Using a terminal window, you can use `mosquitto_pub` to send a publish message to this topic in order to control your device.
+
+```
+mosquitto_pub -h localhost -m "1" -t iot-2/cmd/+/fmt/json
+```
+
+If your device has leds, the red one will blink! If you built the example with logging level set to debug, you will see something like this in the device's output:
+
+```
+[DBG : mqtt-client] Application received publish for topic 'iot-2/cmd/leds/fmt/json'. Payload size is 1 bytes.
+[DBG : mqtt-client] Pub Handler: topic='iot-2/cmd/leds/fmt/json' (len=23), chunk_len=1
+```
+
+# Use with the IBM Watson IoT platform
+The example is written such that it will also work with the Watson IoT platform. Firstly you will need to make sure your device can communicate with the IPv4 Internet. To achieve this, you will likely need to set up NAT64 [as per this guide][nat64].
+
+You will then need to configure the example such that it attempts to use the Watson functionality. Edit the example's `project-conf.h` and delete the definition of `MQTT_CLIENT_CONF_BROKER_IP_ADDR`.
+
+```
+/* If undefined, the demo will attempt to connect to IBM's quickstart */
+#define MQTT_CLIENT_CONF_BROKER_IP_ADDR "fd00::1"
+```
+
+By default, the example will attempt to use the quickstart service. In this mode of operation, the device will _not_ subscribe to any topic. It is possible to get the device to use the full version of the IoT platform, but at the time of writing this guide this can only be done by changing the example's source code. Note that you will need to configure your Organisation / Registered device on Watson such that TLS is optional. Note that your device's authentication token will be transported in cleartext!
 
 [mqtt-3-1]: http://public.dhe.ibm.com/software/dw/webservices/ws-mqtt/mqtt-v3r1.html
 [doc:mqtt]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-MQTT
 [tutorial:rpl-br]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router
 [mosquitto]: https://mosquitto.org/
+[nat64]: https://github.com/contiki-ng/contiki-ng/wiki/NAT64-for-Contiki%E2%80%90NG
