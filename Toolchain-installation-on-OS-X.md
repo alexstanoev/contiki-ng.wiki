@@ -65,6 +65,44 @@ $ brew install ant
 
 Note Cooja doesn't work with JDK 9 since it uses a deprecated API, `javax.xml.bind.DatatypeConverter`, by JDK 9.
 
+### Install a CoAP client (libcoap)
+Optionally and if you want to use CoAP examples, you can install the CoAP client distributed with [libcoap].
+
+Firstly you will need the following packages:
+
+* automake
+* autoconf
+* libtool
+* pkg-config
+
+They can be installed with homebrew:
+```
+brew install automake pkg-config libtool autoconf
+```
+
+Then clone libcoap, compile and build it:
+```
+git clone --recursive https://github.com/obgm/libcoap.git
+cd libcoap/
+./autogen.sh 
+./configure --disable-doxygen --disable-documentation --disable-shared
+make
+make install
+```
+This will install `coap-client` under `/usr/local/bin`
+
+```
+$ coap-client 
+coap-client v4.2.0alpha -- a small CoAP implementation
+(c) 2010-2015 Olaf Bergmann <bergmann@tzi.org>
+
+usage: coap-client [-A type...] [-t type] [-b [num,]size] [-B seconds] [-e text]
+		[-m method] [-N] [-o file] [-P addr[:port]] [-p port]
+		[-s duration] [-O num,text] [-T string] [-v num] [-a addr] [-U]
+
+		[-u user] [-k key] [-r] URI
+[...]
+```
 ## Clone Contiki-NG
 
 ```bash
@@ -76,3 +114,4 @@ $ git submodule update --init --recursive
 The latter results in submodules that use absolute paths to the top-level git, rather than relative paths, which are more flexible for a number of reasons.
 
 [doc:docker]: https://github.com/contiki-ng/contiki-ng/wiki/Docker
+[libcoap]: https://libcoap.net/
