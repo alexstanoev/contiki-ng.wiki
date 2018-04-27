@@ -2,10 +2,10 @@
 
 6TiSCH Operation Sublayer (6top), a logical link layer in the 6TiSCH
 architecture, provides the abstraction of an IP link over a TSCH MAC layer (IEEE
-802.15.4e). The functionality of 6top is to facilitate the dynamic cell
+802.15.4-2015). The functionality of 6top is to facilitate the dynamic cell
 negotiation with one-hop neighbors.
 
-This is a Contiki implementation of 6top, developed by:
+This is a Contiki-NG implementation of 6top, developed by:
 
 - Shalu R, CDAC, shalur@cdac.in, github user: [shalurajendran](https://github.com/shalurajendran)
 - Lijo Thomas, CDAC, lijo@cdac.in
@@ -62,11 +62,9 @@ found in `node-sixtop.c`, which is tested with `rpl-tsch-sixtop-cooja.csc`.
 In order to use 6top with your system, `sixtop` module must be built together in
 addition to `TSCH`.
 
-Enable TSCH, then set 1 to `TSCH_CONF_WITH_SIXTOP`, typically, in your
+[Enable TSCH](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH#using-tsch), then set `TSCH_CONF_WITH_SIXTOP` to 1, typically, in your
 `project-conf.h`:
-
 ```C
-#undef TSCH_CONF_WITH_SIXTOP
 #define TSCH_CONF_WITH_SIXTOP 1
 ```
 
