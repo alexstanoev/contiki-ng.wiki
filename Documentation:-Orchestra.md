@@ -10,8 +10,6 @@ to a low level. Orchestra is described and evaluated in
 # Requirements
 
 Orchestra requires a system running TSCH and RPL.
-For sender-based unicast slots (`ORCHESTRA_UNICAST_SENDER_BASED`), it requires
-RPL with downwards routing enabled (relies on DAO).
 
 # Getting Started
 
