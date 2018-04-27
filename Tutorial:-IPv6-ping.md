@@ -38,7 +38,7 @@ Pinging fe80::212:4b00:616:fc4
 
 You may wonder how the node found out one another's MAC address.
 By default `UIP_ND6_AUTOFILL_NBR_CACHE` is enabled (try the make `viewconf` command, [doc:configuration]), which lets the node derive the MAC address from the EUI-64 contained in the IPv6 address.
-Contiki-NG enables this feature by default, but one can also run IPv6 Neighbor Discovery instead by enabling `UIP_ND6_SEND_NS"`.
+Contiki-NG enables this feature by default, but one can also run IPv6 Neighbor Discovery instead by enabling `UIP_ND6_SEND_NS`.
 
 You can inspect a node's neighbor table at any time with the shell command `ip-nbr`:
 ```
