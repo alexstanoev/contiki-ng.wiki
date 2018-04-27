@@ -27,8 +27,9 @@ Hello, world
 ```
 
 # Running the example on a real device
+First, make sure the necessary toolchains are installed: For Linux see [doc:toolchain-installation-linux]. For Mac OS, see [doc:toolchain-installation-macos].
 
-To run the same project on an IoT device such as the Zolertia RE-Mote (make sure the necessary toolchains are installed, see [doc:toolchain-installation]), you can instead run the following shell command:
+To run the same project on an IoT device such as the Zolertia RE-Mote, you can run the following shell command:
 
 ```shell
 $ make TARGET=zoul BOARD=firefly hello-world.upload
@@ -46,7 +47,7 @@ You should get the following output:
 Hello, world
 ```
 
-This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again. See [doc:toolchain-installation]).
+This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again. See [doc:toolchain-installation-linux]).
 
 To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
 
@@ -61,7 +62,7 @@ To run this, or any other example, in Cooja, follow: [tutorial:cooja].
 
 # Tips
 
-Note that you can use `maketarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
+Note that you can use `savetarget` so save a given target and board, so you do no longer have to specify it every single time you call make (see doc:build-system):
 ```
 $ make TARGET=zoul BOARD=remote-revb savetarget
 ```
@@ -117,7 +118,8 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf.c
 ```
 
-[doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
+[doc:toolchain-installation-linux]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux
+[doc:toolchain-installation-macos]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:programming]: https://github.com/contiki-ng/contiki-ng/wiki/Introduction-to-Contiki%E2%80%90NG-programming
 [doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
