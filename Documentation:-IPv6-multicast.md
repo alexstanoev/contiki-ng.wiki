@@ -1,5 +1,3 @@
-Author: George Oikonomou
-
 What does it do
 ===============
 These files, alongside some core modifications, add support for IPv6 multicast
@@ -46,9 +44,9 @@ These are currently not implemented and are in the ToDo list. Contributions welc
 
 Where to Start
 ==============
-The best place in `examples/ipv6/multicast`
+The best place in `examples/ipv6/multicast`.
 
-There is a cooja example demonstrating basic functionality
+There is a cooja example demonstrating basic functionality.
 
 How to Use
 ==========
@@ -59,7 +57,7 @@ To turn on multicast support, add this line in your `project-` or `contiki-conf.
 
         #define UIP_MCAST6_CONF_ENGINE xyz
 
-  where xyz is a value from `uip-mcast6-engines.h`
+  where xyz is a value from `uip-mcast6-engines.h`.
 
 To disable:
 
