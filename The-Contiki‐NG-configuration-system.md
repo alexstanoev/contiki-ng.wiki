@@ -23,7 +23,7 @@ To select a NET layer, set the Make variable `MAKE_NET` with one of the followin
 * `MAKE_NET_IPV6` (default): The uIP low-power IPv6 stack, with 6LoWPAN and RPL. By default, RPL is enabled and more specifically the RPL-lite version. The next subsection details routing protocol configuration
 * `MAKE_NET_OTHER`: None of the above. Useful to specify a different, custom MAC.
 
-Regardless of the flag above, the `.h` file can specify their own implementation of the NET via the flag `NETSTACK_CONF_NET`. This enables alternative implementations of NullNet or IPv6. When `MAKE_NET_OTHER` is set, `NETSTACK_CONF_NET` is mandatory.
+Regardless of the flag above, the `.h` file can specify their own implementation of the NET via the flag `NETSTACK_CONF_NETWORK`. This enables alternative implementations of NullNet or IPv6. When `MAKE_NET_OTHER` is set, `NETSTACK_CONF_NETWORK` is mandatory.
 
 # Routing protocol
 In the IPv6 case, you can select one of the three routing configurations by setting `MAKE_ROUTING` as:
