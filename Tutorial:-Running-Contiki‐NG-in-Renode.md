@@ -59,10 +59,6 @@ requires the following command: `machine Start`.
 Likewise, to pause the emulation type `pause` or `p`, and to pause a
 single machine type `machine Pause`.
 
-To quit Renode type:
-
-    quit
-
-# More information
+To quit Renode type: `quit`.
 
 For more information, visit [the Renode documentation](http://renode.readthedocs.org).
