@@ -102,7 +102,7 @@ Node > [INFO: RPL       ] reset MRHOF
 Node > [INFO: RPL       ] initialized DAG with instance ID 0, DAG ID fd00::212:4b00:616:fcc, prexix fd00::/64, rank 65535
 ```
 
-The node has no fresh link estimate to the root yet, so it won't select any preferred parent. It will start "urgent probing" the candidate parent until getting a fresh link estimate.
+The node cannot estimate the quality of its link to the root yet, so it won't select any preferred parent. It will start "urgent probing" the candidate parent until it has calculated a fresh estimate of the link quality.
 ```
 Node > [WARN: RPL       ] just joined, no parent yet, setting timer for leaving
 Node > [INFO: RPL       ] refreshing lifetime
@@ -113,13 +113,13 @@ Node > [INFO: RPL       ] packet sent to 0012.4b00.0616.0fcc, status 0, tx 1, ne
 ...
 ```
 
-Finally, after a few probes, the node decides to select the root as parent:
+Finally, after a few probes, the node decides to select the root as its parent:
 ```
 Node > [INFO: RPL       ] parent switch: (NULL IP addr) -> fe80::212:4b00:616:fcc
 Node > [WARN: RPL       ] found parent: fe80::212:4b00:616:fcc, staying in DAG
 ```
 
-It sends a DAO to register itself to the root:
+It sends a DAO to register itself with the root:
 ```
 Node > [INFO: RPL       ] sending a DAO seqno 241, tx count 1, lifetime 30, prefix fd00::212:4b00:616:fc4 to fd00::212:4b00:616:fcc, parent fe80::212:4b00:616:fcc
 Node > [INFO: RPL       ] creating hop-by-hop option
