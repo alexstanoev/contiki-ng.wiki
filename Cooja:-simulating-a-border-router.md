@@ -1,6 +1,6 @@
 This tutorial will show you how to simulate a RPL border router in Cooja and connect to it to the outside world.
 
-First, create a simulation, as described in [tutorial:cooja-getting-started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja).
+First, create a simulation, as described in [tutorial:cooja-getting-started].
 Add a new mote type, using the border router example:
 ![Cooja](https://contiki-ng.github.io/images/Cooja-br-1.png)
 
@@ -38,4 +38,4 @@ Try this out by replacing the `border-router` node in Cooja with a `slip-radio` 
 Attach the "Serial Socket" to the `slip-radio` node.
 Then run the native border router on the host side, with `make TARGET=native connect-router-cooja`.
 
-[tutorial:cooja-getting-started] https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
+[tutorial:cooja-getting-started]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja
