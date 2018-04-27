@@ -30,9 +30,9 @@ The following features have been implemented:
 Note that this port supports only IPv6 network stack.
 
 The port is organized as follows:
-* nRF52832 CPU and BLE drivers are located in `cpu/nrf52832` folder
-* nRF52 Development Kit drivers are located in `platform/nrf52dk` folder
-* Platform examples are located in `examples/nrf52dk` folder 
+* nRF52832 CPU and BLE drivers are located in `arch/cpu/nrf52832` folder
+* nRF52 Development Kit drivers are located in `arch/platform/nrf52dk` folder
+* Platform examples are located in `examples/platform-specific/nrf52dk` folder 
 
 Prerequisites and Setup
 =======================
@@ -135,11 +135,8 @@ this.
 
 Examples
 ========
-Examples specific for nRF52 DK can be found in `examples/nrf52dk` folder. Please 
+Examples specific for nRF52 DK can be found in `examples/platform-specific/nrf52dk` folder. Please 
 refer to README.md in respective examples for detailed description.
-
-The DK has also been tested with the `examples/hello-world` and `examples/webserver-ipv6`
-generic examples. 
 
 Compilation Options
 ===================
@@ -227,15 +224,6 @@ You can then connect to the device terminal using `JLinkRTTClient`. Note that
 a JLlink gdb or commander must be connected to the target for the RTT to work.
 
 More details regarding RTT can be found at https://www.segger.com/jlink-rtt.html
-
-Docummentation
-==============
-This port provides doxygen source code docummentation. To build the 
-docummentation please run:
-
-    sudo apt-get install doxygen
-    cd <Contiki-NG_ROOT>\doc
-    make
 
 Support
 =======
