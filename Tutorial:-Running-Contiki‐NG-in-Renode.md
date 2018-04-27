@@ -10,8 +10,7 @@ This is a short description how to install Renode and run your Contiki-NG app in
 The installation process of the Renode framework depends on the operating
 system. Please use the packages available on [Renode's Github](https://github.com/renode/renode/releases/latest).
 
-The system requirements are described in the [Renode project
-README](https://github.com/renode/renode/blob/master/README.rst#installation).
+Please follow the installation instructions described in the [Renode project README](https://github.com/renode/renode/blob/master/README.rst#installation).
 
 # Using Renode
 
