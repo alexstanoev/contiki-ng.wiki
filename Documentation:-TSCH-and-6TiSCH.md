@@ -74,11 +74,14 @@ or dropped) are stored in another ringbuf for upper-layer processing.
 * `tsch-queue.[ch]`: TSCH  per-neighbor queue, neighbor state, and CSMA-CA.
 * `tsch-schedule.[ch]`: TSCH slotframe and link handling, and API for slotframe and link installation/removal.
 * `tsch-security.[ch]`: TSCH security, i.e. securing frames and ACKs from interrupt with ASN as part of the Nonce.
-Implements the 6TiSCH minimal configuration K1-K2 keys pair.
+Implements the 6TiSCH minimal configuration K1-K2 keys pair (needs updating to latest minimal security draft).
 * `tsch-rpl.[ch]`: used for TSCH+RPL networks, to align TSCH and RPL states (preferred parent -> time source,
 rank -> join priority) as defined in the 6TiSCH minimal configuration.
 * `tsch-log.[ch]`: logging system for TSCH, including delayed messages for logging from slot operation interrupt.
 * `tsch-adaptive-timesync.c`: used to learn the relative drift to the node's time source and automatically compensate for it.
+* `tsch-const.h`: the constants required by TSCH.
+* `tsch-types.h`: the data types defined by TSCH.
+* `tsch-conf.h`: general configuration file for TSCH.
 
 Orchestra is implemented in:
 * `apps/orchestra`: see `apps/orchestra/README.md` for more information.
@@ -102,7 +105,6 @@ To configure TSCH further, see the macros in `.h` files under `os/net/mac/tsch/`
 To include TSCH standard-compliant security, set the following:
 ```
 /* Enable security */
-#undef LLSEC802154_CONF_ENABLED
 #define LLSEC802154_CONF_ENABLED 1
 ```
 
