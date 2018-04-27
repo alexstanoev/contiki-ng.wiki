@@ -7,7 +7,7 @@ The MQTT engine is implemented in `os/net/app-layer/mqtt/mqtt.[ch]`. The impleme
 
 The MQTT client engine has been tested against the [Mosquitto MQTT broker][mosquitto], as well as against IBM's Quickstart / Watson IoT Platform.
 
-Visit [Tutorial: MQTT][tutorial:mqtt] for an example on how to use the MQTT client on your device.
+Visit [tutorial:mqtt] for an example on how to use the MQTT client on your device.
 
 # Limitations
 * The implementation does not support MQTT QoS 2.
