@@ -82,7 +82,7 @@ MQTT Client Process
 
 The mqtt-client will connect to the MQTT broker and will start publishing periodically.
 
-Switch to the terminal where your subscriber is running. After a little while (expect 8-40s), messages will start appearing.
+Switch to the terminal where your subscriber is running. After a little while (expect 8-40s), messages will start appearing (and repeat at a 30s interval).
 ```
 {"d":{"Platform":"native","Seq #":1,"Uptime (sec)":2004730,"Def Route":"fd00::1","RSSI (dBm)":0}}
 {"d":{"Platform":"native","Seq #":2,"Uptime (sec)":2004760,"Def Route":"fd00::1","RSSI (dBm)":0}}
