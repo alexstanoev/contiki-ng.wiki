@@ -101,7 +101,7 @@ The JN516x can be programmed via the serial boot loader on the chip.
 ## Using the Port
 
 The following examples are intended to work off-the-shelf:
-* Platform-specific examples under `examples/jn516x`
+* Platform-specific examples under `examples/platform-specific/jn516x`
 * All platform-independent Contiki-NG application examples
 
 ### Building an example
