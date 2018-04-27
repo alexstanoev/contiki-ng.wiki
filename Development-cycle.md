@@ -17,7 +17,7 @@ The release is tagged on `master`, e.g. tag `release/v4.1`, the release branch d
 
 In case a *hot fix* (i.e. one that avoids a critical fault) is needed between releases, it will be submitted directly to `master` (either from a user-hosted branch or a dedicated `hotfix-xyz` branch in the main repo).
 When the hot fix is ready, it is merged into `master` (in turned merged back to `develop`), and a new minor version is released.
-Changelogs are keps at [doc:releases].
+Changelogs are kept at [doc:releases].
 
 # Branches and tags at a glance
 
