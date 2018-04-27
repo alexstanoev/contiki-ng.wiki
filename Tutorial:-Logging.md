@@ -34,7 +34,7 @@ This particular example shows the journey of an outgoing RPL DIS packet, down th
 
 You will see in [tutorial:shell] that it is also possible to change the log level on-the-fly using the shell.
 
-[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-configuration-system
-[doc:logging]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-logging-system
+[doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system
+[doc:logging]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-logging-system
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell
