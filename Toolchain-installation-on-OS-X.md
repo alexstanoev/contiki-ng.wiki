@@ -15,10 +15,10 @@ This guide makes extensive usage of [homebrew](https://brew.sh/). If you don't a
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (to build the API documentation).
+Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (to build the API documentation), mosquitto (to test Contiki-NG's MQTT functionality).
 
 ```bash
-brew install git srecord doxygen uncrustify tuntap ant
+brew install git srecord doxygen uncrustify tuntap ant mosquitto
 ```
 ### Install some python packages
 Those are used/needed by some of the Contiki-NG python scripts.
