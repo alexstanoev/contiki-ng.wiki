@@ -1,6 +1,6 @@
 This tutorial will show you how to simulate a RPL border router in Cooja and connect to it to the outside world.
 
-First, create a simulation, as described in [tutorial:cooja-getting-started].
+First, create a simulation, as described in [tutorial:cooja-getting-started](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Running-Contiki%E2%80%90NG-in-Cooja).
 Add a new mote type, using the border router example:
 ![Cooja](https://contiki-ng.github.io/images/Cooja-br-1.png)
 
