@@ -39,5 +39,14 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 - `COAP_MAX_CHUNK_SIZE` is used instead of the old `REST_MAX_CHUNK_SIZE` as this is now a pure CoAP implementation 
 and not a generic REST server/client framework.
 
+## Usage
+
+Check out:
+* A CoAP tutorial: [tutorial:coap]
+* A [LWM2M][doc:lwm2m] (which builds on top of CoAP) tutorial: [tutorial:lwm2m]
+
+[tutorial:coap]:https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP
+[tutorial:lwm2m]:https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects
+[doc:lwm2m]:https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-LWM2M
 [RFC 7252]: https://tools.ietf.org/html/rfc7252
 [RFC 7959]: https://tools.ietf.org/html/rfc72959
