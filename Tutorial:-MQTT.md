@@ -25,6 +25,7 @@ Open a new terminal window and run:
 $ mosquitto_sub -h localhost -t "#"
 ```
 
+This will subscribe to all topics.
 On the terminal window where you ran the MQTT broker. You should see information about the incoming subscription:
 ```
 1524857760: New connection from ::1 on port 1883.
