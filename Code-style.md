@@ -36,7 +36,7 @@ This script will only accept a single file as its argument.
 `./tools/code-style/uncrustify-fix-style.sh <path-to-file>`
 
 * `uncrustify-fix-style.sh` will accept a space-delimited list of files as its argument. Thus, you can auto-format an entire directory by running something like this:
-``./tools/code-style/uncrustify-fix-style.sh `find cpu/cc2538 -type f -name "*.[ch]"` ``
+``./tools/code-style/uncrustify-fix-style.sh `find arch/cpu/cc2538 -type f -name "*.[ch]"` ``
 
 This is _not_ a silver bullet and developer intervention is still required. Below are some examples of code which will get misformatted by uncrustify:
 * Math symbol following a cast to a typedef
