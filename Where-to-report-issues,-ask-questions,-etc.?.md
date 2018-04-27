@@ -2,9 +2,7 @@ We have two forums for issues and questions: Gitter and Github, each with a diff
 
 # Gitter
 
-For informal, chat-like discussion, use the [Contiki-NG Gitter](https://gitter.im/contiki-ng).
-Suitable for any topic.
-You'll be able to engage in live interactions, and might get your problem solved real quick!
+For informal, chat-like discussion, use the [Contiki-NG Gitter](https://gitter.im/contiki-ng). You'll be able to engage in live interactions, and might get your problem solved real quick! We suggest using the `Developers` room for technical discussions and the `Contiki-NG` room for more generic discussions about anything else related to Contiki-NG.
 
 # Github issues
 
