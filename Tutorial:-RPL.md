@@ -1,6 +1,10 @@
-We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will look at how the RPL protocol ([doc:rpl]). To start with, we will build a stand-alone network, that is, with no connectivity to outside networks. In a stand-alone network, you do not need a border router -- only node acting as root. The next tutorial ([tutorial:rpl-border-router]) will show you how add Internet connectivity with via a border router.
+We continue here from the IPv6 ping example ([tutorial:ipv6-ping]). We will now look at the basics of the RPL (pronounced 'ripple') routing protocol ([doc:rpl]).
 
-In Contiki-NG, RPL is enabled by default, with the RPL-lite implementation. Compile the example, and flash two or more nodes. Select one node that will act as DAG root, i.e., initiate the construction of a RPL network. Log in to this node.
+To start with, we will build a stand-alone network with no connectivity to outside networks. The next tutorial ([tutorial:rpl-border-router]) will show you how add Internet connectivity with a border router.
+
+RPL fundamentally perceives our mesh network as a tree topology, called a DAG (Directed Acyclic Graph) or DODAG (Destination-Oriented DAG). The network is instantiated (constructed) by the tree's root (DAG or DODAG root).
+
+In Contiki-NG, RPL is enabled by default, with the RPL-lite implementation. Compile the example, and flash two or more nodes. Select one node that will act as the DAG root for our network, i.e., initiate the construction of a RPL network. Log in to this node.
 
 Using the shell, set the node as DAG root with `rpl-set-root`:
 ```
@@ -8,7 +12,9 @@ Using the shell, set the node as DAG root with `rpl-set-root`:
 Setting as DAG root with prefix fd00::/64
 ```
 
-This stars a root with the default prefix (`fd00::/64`). A different prefix can be provided as parameter. The root will start advertising the DAG via DIOs. Other nodes willing to join send periodic DIS, which will force neighbors to reset their Trickle timer (and send more DIOs).
+This starts a root with the default prefix (`fd00::/64`). A different prefix can be provided as parameter. The root will start advertising the network via RPL DIO (DODAG Information Object) messages. Devices that receive a DIO message will join the RPL network.
+
+Nodes can also search for available networks by sending periodic DIS (DODAG Information Solicitation) messages. Reception of a DIS message by a nearby device that has already joined a network will result in that device sending a DIO to advertise the presence of this network.
 
 Try `rpl-status` to inspect a node's internal RPL state. At the root:
 ```
@@ -69,7 +75,7 @@ Pinging fd00::212:4b00:616:fcc
 Received ping reply from fd00::212:4b00:616:fcc, len 4, ttl 64, delay 7 ms
 ```
 
-You can manually reset the Trickle timer and neighbor entries with a RPL local repair, using the shell command `rpl-local-repair`.
+You can manually reset neighbor entries with a RPL local repair, using the shell command `rpl-local-repair`.
 Or you can even re-initiate the DAG construction from scratch with a RPL global repair, using `rpl-global-repair`.
 
 ## Deep dive
