@@ -86,7 +86,7 @@ $ sudo apt-get install -y npm \
   && sudo npm install coap-cli -g \
   && sudo ln -s /usr/bin/nodejs /usr/bin/node
 ```
-### Install a Mosquitto (optional)
+### Install the Mosquitto MQTT broker and accompanying clients (optional)
 
 Install Mosquitto, if you need MQTT:
 ```bash
