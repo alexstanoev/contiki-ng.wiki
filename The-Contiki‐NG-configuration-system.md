@@ -11,7 +11,8 @@ Note: whenever adding or modifying a module, networking stack, or editing the Ma
 To select a MAC layer, set the Make variable `MAKE_MAC` with one of the following values:
 * `MAKE_MAC_NULLMAC`: A MAC layer that does nothing. No packet transmission nor reception.
 * `MAKE_MAC_CSMA` (default): The IEEE 802.15.4 non-beacon-enabled mode, which uses CSMA on always-on radios.
-* `MAKE_MAC_TSCH` (default): The IEEE 802.15.4 TSCH (TimeSlotted Channel Hopping) mode. This is a globally-synchronized, scheduled, frequency-hopping MAC (see [doc:6tisch])
+* `MAKE_MAC_TSCH`: The IEEE 802.15.4 TSCH (TimeSlotted Channel Hopping) mode. This is a globally-synchronized, scheduled, frequency-hopping MAC (see [doc:6tisch])
+* `MAKE_MAC_BLE`: An experimental MAC layer for devices with a BLE radio. Can be used to enable IPv6 over BLE. Currently only available for CC2650 devices. See the respective example under `examples/platform-specific/cc26xx/ble-ipv6/`
 * `MAKE_MAC_OTHER`: None of the above. Useful to specify a different, custom MAC.
 
 Regardless of the flag above, the `.h` file can specify their own implementation of the MAC via the flag `NETSTACK_CONF_MAC`. This enables alternative implementations of NullMAC, CSMA or TSCH. When `MAKE_MAC_OTHER` is set, `NETSTACK_CONF_MAC` is mandatory.
