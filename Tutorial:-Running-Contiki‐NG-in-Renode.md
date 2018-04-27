@@ -34,8 +34,7 @@ To load the demo mentioned in the previous section run:
 
     i @/path/to/contiki-ng/examples/rpl-udp/rpl-udp.resc
 
-This will load the default rpl-udp Contiki-NG demo binaries, provided they
-have been built.
+This will load the default `rpl-udp` Contiki-NG demo binaries, provided they have been built.
 In Renode, the "@" sign represents a path to a file.
 To change one of the binaries edit the line in the script file where the binary is set:
 
@@ -51,6 +50,8 @@ This goes before the line that includes the script for the particular machine
 Please keep in mind that changing the `$bin` variable will affect all
 subsequent machines. However, you can change it many times in one
 script.
+
+# Basic usage
 
 To start the emulation, run `start` or `s`. Starting a single node
 requires the following command: `machine Start`.
