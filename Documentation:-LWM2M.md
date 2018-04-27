@@ -17,7 +17,6 @@ The illustration show the LWM2M data object to the right and the implementation 
 ### Creating an IPSO Object
 Using the LWM2M engine and the IPSO object support it is fairly easy to create a new IPSO Object. The implementation is partly code that is used for reading out data values or setting control values or configurations. The other part is a section that set-up the data model for the object. This section is setting values in a IPSO sensor or control struct.
 
-**For Sensors**
 An example of a temperature sensor could look like:
 
 ```c
