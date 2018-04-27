@@ -4,14 +4,14 @@ As all Continuous Integration tests in Travis are run in a Docker container, it 
 
 # Setup
 
-To get started, install Docker. On Ubuntu for instance (see [install-docker-ce] for details):
+To get started, install Docker. On Ubuntu for instance (you'll need set up the repository; see [install-docker-ce] for details):
 ```bash
 $ sudo apt-get install docker-ce
 ```
 
 Then, download the Contiki-NG image:
 ```bash
-$ docker pull simonduq/contiki-ng
+$ sudo docker pull simonduq/contiki-ng
 ```
 
 This will automatically download `simonduq/contiki-ng:latest`, which is the image used in Travis and which we recommend for development.
@@ -19,14 +19,15 @@ The image is meant for use with Contiki-NG as a bind mount, which means you make
 This way, you can work on the codebase using host tools / editors, and build/run commands on the same codebase from the container.
 If you do not have it already, you need to check out Contiki-NG:
 ```bash
-$ git clone git@github.com:contiki-ng/contiki-ng.git
+$ git clone https://github.com/contiki-ng/contiki-ng.git
+$ cd contiki-ng
 $ git submodule update --init --recursive
 ```
 
 Then, it is a good idea to create an alias that will help start docker with all required options.
 On Linux, you can add the following to `~/.profile`:
 ```bash
-alias contiker="docker run --privileged --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
+alias contiker="sudo docker run --privileged --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti simonduq/contiki-ng"
 ```
 
 Make sure `CNG_PATH` is defined as an absolute path to where your local copy of Contiki-NG is, to enable the bind mount.
@@ -75,14 +76,14 @@ To run a CI test:
 $ contiker bash -c "make -C tests/14-rpl-lite 01-rpl-up-route.testlog"
 ```
 
-If you need multiple terminal sessions within a given container, e.g. to run a tunslip6 on one and other commands on an other one, you can simply install and use `tmux` or `screen` in the container using `apt-get`. 
+If you need multiple terminal sessions within a given container, e.g. to run a tunslip6 on one and other commands on another one, you can simply install and use `tmux` or `screen` in the container using `apt-get`. 
 The user has `sudo` rights with no password (obviously sandboxed in the container).
 
 # Standalone image
 
 In addition to the default image, we provide a tag `standalone` which is intended for use without a bind mount, but rather contains its own Contiki-NG copy. A downside is that it becomes then impossible to edit the codebase directly from the host. To download this image, use:
 ```bash
-$ docker pull simonduq/contiki-ng:standalone
+$ sudo docker pull simonduq/contiki-ng:standalone
 ```
 
 # On Windows
@@ -101,6 +102,6 @@ home/user/contiki-ng -e DISPLAY=$DISPLAY -v /d/.X11-unix:/tmp/.X11-unix -v //dev
 `source=/d/contiki-ng` is your D:\contiki-ng directory on Windows contains contiki-ng repository.
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
-[install-docker-ce]: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+[install-docker-ce]: https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce
 [install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
 [download-vcxsrv]:https://sourceforge.net/projects/vcxsrv/
