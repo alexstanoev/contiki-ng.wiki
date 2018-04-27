@@ -66,7 +66,7 @@ The following features are planned:
 
 ## Requirements
 
-To start using JN516x with Contiki, the following are required:
+To start using JN516x with Contiki-NG, the following are required:
  * The toolchain and Software Development Kit to compile Contiki-NG for JN516x
  * Drivers so that your OS can communicate with your hardware
  * Software to upload images to the JN516x
@@ -182,10 +182,10 @@ The JN516X Contiki-NG platform also supports rtimers at two different speeds: 16
 
 To enable the low-frequency timer option, set `RTIMER_USE_32KHZ=1`. An external crystal oscillator is required to achieve reasonable accuracy in this case. This oscilator is present on most platforms, and is enabled automatically if either 32kHz timers or sleeping are enabled.
 
-### Node IEEE/RIME/IPv6 Addresses
+### Node IEEE and IPv6 Addresses
 
 Nodes will autoconfigure their IPv6 address based on their 64-bit IEEE/MAC address. The 64-bit MAC address is read directly from JN516x System on Chip.
-The 16-bit RIME address and the Node ID are set from the last 16-bits of the 64-bit MAC address.
+The Node ID is set from the last 16-bits of the 64-bit MAC address.
 
 ## Additional documentation
 
