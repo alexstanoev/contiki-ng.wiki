@@ -77,28 +77,21 @@ Many platforms such as Zolertia Zoul can be programmed via builtin USB but for p
 $ sudo dpkg --install jlink_4.98.5_i386.deb
 ```
 
-### Install the Copper CoAP user agent for Firefox (optional)
+### Install a CoAP client (optional)
 
-You can access CoAP-based IoT devices by browsing to resource URI's in Firefox, with the help of the **Copper** add-on. NOTE: Copper is compatible with Firefox versions up to 55, but stops functioning once you upgrade to 56 or above. See [the reason](https://github.com/mkovatsc/Copper/issues/29).
-
-The steps below allow you to downgrade Firefox to version 55 and then install Copper in Ubuntu 16.04.
-
-- Search for deb package of Firefox 55
-
-https://www.google.com/search?q=firefox+55.0+16.04+deb
-
-- Remove existing Firefox, download, install version 55 and freeze it from auto upgrade.
-
+Optionally and if you want to use CoAP examples, you can install the CoAP client distributed with [libcoap]:
 ```bash
-$ sudo apt-get remove firefox
-$ cd /tmp
-$ wget https://launchpad.net/~ubuntu-mozilla-security/+archive/ubuntu/ppa/+build/13256035/+files/firefox_55.0.2+build1-0ubuntu0.16.04.1_i386.deb
-$ sudo dpkg -i firefox_55.0.2+build1-0ubuntu0.16.04.1_i368.deb
-$ sudo apt-mark hold firefox
+$ sudo apt-get install -y npm \
+  && sudo apt-get clean \
+  && sudo npm install coap-cli -g \
+  && sudo ln -s /usr/bin/nodejs /usr/bin/node
 ```
+### Install a Mosquitto (optional)
 
-- Start Firefox and install the [Copper add-on](https://addons.mozilla.org/en-US/firefox/addon/copper-270430/). 
-
+Install Mosquitto, if you need MQTT:
+```bash
+$ sudo apt-get install -y mosquitto mosquitto-clients
+```
 
 ## User access to USB
 To be able to access the USB without using sudo, the user should be part of the groups `plugdev` and `dialout`.
