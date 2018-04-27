@@ -129,8 +129,8 @@ If you need to save RAM, you might consider reducing:
 * `SICSLOWPAN_CONF_FRAG`: Enables/disables 6LoWPAN fragmentation. Disable this if all your traffic fits a single link-layer packet. Note that this will also save some significant ROM.
 
 If you need to save ROM, you can consider the following:
-* `UIP_CONF_TCP`: Enables/disables TCP. Make sure this is disable when TCP is unused.
-* `UIP_CONF_UDP`: Enables/disables UDP. Make sure this is disable when UDP is unused.
+* `UIP_CONF_TCP`: Enables/disables TCP. Make sure this is disabled when TCP is unused.
+* `UIP_CONF_UDP`: Enables/disables UDP. Make sure this is disabled when UDP is unused.
 * `SICSLOWPAN_CONF_FRAG`: As mentioned above. Disable if no fragmentation is needed.
 * `LOG_CONF_LEVEL_*`: Logs consume a large amount of ROM. Reduce log levels to save some more.
 
