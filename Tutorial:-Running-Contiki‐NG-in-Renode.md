@@ -12,7 +12,7 @@ system.
 Please follow the installation instructions described in the [Renode project README](https://github.com/renode/renode/blob/master/README.rst#installation).
 Use the packages available on [Renode's Github](https://github.com/renode/renode/releases/latest).
 
-# Using Renode
+# Starting Renode
 
 ## Running from the Contiki-NG tree
 
@@ -51,7 +51,7 @@ Please keep in mind that changing the `$bin` variable will affect all
 subsequent machines. However, you can change it many times in one
 script.
 
-# Basic usage
+# Usage
 
 To start the emulation, run `start` or `s`. Starting a single node
 requires the following command: `machine Start`.
