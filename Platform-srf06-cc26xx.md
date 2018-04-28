@@ -132,7 +132,7 @@ This is always possible and you have two options in terms of what software to us
 * TI's [UniFlash](http://www.ti.com/tool/UNIFLASH). Linux, OS X and Windows. Use the `.bin`. It may also be possible to use the `.elf` or `.hex`, but at the time of writing this page this is not tested.
 
 ## Using the ROM bootloader
-Under some circumstances, the device can also be programmed through its ROM bootloader, using the `cc2538-bsl` script under tools.
+Under some circumstances, the device can also be programmed through its ROM bootloader, using the `cc2538-bsl` script under tools. This is commonly done using the `.upload` make target (e.g. `make cc26xx-demo.upload`), which automatically invokes `cc2538-bsl` with the correct arguments.
 
 ### Device enumeration over USB in Linux/OS X
 Firstly, you need to make sure your device enumerates properly. If you are using a SmartRF06 Eval Board, make sure the "Enable UART" jumper is set.
@@ -159,9 +159,9 @@ On Linux and OS X, you can program your device via the chip's serial ROM boot lo
 * The board supports the bootloader. This is the case for SmartRF06EB with CC26x0/CC13x0 EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
 * The ROM bootloader is unlocked.
 
-> **You will _not_ be able to use the ROM bootloader with a new out-of-the-box device programmed with factory firmware**
+> **You will _not_ be able to use the ROM bootloader with a new out-of-the-box device programmed with factory firmware.**
 
-For newly-bought hardware, you need to use the JTAG to first erase the device using either SmartRF Flash Programmer or UniFlash (see [the previous subsection](#Over-JTAG)).
+For newly-bought hardware, you need to use the JTAG to first erase the device using either SmartRF Flash Programmer or UniFlash (see [the previous subsection](#over-jtag)).
 
 After reset, the device will either execute the firmware on its flash, or will enter bootloader mode so it can be programmed. This is dictated by the following logic:
 
@@ -170,12 +170,23 @@ After reset, the device will either execute the firmware on its flash, or will e
   * If the firmware is configured to lock the bootloader (which is the case e.g. for factory images), the device will execute the firmware and will _not_ enter ROM bootloader mode
   * If the firmware is configured to unlock the bootloader, and if a specific (configurable) DIO pin is high/low (also configurable), the device will enter bootloader mode and can be programmed using the ROM bootloader
 
-To enable/unlock the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. The correct DIO and high/low state required to enter bootloader mode will be automatically configured for you, depending on your device. 
+To enable/unlock the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. The correct DIO and high/low state required to enter bootloader mode will be automatically configured for you, depending on your device.
 
-You will then need to manually enter the boot loader and use the `.upload` make target (e.g. `make cc26xx-demo.upload` for the `cc26xx-demo`). On the SmartRF06, you enter the boot loader by resetting the EM (EM RESET button) while holding the `select` button. For the LaunchPad, you enter the bootloader by resetting the chip while holding `BTN_1`. It is possible to change the pin and its corresponding level (High/Low) that will trigger bootloader mode by changing `SET_CCFG_BL_CONFIG_BL_LEVEL` and `SET_CCFG_BL_CONFIG_BL_PIN_NUMBER` in `board.h`.
+With the above in mind, force your device into bootloader mode by keeping the correct user button pressed, and then pressing and releasing the reset button. On the SmartRF06, you enter the boot loader by resetting the EM (EM RESET button) while holding the `select` button. For the LaunchPad, you enter the bootloader by resetting the chip while holding `BTN_1`. It is possible to change the pin and its corresponding level (High/Low) that will trigger bootloader mode by changing `SET_CCFG_BL_CONFIG_BL_LEVEL` and `SET_CCFG_BL_CONFIG_BL_PIN_NUMBER` in `board.h`.
 
-The serial uploader script will automatically pick the first available serial port. If this is not the port where your node is connected, you can force the script to use a specific port by defining the `PORT` argument eg. `make cc26xx-demo.upload PORT=/dev/tty.usbmodemL1000191`.
+Remember that the device will always enter bootloader mode if you erase its flash contents. 
 
+If your device has correctly entered bootloader mode, you can now program it using the `.upload` target:
+
+```
+make cc26xx-demo.upload
+```
+
+The serial uploader script will automatically pick the first available serial port. If this is not the port where your node is connected, you can force the script to use a specific port by defining the `PORT` argument eg:
+
+```
+make PORT=/dev/tty.usbmodemL1000191 cc26xx-demo.upload
+```
 If you get the error below, the most probable cause is that you have specified the wrong `PORT`, or the device has not entered bootloader mode:
 
 ```
@@ -188,30 +199,40 @@ Some common causes why the device has not entered bootloader mode:
 
 * The device's flash contains an image that was built with `ROM_BOOTLOADER_ENABLE` defined as 0. In this case, you will need to use SmartRF Flash Programmer of UniFlash to erase flash.
 * You programmed the device with firmware meant for a different device (e.g. you programmed a launchpad with an image built for a sensortag). In this case, you will also need to use SmartRF Flash Programmer of UniFlash to erase flash.
-* You reset the device without keeping the correct button pressed.
+* You reset the device without keeping the correct button pressed. Simply try again.
 
 For more information on the serial bootloader, see its README under the `tools/cc2538-bsl` directory.
 
-CC13x0/CC26x0 Border Router over UART
-=====================================
+# Building deployment / production images
+For deployment/production images, it is _strongly_ recommended to:
+
+* Disable the ROM bootloader by defining `ROM_BOOTLOADER_ENABLE` as 0. In doing so, it is impossible to enter bootloader mode unless one first erases the device's flash
+* Disable the JTAG debugging, by defining `CCXXWARE_CONF_JTAG_INTERFACE_ENABLE` as 0. In doing so, the only JTAG operation available will be a device forced mass erase (using SmartRF Flash Programmer or UniFlash).
+
+Both macros have default values set in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. You can change this file, or you can override the defaults in `contiki-conf.h` or `project-conf.h`.
+
+If you do not follow these guidelines, an individual with physical access to your device may be able to read out its flash contents. This could give them access to your IP and it could also lead to a compromise of e.g. keys used for encryption.
+
+# CC13x0/CC26x0 Border Router over UART
+
 The platform code can be used as a border router (SLIP over UART) by using the example under `examples/rpl-border-router`. The example is expected to work off-the-shelf, without any modifications required.
 
-CC13x0/CC26x0 slip-radio with 6lbr
-==================================
+# CC13x0/CC26x0 slip-radio with 6lbr
+
 The platform can also operate as a slip-radio over UART, to be used with [6lbr].
 
 Similar to the border router, the example is expected to work off-the-shelf, without any modifications required.
 
-Filename conflicts between Contiki and CC26xxware
-=================================================
+# Filename conflicts between Contiki and CC26xxware
+
 There is a file called `timer.c` both in Contiki-NG as well as in CC26xxware. The
 way things are configured now, we don't use the latter. However, if you need to
 start using it at some point, you will need to rename it:
 
 From `cpu/cc26xx/lib/cc26xxware/driverlib/timer.c` to `driverlib-timer.c`
 
-Sensortag UART usage (with or without the Debugger Devpack)
-===========================================================
+# Sensortag UART usage (with or without the Debugger Devpack)
+
 There are two ways to get debugging (printf etc) output from the Sensortag.
 
 * Purchase a Debugger Devpack and set `BOARD_CONF_DEBUGGER_DEVPACK` to 1 in
@@ -225,8 +246,8 @@ the jumper configuration on P408 as discussed in
 [this thread](https://e2e.ti.com/support/wireless_connectivity/f/158/p/411992/1483824#1483824)
 on E2E. For this to work, you need to set `BOARD_CONF_DEBUGGER_DEVPACK` to 0.
 
-IEEE vs Sub-GHz operation
-=========================
+# IEEE vs Sub-GHz operation
+
 The platform supports both modes of operation, provided the chip also has the
 respective capability. If you specify nothing, the platform will default to
 Sub-GHz mode for CC13x0 devices, IEEE mode otherwise. To force IEEE mode, you
@@ -234,8 +255,8 @@ need to add this line to your `project-conf.h`.
 
     #define CC13XX_CONF_PROP_MODE 0
 
-Low Power Operation
-===================
+# Low Power Operation
+
 The platform takes advantage of the CC26x0's power saving features. In a
 nutshell, here is how things work:
 
