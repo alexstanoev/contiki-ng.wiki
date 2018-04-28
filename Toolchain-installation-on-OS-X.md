@@ -19,6 +19,8 @@ Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (
 
 ```bash
 $ brew install git srecord doxygen uncrustify tuntap ant mosquitto wget
+$ brew tap caskroom/cask
+$ brew cask install tuntap
 ```
 ### Install some python packages
 Those are used/needed by some of the Contiki-NG python scripts.
