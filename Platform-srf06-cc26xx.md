@@ -1,10 +1,10 @@
-Getting Started with Contiki for TI CC26xx
+Getting Started with Contiki for TI CC13x0/CC26x0
 ==========================================
 
-This guide's aim is to help you start using Contiki for TI's CC26xx. The
+This guide's aim is to help you start using Contiki for TI's CC13x0/CC26x0. The
 platform supports multiple boards:
 
-* SmartRF 06 Evaluation Board with a CC26xx or CC13xx Evaluation Module
+* SmartRF 06 Evaluation Board with a CC26x0 or CC13x0 Evaluation Module
   (relevant files and drivers are under `srf06/`)
 * CC2650 SensorTag 2.0 (relevant drivers under `sensortag/cc2650`)
 * CC1350 SensorTag 2.0 (relevant drivers under `sensortag/cc1350`)
@@ -16,9 +16,9 @@ The CPU code, common for both platforms, can be found under `$(CONTIKI)/cpu/cc26
 The port was developed and tested with CC2650s, but the intention is for it to
 work with the CC2630 as well. Thus, bug reports are welcome for both chips.
 Bear in mind that the CC2630 does not have BLE capability. Similar rules apply
-in terms of CC13xx chips.
+in terms of CC13x0 chips.
 
-This port is only meant to work with 7x7mm chips
+This port is only meant to work with 7x7mm chips. Contributions to add support for other chip types is always welcome.
 
 This guide assumes that you have basic understanding of how to use the command
 line and perform basic admin tasks on UNIX family OSs.
@@ -28,9 +28,8 @@ Port Features
 The platform has the following key features:
 
 * Deep Sleep support with RAM retention for ultra-low energy consumption.
-* Support for CC26xx RF in IEEE as well as BLE mode (BLE support is very basic
-  since Contiki does not provide a BLE stack).
-* Support for CC13xx prop mode: IEEE 802.15.4g-compliant sub GHz operation
+* Support for CC26x0 RF in IEEE as well as BLE mode (BLE/IPv6 support with BLEach is experimental).
+* Support for CC13x0 prop mode: IEEE 802.15.4g-compliant sub GHz operation.
 
 In terms of hardware support, the following drivers have been implemented:
 
@@ -97,21 +96,21 @@ More details about those three examples can be found in their respective READMEs
 
 Build your First Example
 ------------------------
-It is recommended to start with the `cc26xx-demo` example under `examples/cc26xx/`. This is a very simple example which will help you get familiar with the hardware and the environment. This example can be used for the Sensortag and SmartRF06 EB.
+It is recommended to start with the `cc26xx-demo` example under `examples/platform-specific/cc26xx/`. This is a very simple example which will help you get familiar with the hardware and the environment.
 
-Strictly speaking, to build it you need to run `make TARGET=srf06-cc26xx BOARD=srf06/cc26xx`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. The `BOARD=` environment variable defaults to `srf06/cc26xx` (which is the SmartRF06 EB + CC26XXEM). Thus, for examples under the `cc26xx` directory, and when using the SmartRF06 EB, you can simply run `make`.
+Strictly speaking, to build it you need to run `make TARGET=srf06-cc26xx BOARD=srf06/cc26xx`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. The `BOARD=` environment variable defaults to `srf06/cc26xx` (which is the SmartRF06 EB + CC26X0EM). Thus, for examples under the `cc26xx` directory, and when using the SmartRF06 EB, you can simply run `make`.
 
 Other options for the `BOARD` make variable are:
 
-* Srf06+CC26xxEM: Set `BOARD=srf06/cc26xx`
-* Srf06+CC13xxEM: Set `BOARD=srf06/cc13xx`
+* Srf06+CC26x0EM: Set `BOARD=srf06/cc26xx`
+* Srf06+CC13x0EM: Set `BOARD=srf06/cc13xx`
 * CC2650 tag: Set `BOARD=sensortag/cc2650`
 * CC1350 tag: Set `BOARD=sensortag/cc1350`
 * CC2650 Launchpad: Set `BOARD=launchpad/cc2650`
 * CC1310 Launchpad: Set `BOARD=launchpad/cc1310`
 * CC1350 Launchpad: Set `BOARD=launchpad/cc1350`
 
-If the `BOARD` variable is unspecified, an image for the Srf06 CC26XXEM will be built.
+If the `BOARD` variable is unspecified, an image for the Srf06 CC26x0EM will be built.
 
 If you want to switch between building for one platform to the other, make certain to `make clean` before building for the new one, or you will get linker
 errors.
@@ -129,11 +128,13 @@ In general terms, there are two possible ways to program your device:
 The build process will output firmware in multiple formats, a `.bin` file, a `.elf` file and an Intel HEX file (`.hex`). The correct file to upload to your device depends on the tool you use to do the programming. More information in the corresponding subsection.
 
 ### Over JTAG
-Again two options:
+This is always possible and you have two options in terms of what software to use:
 * TI's [SmartRF Flash Programmer][smart-rf-flashprog] (FLASH-PROGRAMMER-2). Windows only. You can use the `.bin` as well as the `.hex` file.
 * TI's [UniFlash](http://www.ti.com/tool/UNIFLASH). Linux, OS X and Windows. Use the `.bin`. It may also be possible to use the `.elf` or `.hex`, but at the time of writing this page this is not tested.
 
 ### Using the ROM bootloader
+For this to work some conditions need
+
 For SmartRF06 Eval Board, make sure the "Enable UART" jumper is set.
 
 On Linux and OS X, check that the USB device shows up under `/dev/ttyUSB*`.
@@ -152,7 +153,7 @@ echo 0403 a6d1 > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
 
 On Linux and OS X, you can program your device via the chip's serial ROM boot loader. In order for this to work, the following conditions need to be met:
 
-* The board can support the bootloader. This is the case for SmartRF06EB with CC26xx/CC13xx EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
+* The board can support the bootloader. This is the case for SmartRF06EB with CC26x0/CC13x0 EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
 * The chip is not programmed with a valid image, or the image has the bootloader backdoor unlocked. To enable the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. Note: The first time you use a device, it will be programmed with a factory firmware. This firmware will have the bootloader locked, so this method here cannot be used unless you first erase the device's flash contents using either SmartRF Flash Programmer or UniFlash (see previous subsection).
 
 You will then need to manually enter the boot loader and use the `.upload` make target (e.g. `make cc26xx-demo.upload` for the `cc26xx-demo`). On the SmartRF06, you enter the boot loader by resetting the EM (EM RESET button) while holding the `select` button. For the LaunchPad, you enter the bootloader by resetting the chip while holding `BTN_1`. It is possible to change the pin and its corresponding level (High/Low) that will trigger bootloader mode by changing `SET_CCFG_BL_CONFIG_BL_LEVEL` and `SET_CCFG_BL_CONFIG_BL_PIN_NUMBER` in `board.h`.
@@ -161,46 +162,19 @@ The serial uploader script will automatically pick the first available serial po
 
 For more information on the serial bootloader, see its README under the `tools/cc2538-bsl` directory.
 
-CC13xx/CC26xx Border Router over UART
+CC13x0/CC26x0 Border Router over UART
 =====================================
-The platform code can be used as a border router (SLIP over UART) by using the
-example under `examples/ipv6/rpl-border-router`. This example defines the
-following:
+The platform code can be used as a border router (SLIP over UART) by using the example under `examples/rpl-border-router`. The example is expected to work off-the-shelf, without any modifications required.
 
-    #ifndef UIP_CONF_BUFFER_SIZE
-    #define UIP_CONF_BUFFER_SIZE    140
-    #endif
-
-    #ifndef UIP_CONF_RECEIVE_WINDOW
-    #define UIP_CONF_RECEIVE_WINDOW  60
-    #endif
-
-The CC26xx port has much higher capability than some other platforms used as
-border routers. Thus, before building the example, it is recommended to delete
-these two configuration directives. This will allow platform defaults to take
-effect and this will improve performance and stability.
-
-Do not forget to set the correct channel by defining `RF_CORE_CONF_CHANNEL` as
-required.
-
-CC13xx/CC26xx slip-radio with 6lbr
+CC13x0/CC26x0 slip-radio with 6lbr
 ==================================
-The platform can also operate as a slip-radio over UART, to be used with
-[6lbr](http://cetic.github.io/6lbr/).
+The platform can also operate as a slip-radio over UART, to be used with [6lbr].
 
-Similar to the border router configuration, you will need to remove the defines
-that limit the size of the uIP buffer. Removing the two lines below from
-`examples/ipv6/slip-radio/project-conf.h` should do it.
-
-    #undef UIP_CONF_BUFFER_SIZE
-    #define UIP_CONF_BUFFER_SIZE    140
-
-Do not forget to set the correct channel by defining `RF_CORE_CONF_CHANNEL` as
-required.
+Similar to the border router, the example is expected to work off-the-shelf, without any modifications required.
 
 Filename conflicts between Contiki and CC26xxware
 =================================================
-There is a file called `timer.c` both in Contiki as well as in CC26xxware. The
+There is a file called `timer.c` both in Contiki-NG as well as in CC26xxware. The
 way things are configured now, we don't use the latter. However, if you need to
 start using it at some point, you will need to rename it:
 
@@ -225,19 +199,19 @@ IEEE vs Sub-GHz operation
 =========================
 The platform supports both modes of operation, provided the chip also has the
 respective capability. If you specify nothing, the platform will default to
-Sub-GHz mode for CC13xx devices, IEEE mode otherwise. To force IEEE mode, you
+Sub-GHz mode for CC13x0 devices, IEEE mode otherwise. To force IEEE mode, you
 need to add this line to your `project-conf.h`.
 
     #define CC13XX_CONF_PROP_MODE 0
 
 Low Power Operation
 ===================
-The platform takes advantage of the CC26xx's power saving features. In a
+The platform takes advantage of the CC26x0's power saving features. In a
 nutshell, here is how things work:
 
 * When the RF is TXing, the CPU will enter sleep mode and will resume after TX
   has completed.
-* When there are no events in the Contiki event queue, the chip will enter
+* When there are no events in the Contiki-NG event queue, the chip will enter
   'some' low power mode (more below).
 
 We do not use pre-defined power profiles (e.g. as mentioned in the TRM or as
@@ -247,7 +221,7 @@ highly configurable: the LPM engine allows other code modules to register
 themselves for notifications and to configure low power operation. With these
 facilities, a module can e.g. prohibit deep sleep altogether, or it can request
 that a power domain be kept powered. The LPM engine will turn off as many
-CC26xx components as it can while satisfying all restrictions set by registered
+CC26x0 components as it can while satisfying all restrictions set by registered
 modules.
 
 To determine which power mode to use, the following logic is followed:
@@ -280,11 +254,9 @@ When the chip does enter deep sleep:
 
 The chip will come out of low power mode by one of the following events:
 
-* Button press or, in the case of the SensorTag, a reed relay trigger
-* Software clock tick (timer). The clock ticks at 128Hz, therefore the maximum
-  time we will ever spend in a sleep mode is 7.8125ms. In hardware terms, this
-  is an AON RTC Channel 2 compare interrupt.
-* Rtimer triggers, as part of ContikiMAC's sleep/wake-up cycles. The rtimer
-  sits on the AON RTC channel 0.
+* Button press or, in the case of the SensorTag, a reed relay trigger.
+* Software clock tick (timer) required to service a scheduled event timer.
+* Rtimer (AON RTC) triggers, as part of a MAC layer's sleep/wake-up cycles.
 
 [smart-rf-flashprog]: http://www.ti.com/tool/flash-programmer "SmartRF Flash Programmer"
+[6lbr]: http://cetic.github.io/6lbr/
