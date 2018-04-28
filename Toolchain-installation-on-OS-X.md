@@ -6,25 +6,25 @@ This page describes how to do so, for OS X.
 ## Install development tools for Contiki-NG
 Start by installing Xcode Command Line Utilities
 ```bash
-xcode-select --install
+$ xcode-select --install
 ```
 
 This guide makes extensive usage of [homebrew](https://brew.sh/). If you don't already have it, install it:
 
 ```bash
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
 Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (to build the API documentation), mosquitto (to test Contiki-NG's MQTT functionality).
 
 ```bash
-brew install git srecord doxygen uncrustify tuntap ant mosquitto
+$ brew install git srecord doxygen uncrustify tuntap ant mosquitto wget
 ```
 ### Install some python packages
 Those are used/needed by some of the Contiki-NG python scripts.
 
 ```bash
-pip install intelhex pyserial python-magic
+$ pip install intelhex pyserial python-magic
 ```
 
 ### Install the ARM GCC toolchain
@@ -32,8 +32,8 @@ pip install intelhex pyserial python-magic
 An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and Zoul. You should download it from launchpad.net: https://launchpad.net/gcc-arm-embedded. Follow the steps below to download the version used by our continuous integration on Travis.
 
 ```bash
-wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
-tar jxf gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
+$ wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
+$ tar jxf gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
 ```
 
 This will create a directory named `gcc-arm-none-eabi-5_2-2015q4` in your current working dir. Add `<working-directory>/gcc-arm-none-eabi-5_2-2015q4/bin` to your path.
@@ -77,17 +77,17 @@ Firstly you will need the following packages:
 
 They can be installed with homebrew:
 ```
-brew install automake pkg-config libtool autoconf
+$ brew install automake pkg-config libtool autoconf
 ```
 
 Then clone libcoap, compile and build it:
 ```
-git clone --recursive https://github.com/obgm/libcoap.git
-cd libcoap/
-./autogen.sh 
-./configure --disable-doxygen --disable-documentation --disable-shared
-make
-make install
+$ git clone --recursive https://github.com/obgm/libcoap.git
+$ cd libcoap/
+$ ./autogen.sh 
+$ ./configure --disable-doxygen --disable-documentation --disable-shared
+$ make
+$ make install
 ```
 This will install `coap-client` under `/usr/local/bin`
 
@@ -106,7 +106,8 @@ usage: coap-client [-A type...] [-t type] [-b [num,]size] [-B seconds] [-e text]
 ## Clone Contiki-NG
 
 ```bash
-$ git clone git@github.com:contiki-ng/contiki-ng.git
+$ git clone https://github.com/contiki-ng/contiki-ng.git
+$ cd contiki-ng
 $ git submodule update --init --recursive
 ```
 
