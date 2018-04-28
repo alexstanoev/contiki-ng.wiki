@@ -1,5 +1,4 @@
-Getting Started with Contiki for TI CC13x0/CC26x0
-==========================================
+# Getting Started with Contiki for TI CC13x0/CC26x0
 
 This guide's aim is to help you start using Contiki for TI's CC13x0/CC26x0. The
 platform supports multiple boards:
@@ -23,8 +22,8 @@ This port is only meant to work with 7x7mm chips. Contributions to add support f
 This guide assumes that you have basic understanding of how to use the command
 line and perform basic admin tasks on UNIX family OSs.
 
-Port Features
-=============
+# Port Features
+
 The platform has the following key features:
 
 * Deep Sleep support with RAM retention for ultra-low energy consumption.
@@ -53,8 +52,8 @@ In terms of hardware support, the following drivers have been implemented:
   * Buttons
   * External SPI flash
 
-Requirements
-============
+# Requirements
+
 To use the port you need:
 
 * TI's CC26xxware sources. The correct version will be installed automatically
@@ -85,8 +84,8 @@ For additional help on how to set your system up, you may also find the guides b
 * [Native toolchain installation (Linux)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux)
 * [Native toolchain installation (OS X)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)
 
-Examples
-========
+# Examples
+
 The port comes with three examples:
 - A very basic example which demonstrates how to read sensors and how to use board peripherals. It also demonstrates how to send out BLE advertisements.
 - A more advanced one (web demo) which includes a CoAP server, an MQTT client which connects and publishes to the IBM quickstart service, a net-based UART and lastly a web server that can be used to configure the rest of the example.
@@ -94,8 +93,8 @@ The port comes with three examples:
 
 More details about those three examples can be found in their respective READMEs.
 
-Build your First Example
-------------------------
+## Build your First Example
+
 It is recommended to start with the `cc26xx-demo` example under `examples/platform-specific/cc26xx/`. This is a very simple example which will help you get familiar with the hardware and the environment.
 
 Strictly speaking, to build it you need to run `make TARGET=srf06-cc26xx BOARD=srf06/cc26xx`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. The `BOARD=` environment variable defaults to `srf06/cc26xx` (which is the SmartRF06 EB + CC26X0EM). Thus, for examples under the `cc26xx` directory, and when using the SmartRF06 EB, you can simply run `make`.
@@ -119,26 +118,26 @@ For the `cc26xx-demo`, the included readme describes in detail what the example 
 
 To generate an assembly listing of the compiled firmware, run `make cc26xx-demo.lst`. This may be useful for debugging or optimizing your application code. To intersperse the C source code within the assembly listing, you must instruct the compiler to include debugging information by adding `CFLAGS += -g` to the project Makefile and rebuild by running `make clean cc26xx-demo.lst`.
 
-How to Program your Device
---------------------------
+# How to Program your Device
+
 In general terms, there are two possible ways to program your device:
 * Over JTAG. This is always possible.
 * Using the serial ROM bootloader. Some conditions need to be met before this is possible.
 
 The build process will output firmware in multiple formats, a `.bin` file, a `.elf` file and an Intel HEX file (`.hex`). The correct file to upload to your device depends on the tool you use to do the programming. More information in the corresponding subsection.
 
-### Over JTAG
+## Over JTAG
 This is always possible and you have two options in terms of what software to use:
 * TI's [SmartRF Flash Programmer][smart-rf-flashprog] (FLASH-PROGRAMMER-2). Windows only. You can use the `.bin` as well as the `.hex` file.
 * TI's [UniFlash](http://www.ti.com/tool/UNIFLASH). Linux, OS X and Windows. Use the `.bin`. It may also be possible to use the `.elf` or `.hex`, but at the time of writing this page this is not tested.
 
-### Using the ROM bootloader
-For this to work some conditions need
+## Using the ROM bootloader
+Under some circumstances, the device can also be programmed through its ROM bootloader, using the `cc2538-bsl` script under tools.
 
-For SmartRF06 Eval Board, make sure the "Enable UART" jumper is set.
+### Device enumeration over USB in Linux/OS X
+Firstly, you need to make sure your device enumerates properly. If you are using a SmartRF06 Eval Board, make sure the "Enable UART" jumper is set.
 
-On Linux and OS X, check that the USB device shows up under `/dev/ttyUSB*`.
-If not, on Linux, look for the device with `lsusb`:
+On Linux, the device will show up under `/dev` as `/dev/ttyUSB*` If not, on Linux, look for the device with `lsusb`:
 ```bash
 $ lsusb
 ...
@@ -151,14 +150,45 @@ modprobe ftdi_sio
 echo 0403 a6d1 > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
 ```
 
+On OS X, the device will show up as `/dev/tty.usbmodem<sequence of letters and numbers>` (e.g. `tty.usbmodemL1000191`)
+
+### Conditions to use the ROM bootloader.
+
 On Linux and OS X, you can program your device via the chip's serial ROM boot loader. In order for this to work, the following conditions need to be met:
 
-* The board can support the bootloader. This is the case for SmartRF06EB with CC26x0/CC13x0 EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
-* The chip is not programmed with a valid image, or the image has the bootloader backdoor unlocked. To enable the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. Note: The first time you use a device, it will be programmed with a factory firmware. This firmware will have the bootloader locked, so this method here cannot be used unless you first erase the device's flash contents using either SmartRF Flash Programmer or UniFlash (see previous subsection).
+* The board supports the bootloader. This is the case for SmartRF06EB with CC26x0/CC13x0 EMs and it is also the case for LaunchPads. Note that uploading over serial does not (and will not) work for the Sensortag.
+* The ROM bootloader is unlocked.
+
+> **You will _not_ be able to use the ROM bootloader with a new out-of-the-box device programmed with factory firmware**
+
+For newly-bought hardware, you need to use the JTAG to first erase the device using either SmartRF Flash Programmer or UniFlash (see [the previous subsection](#Over-JTAG)).
+
+After reset, the device will either execute the firmware on its flash, or will enter bootloader mode so it can be programmed. This is dictated by the following logic:
+
+* If the flash is empty, the device will enter bootloader mode and can be programmed using the ROM bootloader
+* If the flash contains a firmware image:
+  * If the firmware is configured to lock the bootloader (which is the case e.g. for factory images), the device will execute the firmware and will _not_ enter ROM bootloader mode
+  * If the firmware is configured to unlock the bootloader, and if a specific (configurable) DIO pin is high/low (also configurable), the device will enter bootloader mode and can be programmed using the ROM bootloader
+
+To enable/unlock the bootloader backdoor in your image, define `ROM_BOOTLOADER_ENABLE` to 1 in `arch/cpu/cc26xx-cc13xx/cc13xx-cc26xx-conf.h`. The correct DIO and high/low state required to enter bootloader mode will be automatically configured for you, depending on your device. 
 
 You will then need to manually enter the boot loader and use the `.upload` make target (e.g. `make cc26xx-demo.upload` for the `cc26xx-demo`). On the SmartRF06, you enter the boot loader by resetting the EM (EM RESET button) while holding the `select` button. For the LaunchPad, you enter the bootloader by resetting the chip while holding `BTN_1`. It is possible to change the pin and its corresponding level (High/Low) that will trigger bootloader mode by changing `SET_CCFG_BL_CONFIG_BL_LEVEL` and `SET_CCFG_BL_CONFIG_BL_PIN_NUMBER` in `board.h`.
 
-The serial uploader script will automatically pick the first available serial port. If this is not the port where your node is connected, you can force the script to use a specific port by defining the `PORT` argument eg. `make cc26xx-demo.upload PORT=/dev/tty.usbserial`.
+The serial uploader script will automatically pick the first available serial port. If this is not the port where your node is connected, you can force the script to use a specific port by defining the `PORT` argument eg. `make cc26xx-demo.upload PORT=/dev/tty.usbmodemL1000191`.
+
+If you get the error below, the most probable cause is that you have specified the wrong `PORT`, or the device has not entered bootloader mode:
+
+```
+Connecting to target...
+ERROR: Timeout waiting for ACK/NACK after 'Synch (0x55 0x55)'
+make: *** [cc26xx-demo.upload] Error 1
+```
+
+Some common causes why the device has not entered bootloader mode:
+
+* The device's flash contains an image that was built with `ROM_BOOTLOADER_ENABLE` defined as 0. In this case, you will need to use SmartRF Flash Programmer of UniFlash to erase flash.
+* You programmed the device with firmware meant for a different device (e.g. you programmed a launchpad with an image built for a sensortag). In this case, you will also need to use SmartRF Flash Programmer of UniFlash to erase flash.
+* You reset the device without keeping the correct button pressed.
 
 For more information on the serial bootloader, see its README under the `tools/cc2538-bsl` directory.
 
