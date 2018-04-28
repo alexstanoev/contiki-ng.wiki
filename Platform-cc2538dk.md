@@ -1,7 +1,7 @@
-Getting Started with Contiki for TI CC2538DK
+Getting Started with Contiki-NG for TI CC2538DK
 ============================================
 
-This guide's aim is to help you start using Contiki for TI's CC2538 Development Kit. By
+This guide's aim is to help you start using Contiki-NG for TI's CC2538 Development Kit. By
 CC2538DK we mean a TI CC2538 Evaluation Module (EM), either standalone and powered by USB or attached to a SmartRF06 Evaluation Board (EB) or Battery Board (BB). The general usage scenario assumes that the EM is attached to a SmartRF06EB and is powered by it.
 
 This guide assumes that you have basic understanding of how to use the command line and perform basic admin tasks on UNIX family OSs.
@@ -19,7 +19,7 @@ In terms of hardware support, the following drivers have been implemented:
   * CC2538 System-on-Chip:
     * Standard Cortex M3 peripherals (NVIC, SCB, SysTick)
     * Sleep Timer (underpins rtimers)
-    * SysTick (underpins the platform clock and Contiki's timers infrastructure)
+    * SysTick (underpins the platform clock and Contiki-NG's timers infrastructure)
     * RF
     * UART
     * Watchdog (in watchdog mode)
@@ -41,16 +41,16 @@ In terms of hardware support, the following drivers have been implemented:
 
 Requirements
 ============
-To start using Contiki, you will need the following:
+To start using Contiki-NG, you will need the following:
 
- * A toolchain to compile Contiki for the CC2538.
+ * A toolchain to compile Contiki-NG for the CC2538.
  * Drivers so that your OS can communicate with your hardware.
  * Software to upload images to the CC2538.
 
 Different tasks can be performed under different operating systems. The table below summarises what task can be performed on which OS:
 
                        Windows     Linux     OS-X
-    Building Contiki      Y          Y         Y
+    Building Contiki-NG      Y          Y         Y
     Node Programming      Y          Y         Y
     Console output
       (UART)              Y          Y         Y
@@ -66,9 +66,9 @@ The platform has been developed and tested under Windows XP, Mac OS X 10.9.1 and
 
 Install a Toolchain
 -------------------
-The toolchain used to build contiki is arm-gcc, also used by other arm-based Contiki ports. If you are using Instant Contiki, you may have a version pre-installed in your system.
+The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
 
-The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki's regression tests on Travis is shown below.
+The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki-NG's regression tests on Travis is shown below.
 
     $ arm-none-eabi-gcc --version
     arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
@@ -142,7 +142,7 @@ The CC2538 EM's USB Vendor and Product IDs are the following:
   * VID 0x0451
   * PID 0x16C8
 
-The implementation in Contiki is pure CDC-ACM: The Linux and OS X kernels know exactly what to do and drivers are not required.
+The implementation in Contiki-NG is pure CDC-ACM: The Linux and OS X kernels know exactly what to do and drivers are not required.
 
 On windows, you will need to provide a driver. You have two options:
 
@@ -345,13 +345,6 @@ Once you have built it and flashed your device, download and run `sensniff` on y
 <https://github.com/g-oikonomou/sensniff>
 
 Instructions on what to do with `sensniff` are in its README. Make sure to set the `-b` command line parameter correctly to match the sniffer's UART baud rate. Lastly, bear in mind that Host-to-Peripheral commands will not work with the CC2538 at this stage.
-
-Mix & Match with CC2530s
-------------------------
-Every aspect of the CC2538 port is interoprable with the existing CC2530 port. Same 6LoWPAN prefix, same .15.4 channel and PAN ID etc. Thus, you can throw in CC2530s at will, for as long as you are using NullRDC. For instance, you can have a CC2531 border router with SmartRF06 + CC2538 EMs as RPL nodes. Or you can have a CC2538 border router with SmartRF05 + CC2530EM RPL nodes etc.
-
-If you want to add CC2530s to the network, make sure you have followed the CC2530 how-to on the main contiki wiki:
-<https://github.com/contiki-os/contiki/wiki/8051-Based-Platforms>
 
 Advanced Topics
 ===============
