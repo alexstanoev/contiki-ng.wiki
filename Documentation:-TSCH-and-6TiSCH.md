@@ -1,27 +1,26 @@
 # Overview
 
-Time Slotted Channel Hopping (TSCH) is a MAC layer of the [IEEE 802.15.4e-2012 amendment][ieee802.15.4e-2012],
-currently being integrated as part of the new IEEE 802.15.4-2015.
+Time Slotted Channel Hopping (TSCH) is a MAC layer of [IEEE 802.15.4-2015][ieee802.15.4-2015].
 [6TiSCH][ietf-6tisch-wg] is an IETF Working Group focused on IPv6 over TSCH.
-This is a Contiki implementation of TSCH and the 6TiSCH so-called "minimal configuration",
+This is a Contiki-NG implementation of TSCH and the 6TiSCH so-called "minimal configuration",
 which defines how to run a basic RPL+TSCH network.
 
 It was developped by:
-* Simon Duquennoy, SICS, simonduq@sics.se, github user: [simonduq](https://github.com/simonduq)
+* Simon Duquennoy, SICS, simon.duquennoy@ri.se, github user: [simonduq](https://github.com/simonduq)
 * Beshr Al Nahas, SICS (now Chalmers University), beshr@chalmers.se, github user: [beshrns](https://github.com/beshrns)
 * Atis Elsts, Univ. Bristol, atis.elsts@bristol.ac.uk, github user: [atiselsts](https://github.com/atiselsts)
 
-This implementation is presented in depth and evaluated in our paper: [*TSCH and 6TiSCH for Contiki: Challenges, Design and Evaluation*](http://www.simonduquennoy.net/papers/duquennoy17tsch.pdf), IEEE DCOSS'17.
+This implementation is presented in depth and evaluated in our paper: [*TSCH and 6TiSCH for Contiki-NG: Challenges, Design and Evaluation*](http://www.simonduquennoy.net/papers/duquennoy17tsch.pdf), IEEE DCOSS'17.
 The scheduler Orchestra is detailed in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
 
 More documentation on:
-* [Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Orchestra)
-* [The 6top sub-layer](https://github.com/contiki-ng/contiki-ng/wiki/6TiSCH-6top-sub-layer)
+* [Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
+* [The 6top sub-layer](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-6TiSCH-6top-sub-layer)
 
 # Features
 
 This implementation includes:
-  * Standard IEEE 802.15.4e-2012 frame version 2
+  * Standard IEEE 802.15.4-2015 frame version 2
   * Standard TSCH joining procedure with Enhanced Beacons with the following Information Elements:
     * TSCH synchronization (join priority and ASN)
     * TSCH slotframe and link (basic schedule)
@@ -40,7 +39,6 @@ This implementation includes:
 It has been tested on the following platforms:
   * NXP JN516x (`jn516x`, tested on hardware)
   * Tmote Sky (`sky`, tested on hardware and in cooja)
-  * Zolertia Z1 (`z1`, tested in cooja only)
   * CC2538DK (`cc2538dk`, tested on hardware)
   * Zolertia Zoul (`zoul`, tested on hardware)
   * OpenMote-CC2538 (`openmote-cc2538`, tested on hardware)
@@ -51,9 +49,7 @@ This implementation was present at the ETSI Plugtest
 events in Prague in July 2015 and July 2017, and did successfully inter-operate with all
 four implementations it was tested against.
 
-We have designed this implementation with IPv6 and RPL in mind, but the code is fully independent
-from upper layers (with the exception of the optional `tsch-rpl.[ch]`), and has been
-also tested with Rime (currently only with 64-bit link-layer addresses).
+This implementation can run with any network layer. In the IPv6+RPL case, `tsch-rpl.[ch]`, handles consistency between the RPL and TSCH topologies.
 
 # Code structure
 
@@ -63,7 +59,7 @@ The IEEE 802.15.4e-2012 frame format is implemented in:
 
 TSCH is implemented in:
 * `os/net/mac/tsch/tsch.[ch]`: TSCH management (association, keep-alive), processes handling pending
-outgoing and incoming packets, and interface with Contiki's upper layers as a MAC driver. TSCH does not
+outgoing and incoming packets, and interface with Contiki-NG's upper layers as a MAC driver. TSCH does not
 require a RDC (nordc is recommended).
 * `tsch-slot-operation.[ch]`: TSCH low-level slot operation, fully interrupt-driven. Node wake up at every active
 slot (according to the slotframes and links installed), transmit or receive frames and ACKs. Received packets are
@@ -83,9 +79,6 @@ rank -> join priority) as defined in the 6TiSCH minimal configuration.
 * `tsch-types.h`: the data types defined by TSCH.
 * `tsch-conf.h`: general configuration file for TSCH.
 
-Orchestra is implemented in:
-* `apps/orchestra`: see `apps/orchestra/README.md` for more information.
-
 # Using TSCH
 
 A simple TSCH+RPL example is included under `examples/6tisch/simple-node`.
@@ -100,7 +93,7 @@ MAKE_MAC = MAKE_MAC_TSCH
 
 To configure TSCH further, see the macros in `.h` files under `os/net/mac/tsch/` and redefine your own in your `project-conf.h`.
 
-# Using TSCH with Security
+## Using TSCH with Security
 
 To include TSCH standard-compliant security, set the following:
 ```
@@ -118,18 +111,16 @@ When associating, nodes with security included can join both secured or non-secu
 Set `TSCH_CONF_JOIN_SECURED_ONLY` to force joining secured networks only.
 Likewise, set `TSCH_JOIN_MY_PANID_ONLY` to force joining networks with a specific PANID only.
 
-# TSCH Scheduling
+## TSCH Scheduling
 
 By default (see `TSCH_SCHEDULE_WITH_6TISCH_MINIMAL`), our implementation runs a 6TiSCH minimal schedule, which emulates an always-on link on top of TSCH.
 The schedule consists in a single shared slot for all transmissions and receptions, in a slotframe of length `TSCH_SCHEDULE_DEFAULT_LENGTH`.
 
-As an alternative, we provide Orchestra (under `os/services/orchestra`), an autonomous scheduling solution for TSCH where nodes maintain their own schedule locally, solely based on their local RPL state.
-Orchestra can be simply enabled and should work out-of-the-box with its default settings as long as RPL is also enabled.
-See `apps/orchestra/README.md` for more information.
+As an alternative, we provide [Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra), an autonomous scheduling solution for TSCH where nodes maintain their own schedule locally, solely based on their local RPL state.
 
 Finally, one can also implement his own scheduler, centralized or distributed, based on the scheduling API provides in `os/net/mac/tsch/tsch-schedule.h`.
 
-# Configuring the association process
+## Configuring the association process
 
 When attempting to associate to a network, nodes scan channels at random until they receive an enhanced beacon (EB).
 The beaconing interval and the channel hopping sequence play a key role in how fast and efficient the association process is.
@@ -142,11 +133,11 @@ To fine-tune, experiment with the following defines:
 # Porting TSCH to a new platform
 
 Porting TSCH to a new platform requires a few new features in the radio driver, a number of timing-related configuration parameters.
-The easiest is probably to start from one of the existing port: `jn516x`, `sky`, `z1`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`.
+The easiest is probably to start from one of the existing port: `jn516x`, `sky`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`.
 
 ## Radio features required for TSCH
 
-The main new feature required for TSCH is the so-called *poll mode*, a new Rx mode for Contiki radio drivers.
+The main new feature required for TSCH is the so-called *poll mode*, a new Rx mode for Contiki-NG radio drivers.
 In poll mode, radio interrupts are disabled, and the radio driver never calls upper layers.
 Instead, TSCH will poll the driver for incoming packets, from interrupt, exactly when it expects one.
 
@@ -215,8 +206,8 @@ Which shows eight consecutive failed attempts (`st 2`, and transmission count in
 
 1. [IEEE 802.15.4e-2012 ammendment][ieee802.15.4e-2012]
 2. [IETF 6TiSCH Working Group][ietf-6tisch-wg]
-3. [A test procedure for Contiki timers in TSCH][tsch-sync-test]
+3. [A test procedure for Contiki-NG timers in TSCH][tsch-sync-test]
 
-[ieee802.15.4e-2012]: http://standards.ieee.org/getieee802/download/802.15.4e-2012.pdf
+[ieee802.15.4-2015]: https://standards.ieee.org/findstds/standard/802.15.4-2015.html
 [ietf-6tisch-wg]: https://datatracker.ietf.org/wg/6tisch
-[tsch-sync-test]: https://github.com/abbypjoby/Contiki-Synchronisation-Test
+[tsch-sync-test]: https://github.com/abbypjoby/Contiki-NG-Synchronisation-Test
