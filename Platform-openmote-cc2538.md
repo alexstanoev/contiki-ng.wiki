@@ -29,11 +29,11 @@ To start using Contiki-NG with the OpenMote-CC2538, the following is required:
  * Drivers so that your OS can communicate with your hardware.
  * Software to upload images to the CC2538.
 
-Install a Toolchain
+Toolchain Installation
 -------------------
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
 
-The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki-NG's regression tests on Travis is shown below.
+The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki-NG's Docker image and Travis tests, as shown below.
 
     $ arm-none-eabi-gcc --version
     arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
@@ -62,41 +62,22 @@ Instructions to flash for different OS are given below.
 * On OSX:
     * The `cc2538-bsl.py` script in `tools/cc2538-bsl/` is the only option. No extra software needs to be installed.
 
-Use the Port
-============
-The following examples are intended to work off-the-shelf:
-
-* Examples under `examples/openmote-cc2538`
-* MQTT example `examples/cc2538dk/mqtt-demo`
-* Border router: `examples/ipv6/rpl-border-router`
-* Webserver: `examples/webserver-ipv6`
-* CoAP example: `examples/er-rest-example`
-
 Build your First Examples
 -------------------------
-It is recommended to start with the `openmote-demo`, it is a simple example that demonstrates the OpenMote-CC2538 features, such as the built-in sensors, LEDs, user button and radio (using RIME broadcast).
-
-The `Makefile.target` includes the `TARGET=` argument, predefining which is the target platform to compile for, it is automatically included at compilation.
-
-To generate or override an existing one, you can run:
-
-`make TARGET=openmote-cc2538 savetarget`
-
-Then you can just run `make` to compile an application, otherwise you will need to do `make TARGET=openmote-cc2538`.
+One can start with the platform-independent `examples/hello-world`.
+For a review of `make` targets see [doc:build-system].
 
 If you want to upload the compiled firmware to a node via the serial boot loader you need first to either manually enable the boot loader.
 
-Then use `make openmote-demo.upload`. 
+Then use `make hello-world.upload`. 
 
 If you are compiling for the OpenMote-CC2538 Rev.A1 board (CC2538SF53, 256 KB Flash) you have to pass `BOARD_REVISION=REV_A1` in all your `make` commands to ensure that the linking stage configures the linker script with the appropriate parameters. If you are compiling for older OpenMote-CC2538 revisions (CC2538SF53, 512 KB Flash) you can skip this parameter since the default values are already correct.
 
 The `PORT` argument could be used to specify in which port the device is connected, in case we have multiple devices connected at the same time.
 
-To generate an assembly listing of the compiled firmware, run `make openmote-demo.lst`. This may be useful for debugging or optimizing your application code. To intersperse the C source code within the assembly listing, you must instruct the compiler to include debugging information by adding `CFLAGS += -g` to the project Makefile and rebuild by running `make clean openmote-demo.lst`.
-
 To enable printing debug output to your console, use the `make login` to get the information over the USB programming/debugging port, or alternatively use `make serialview` to also add a timestamp in each print.
 
-Node IEEE/RIME/IPv6 Addresses
+Node IEEE and IPv6 Addresses
 -----------------------------
 
 Nodes will generally autoconfigure their IPv6 address based on their IEEE address. The IEEE address can be read directly from the CC2538 Info Page, or it can be hard-coded. Additionally, the user may specify a 2-byte value at build time, which will be used as the IEEE address' 2 LSBs.
@@ -108,7 +89,7 @@ To configure the IEEE address source location (Info Page or hard-coded), use the
 
 If `IEEE_ADDR_CONF_HARDCODED` is defined as 1, the IEEE address will take its value from the `IEEE_ADDR_CONF_ADDRESS` define. If `IEEE_ADDR_CONF_HARDCODED` is defined as 0, the IEEE address can come from either the primary or secondary location in the Info Page. To use the secondary address, define `IEEE_ADDR_CONF_USE_SECONDARY_LOCATION` as 1.
 
-Additionally, you can override the IEEE's 2 LSBs, by using the `NODEID` make variable. The value of `NODEID` will become the value of the `IEEE_ADDR_NODE_ID` pre-processor define. If `NODEID` is not defined, `IEEE_ADDR_NODE_ID` will not get defined either. For example:
+Additionally, you can override the IEEE's 2 LSBs, by using the `NODEID` make variable. If `NODEID` is not defined, `IEEE_ADDR_NODE_ID` will not get defined either. For example:
 
     make NODEID=0x79ab
 
@@ -144,12 +125,6 @@ The configuration directive `LPM_CONF_MAX_PM` sets a hard upper boundary. For in
 
 When setting `LPM_CONF_MAX_PM` to 0 or 1, the entire SRAM will be available. Crucially, when value 2 is used the linker will automatically stop using the SoC's SRAM non-retention area, resulting in a total available RAM of 16 kbytes instead of 32 kbytes.
 
-### LPM and Duty Cycling Driver
-LPM is highly related to the operations of the Radio Duty Cycling (RDC) driver of the Contiki-NG network stack and will work correctly with ContikiMAC and NullRDC.
-
-* With ContikiMAC, PMs 0/1/2 are supported subject to user configuration.
-* When NullRDC is in use, the radio will be always on. As a result, the algorithm discussed above will always choose PM0 and will never attempt to drop to PM1/2.
-
 Build headless nodes
 --------------------
 It is possible to turn off all character I/O for nodes not connected to a PC. Doing this will entirely disable the UART as well as the USB controller, preserving energy in the long term. The define used to achieve this is (1: Quiet, 0: Normal output):
@@ -168,24 +143,9 @@ The build system currently uses optimization level `-Os`, which is controlled in
 
 Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this README, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `cpu/cc2538/Makefile.cc2538`.
 
-Doxygen Documentation
-=====================
-This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/doc` and run `make`. This will build the entire Contiki-NG documentation and may take a while.
-
-If you want to build this platform's documentation only and skip the remaining platforms, run this:
-
-    make basedirs="platform/openmote-cc2538 core cpu/cc2538 examples/openmote-cc2538 examples/openmote-cc2538"
-
-Once you've built the docs, open `$(CONTIKI)/doc/html/index.html` and enjoy.
-
-Other Versions of this Guide
-============================
-If you prefer this guide in other formats, use the excellent [pandoc] to convert it.
-
-* **pdf**: `pandoc -s --toc README.md -o README.pdf`
-* **html**: `pandoc -s --toc README.md -o README.html`
-
 Maintainers
 ===========
 The OpenMote-CC2538 is maintained by OpenMote Technologies.
 Main contributor: Pere Tuset <peretuset@openmote.com>
+
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
