@@ -48,7 +48,7 @@ It has been tested on the following platforms:
   * Cooja mote (`cooja`, tested with cooja)
 
 This implementation was present at the ETSI Plugtest
-event in Prague in July 2015, and did successfully inter-operate with all
+events in Prague in July 2015 and July 2017, and did successfully inter-operate with all
 four implementations it was tested against.
 
 We have designed this implementation with IPv6 and RPL in mind, but the code is fully independent
