@@ -83,13 +83,14 @@ To start using Contiki-NG, the following is required:
  * Drivers so that your OS can communicate with your hardware.
  * Software to upload images to the CC2538.
 
-Install a Toolchain
+Toolchain Installation
 -------------------
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
 
 The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>).
 
-Always check which version [Travis currently uses for the ARM regression testing](https://github.com/contiki-os/contiki/blob/master/.travis.yml#L54)
+Always check which version we use in Docker for reference:
+https://github.com/contiki-ng/contiki-ng/blob/develop/tools/docker/Dockerfile
 
 To find out which version your system has:
 
@@ -105,7 +106,7 @@ Depending on your Zoul flavour, there are different options.  As today the RE-Mo
 
 The driver is available at <https://www.silabs.com/products/mcu/Pages/USBtoUARTBridgeVCPDrivers.aspx>
 
-Check the board's specific README files for more information.
+Check the board's specific Wiki page for more information.
 
 For windows users, if using the USB 2.0 interface (via CDC-ACM driver), there is an available driver in this folder:
 
@@ -134,45 +135,19 @@ Instructions to flash for different OS are given below.
 
 The file with a `.zoul` extension is a copy of the `.elf` file.
 
-Use the Port
-============
-The following examples are intended to work off-the-shelf:
-
-* Examples under `examples/zolertia/zoul`
-* MQTT example `examples/cc2538dk/mqtt-demo`
-* Border router: `examples/ipv6/rpl-border-router`
-* Webserver: `examples/webserver-ipv6`
-* CoAP example: `examples/er-rest-example/`
-
 Build your First Examples
 -------------------------
-It is recommended to start with the `zoul-demo`, it is a simple example that walkthroughs the zoul features (can be compiled for both the RE-Mote and the Firefly), such as the built-in sensors, LEDs, user button operation modes (press, release, hold-press), radio (Rime broadcast).
-
-The `Makefile.target` includes the `TARGET=` argument, predefining which is the target platform to compile for, it is automatically included at compilation.  The `BOARD=` argument is using as a glue switch to pull in specific platform files, for example the specific RE-Mote core drivers.  If no `BOARD` argument is given, it will default to `remote` and compile for the RE-Mote platform.
-
-To generate or override an existing one, you can run:
-
-`make TARGET=zoul savetarget`
-
-Then you can just run `make` to compile an application, otherwise you will need to do `make TARGET=zoul`.
-
-Alternatively you can export the following to your work environment:
-
-`export BOARD=remote` or `export BOARD=firefly`
-
-This will avoid having to type this argument at each compilation.
+For a review of `make` targets and in particular the selection of `TARGET` and `BOARD`, see [doc:build-system].
+You can try the examples under `examples/platform-specific/zoul`.
 
 If you want to upload the compiled firmware to a node via the serial boot loader you need first to either manually enable the boot loader, or just let the Co-Processor detect the flash sequence and do it on your behalf, as simple as not pressing anything at all!
 
-Then use `make zoul-demo.upload`. 
-
+Then use, e.g., `make test-motion.upload`. 
 The `PORT` argument could be used to specify in which port the device is connected, in case we have multiple devices connected at the same time.
-
-To generate an assembly listing of the compiled firmware, run `make zoul-demo.lst`. This may be useful for debugging or optimizing your application code. To intersperse the C source code within the assembly listing, you must instruct the compiler to include debugging information by adding `CFLAGS += -g` to the project Makefile and rebuild by running `make clean zoul-demo.lst`.
 
 To enable printing debug output to your console, use the `make login` to get the information over the USB programming/debugging port, or alternatively use `make serialview` to also add a timestamp in each print.
 
-Node IEEE/RIME/IPv6 Addresses
+Node IEEE and IPv6 Addresses
 -----------------------------
 
 Nodes will generally autoconfigure their IPv6 address based on their IEEE address. The IEEE address can be read directly from the CC2538 Info Page, or it can be hard-coded. Additionally, the user may specify a 2-byte value at build time, which will be used as the IEEE address' 2 LSBs.
@@ -190,7 +165,7 @@ Additionally, you can override the IEEE's 2 LSBs, by using the `NODEID` make var
 
 This will result in the 2 last bytes of the IEEE address getting set to 0x79 0xAB
 
-Note: Some early production devices do not have am IEEE address written on the Info Page. For those devices, using value 0 above will result in a Rime address of all 0xFFs. If your device is in this category, define `IEEE_ADDR_CONF_HARDCODED` to 1 and specify `NODEID` to differentiate between devices.
+Note: Some early production devices do not have am IEEE address written on the Info Page. If your device is in this category, define `IEEE_ADDR_CONF_HARDCODED` to 1 and specify `NODEID` to differentiate between devices.
 
 Low-Power Modes
 ---------------
@@ -220,12 +195,6 @@ The configuration directive `LPM_CONF_MAX_PM` sets a hard upper boundary. For in
 
 When setting `LPM_CONF_MAX_PM` to 0 or 1, the entire SRAM will be available. Crucially, when value 2 is used the linker will automatically stop using the SoC's SRAM non-retention area, resulting in a total available RAM of 16MB instead of 32MB.
 
-### LPM and Duty Cycling Driver
-LPM is highly related to the operations of the Radio Duty Cycling (RDC) driver of the Contiki-NG network stack and will work correctly with ContikiMAC and NullRDC.
-
-* With ContikiMAC, PMs 0/1/2 are supported subject to user configuration.
-* When NullRDC is in use, the radio will be always on. As a result, the algorithm discussed above will always choose PM0 and will never attempt to drop to PM1/2.
-
 ### Shutdown Mode
 The RE-Mote has a built-in shutdown mode which effectively reduces the power consumption down to 150nA.  Check its specific README file for more information.
 
@@ -241,7 +210,7 @@ Setting this define to 1 will automatically set the following to 0:
 * `UART_CONF_ENABLE`
 * `STARTUP_CONF_VERBOSE`
 
-Code Size Optimisations
+Code Size Optimizations
 -----------------------
 The build system currently uses optimization level `-Os`, which is controlled indirectly through the value of the `SMALL` make variable. This value can be overridden by example makefiles, or it can be changed directly in `platform/zoul/Makefile.zoul`.
 
@@ -249,7 +218,7 @@ Historically, the `-Os` flag has caused problems with some toolchains. If you ar
 
 Doxygen Documentation
 =====================
-This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/doc` and run `make`. This will build the entire Contiki-NG documentation and may take a while.
+This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/tools/doxygen` and run `make`. This will build the entire Contiki-NG documentation and may take a while.
 
 If you want to build this platform's documentation only and skip the remaining platforms, run this:
 
@@ -291,3 +260,4 @@ Main contributor: Antonio Lignan <alinan@zolertia.com> <antonio.lignan@gmail.com
 [zoul-pinout-front]: https://contiki-ng.github.io/images/zoul-pinout-front.png "Zoul pin-out (front)"
 [zoul-pinout-back]: https://contiki-ng.github.io/images/zoul-pinout-back.png "Zoul pin-out (back)"
 [IoT5days]: https://github.com/alignan/IPv6-WSN-book "IoT in Five days online book"
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
