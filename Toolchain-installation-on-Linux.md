@@ -67,8 +67,6 @@ Set `JAVA_HOME` with the path found above in `.profile`:
 $ echo 'export JAVA_HOME="/usr/lib/jvm/default-java"' >> ~/.profile
 ```
 
-Save with ctrl-x ctrl-s, exit with ctrl-x ctrl-c.
-
 ### Install JTAG software for CC2538 (optional)
 
 Many platforms such as Zolertia Zoul can be programmed via builtin USB but for programming a device using a JTAG dongle, Segger J-Link has been verified to work well with CC2538. The software for Segger J-Link can be downloaded from [Segger](https://www.segger.com/jlink-software.html). Download the installation file for Debian Linux.
@@ -116,6 +114,7 @@ Reboot the system after all configurations have been made.
 
 ```bash
 $ git clone git@github.com:contiki-ng/contiki-ng.git
+$ cd contiki-ng
 $ git submodule update --init --recursive
 ```
 
