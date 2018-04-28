@@ -216,13 +216,6 @@ The build system currently uses optimization level `-Os`, which is controlled in
 
 Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this README, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `cpu/cc2538/Makefile.cc2538`.
 
-Other Versions of this Guide
-============================
-If you prefer this guide in other formats, use the excellent [pandoc] to convert it.
-
-* **pdf**: `pandoc -s --toc README.md -o README.pdf`
-* **html**: `pandoc -s --toc README.md -o README.html`
-
 More Reading
 ============
 1. [Zolertia website][zolertia-site]
