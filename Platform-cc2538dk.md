@@ -50,7 +50,7 @@ To start using Contiki-NG, you will need the following:
 Different tasks can be performed under different operating systems. The table below summarises what task can be performed on which OS:
 
                        Windows     Linux     OS-X
-    Building Contiki-NG      Y          Y         Y
+    Building Contiki-NG   Y          Y         Y
     Node Programming      Y          Y         Y
     Console output
       (UART)              Y          Y         Y
