@@ -64,7 +64,7 @@ Different tasks can be performed under different operating systems. The table be
 
 The platform has been developed and tested under Windows XP, Mac OS X 10.9.1 and Ubuntu 12.04 and 12.10. The matrix above has been populated based on information for those OSs.
 
-Install a Toolchain
+Toolchain Installation
 -------------------
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
 
