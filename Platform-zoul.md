@@ -216,16 +216,6 @@ The build system currently uses optimization level `-Os`, which is controlled in
 
 Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this README, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `cpu/cc2538/Makefile.cc2538`.
 
-Doxygen Documentation
-=====================
-This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/tools/doxygen` and run `make`. This will build the entire Contiki-NG documentation and may take a while.
-
-If you want to build this platform's documentation only and skip the remaining platforms, run this:
-
-    make basedirs="platform/zoul core cpu/cc2538 examples/zolertia/zoul examples/cc2538dk"
-
-Once you've built the docs, open `$(CONTIKI)/doc/html/index.html` and enjoy.
-
 Other Versions of this Guide
 ============================
 If you prefer this guide in other formats, use the excellent [pandoc] to convert it.
