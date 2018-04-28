@@ -1,37 +1,33 @@
-What does it do
-===============
-These files, alongside some core modifications, add support for IPv6 multicast
-to contiki's uIPv6 engine.
+Contiki-NG's IPv6 stack supports multicast. We currently support three modes:
 
-Currently, three modes are supported:
+* 'Stateless Multicast RPL Forwarding' (SMRF)
+
+  SMRF is a very simple, lightweight multicast forwarding engine for RPL networks. RPL in MOP 3 handles group management as per the RPL docs, whereas the SMRF engine handles datagram forwarding. SMRF can only forward multicast traffic downwards in a DODAG.
+
+  SMRF requires RPL storing mode operation, which is only supported in RPL-classic.
+
+  SMRF is presented and evaluated in:
+
+    * G. Oikonomou, I. Phillips, T. Tryfonas, "[IPv6 Multicast Forwarding in RPL-Based Wireless Sensor Networks][smrf-wpc]", Wireless Personal Communications, Springer US, 73(3), pp. 1089-1116, 2013
+    * G. Oikonomou, I. Phillips, "[Stateless Multicast Forwarding with RPL in 6LoWPAN Sensor Networks][smrf-percom]", in Proc. 2012 IEEE International Conference on Pervasive Computing and Communications Workshops (PERCOM Workshops), Lugano, Switzerland, pp. 272-277, 2012 
 
 * 'Enhanced Stateless Multicast RPL Forwarding' (ESMRF)
-    ESMRF is an enhanced version of the SMRF engine with the aim
-    of resolving the sending limitation of SMRF to allow any node
-    within the DODAG to send multicast traffic up and down the RPL tree.
-    ESMRF is documented here:
-    http://dl.acm.org/citation.cfm?id=2753479
-    ESMRF requires storing mode operation, which is only supported in RPL-classic.
-* 'Stateless Multicast RPL Forwarding' (SMRF)
-    RPL in MOP 3 handles group management as per the RPL docs,
-    SMRF is a lightweight engine which handles datagram forwarding.
-    SMRF is documented here:
-    http://dx.doi.org/10.1007/s11277-013-1250-5
-    and here:
-    http://dx.doi.org/10.1109/PerComW.2012.6197494
-    SMRF requires storing mode operation, which is only supported in RPL-classic.
-* 'Multicast Forwarding with Trickle' according to the algorithm described
-    in the internet draft:
-    http://tools.ietf.org/html/draft-ietf-roll-trickle-mcast
-    The version of this draft that's currently implementated is documented in `roll-tm.h`
-    Trickle multicast forwarding works with both storing and non-storing modes, both RPL-classic and RPL-lite.
+    
+  ESMRF is an enhanced version of the SMRF engine with the aim of resolving the sending limitation of SMRF to allow any node within the DODAG to send multicast traffic up, as well as down the RPL DODAG. ESMRF requires RPL storing mode operation, which is only supported in RPL-classic.
 
-More engines can (and hopefully will) be added in the future. The first
-addition is most likely going to be an updated implementation of MPL
+  ESMRF is presented and evaluated in:  K. Qorany Abdel Fadeel and K. El Sayed, "[ESMRF: Enhanced Stateless Multicast RPL Forwarding For IPv6-based Low-Power and Lossy Networks][esmrf]", in Proc. 2015 Workshop on IoT challenges in Mobile and Industrial Systems (IoT-Sys '15), ACM, New York, NY, USA, pp. 19-24, 2015.
+    
+* 'Multicast Forwarding with Trickle'
+
+  This is an implementation of the algorithm described in the [Trickle Multicast][trickle-multicast] internet draft. The version of this draft that's currently implementated is documented in `roll-tm.h`
+   
+  Trickle multicast is routing-independent and therefore works with both storing and non-storing modes, both RPL-classic and RPL-lite.
+
+More engines can (and hopefully will) be added in the future. The first addition is most likely going to be an updated implementation of [MPL (RFC 7731)][MPL].
 
 The Big Gotcha
 ==============
-Currently we only support traffic originating and destined inside a single 6LoWPAN
+Currently we only support traffic originating and destined inside a single 6LoWPAN.
 To be able to send multicast traffic from the internet to 6LoWPAN nodes or the other
 way round, we need border routers or other gateway devices to be able to achieve
 the following:
@@ -44,7 +40,7 @@ These are currently not implemented and are in the ToDo list. Contributions welc
 
 Where to Start
 ==============
-The best place in `examples/ipv6/multicast`.
+The best place in `examples/multicast`.
 
 There is a cooja example demonstrating basic functionality.
 
@@ -116,3 +112,9 @@ If you need your engine to perform operations not supported by the generic
 UIP_MCAST6 API, you will have to hook those in the uip core manually. As an
 example, see how the core is modified so that it can deliver ICMPv6 datagrams
 to the ROLL TM engine.
+
+[smrf-percom]: http://dx.doi.org/10.1109/PerComW.2012.6197494
+[smrf-wpc]: http://dx.doi.org/10.1007/s11277-013-1250-5
+[esmrf]: http://doi.acm.org/10.1145/2753476.2753479 
+[trickle-multicast]: http://tools.ietf.org/html/draft-ietf-roll-trickle-mcast
+[MPL]: https://tools.ietf.org/html/rfc7731
