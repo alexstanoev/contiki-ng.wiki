@@ -56,7 +56,7 @@ script.
 To start the emulation, run `start` (or `s`).
 Starting a single node requires the following command: `machine Start`.
 
-Likewise, to pause the emulation type `pause` (`p`), and to pause a single machine type `machine Pause`.
+Likewise, to pause the emulation type `pause` (or `p`), and to pause a single machine type `machine Pause`.
 
 To quit Renode type: `quit`.
 
