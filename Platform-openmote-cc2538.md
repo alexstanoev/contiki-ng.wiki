@@ -4,7 +4,7 @@ The OpenMote-CC2538 is based on TI's CC2538 SoC (System on Chip), featuring an A
 
   * Standard Cortex M3 peripherals (NVIC, SCB, SysTick)
   * Sleep Timer (underpins rtimers)
-  * SysTick (underpins the platform clock and Contiki's timers infrastructure)
+  * SysTick (underpins the platform clock and Contiki-NG's timers infrastructure)
   * RF (2.4 GHz)
   * UART
   * Watchdog (in watchdog mode)
@@ -22,18 +22,18 @@ The OpenMote-CC2538 is based on TI's CC2538 SoC (System on Chip), featuring an A
 
 Requirements
 ============
-To start using Contiki with the OpenMote-CC2538, the following is required:
+To start using Contiki-NG with the OpenMote-CC2538, the following is required:
 
  * An OpenMote-CC2538 board with a OpenUSB, OpenBase or OpenBattery carrier boards.
- * A toolchain to compile Contiki for the CC2538.
+ * A toolchain to compile Contiki-NG for the CC2538.
  * Drivers so that your OS can communicate with your hardware.
  * Software to upload images to the CC2538.
 
 Install a Toolchain
 -------------------
-The toolchain used to build contiki is arm-gcc, also used by other arm-based Contiki ports. If you are using Instant Contiki, you may have a version pre-installed in your system.
+The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
 
-The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki's regression tests on Travis is shown below.
+The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki-NG's regression tests on Travis is shown below.
 
     $ arm-none-eabi-gcc --version
     arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
@@ -145,7 +145,7 @@ The configuration directive `LPM_CONF_MAX_PM` sets a hard upper boundary. For in
 When setting `LPM_CONF_MAX_PM` to 0 or 1, the entire SRAM will be available. Crucially, when value 2 is used the linker will automatically stop using the SoC's SRAM non-retention area, resulting in a total available RAM of 16 kbytes instead of 32 kbytes.
 
 ### LPM and Duty Cycling Driver
-LPM is highly related to the operations of the Radio Duty Cycling (RDC) driver of the Contiki network stack and will work correctly with ContikiMAC and NullRDC.
+LPM is highly related to the operations of the Radio Duty Cycling (RDC) driver of the Contiki-NG network stack and will work correctly with ContikiMAC and NullRDC.
 
 * With ContikiMAC, PMs 0/1/2 are supported subject to user configuration.
 * When NullRDC is in use, the radio will be always on. As a result, the algorithm discussed above will always choose PM0 and will never attempt to drop to PM1/2.
@@ -170,7 +170,7 @@ Historically, the `-Os` flag has caused problems with some toolchains. If you ar
 
 Doxygen Documentation
 =====================
-This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/doc` and run `make`. This will build the entire contiki documentation and may take a while.
+This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/doc` and run `make`. This will build the entire Contiki-NG documentation and may take a while.
 
 If you want to build this platform's documentation only and skip the remaining platforms, run this:
 
