@@ -3,9 +3,9 @@ The focus is on the 6LoWPAN stack, but all information about Packetbuf and Queue
 
 # Uip buffer
 
-At the network layer and above, packet payloads are stored in either `uip_buf`.
+At the network layer and above, packet payloads are stored in `uip_buf`.
 
-To send data, upper-layer protocols or applications are expected to write to these buffers and then trigger a transmission.
+To send data, upper-layer protocols or applications are expected to write to this buffer and then trigger a transmission.
 The uIP stack first adds the required IPv6 header and possible extension headers.
 6LoWPAN will then compress the headers and fragment the datagram if needed.
 Each fragment will be, in turn, passed to the MAC layer for transmission.
