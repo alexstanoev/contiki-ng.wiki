@@ -254,7 +254,7 @@ For the `cc2538-demo`, the comments at the top of `cc2538-demo.c` describe in de
 
 To generate an assembly listing of the compiled firmware, run `make cc2538-demo.lst`. This may be useful for debugging or optimizing your application code. To intersperse the C source code within the assembly listing, you must instruct the compiler to include debugging information by adding `CFLAGS += -g` to the project Makefile and rebuild by running `make clean cc2538-demo.lst`.
 
-Node IEEE/RIME/IPv6 Addresses
+Node IEEE and IPv6 Addresses
 -----------------------------
 
 Nodes will generally autoconfigure their IPv6 address based on their IEEE address. The IEEE address can be read directly from the CC2538 Info Page, or it can be hard-coded. Additionally, the user may specify a 2-byte value at build time, which will be used as the IEEE address' 2 LSBs.
@@ -272,7 +272,7 @@ Additionally, you can override the IEEE's 2 LSBs, by using the `NODEID` make var
 
 This will result in the 2 last bytes of the IEEE address getting set to 0x79 0xAB
 
-Note: Some early production devices do not have am IEEE address written on the Info Page. For those devices, using value 0 above will result in a Rime address of all 0xFFs. If your device is in this category, define `IEEE_ADDR_CONF_HARDCODED` to 1 and specify `NODEID` to differentiate between devices.
+Note: Some early production devices do not have am IEEE address written on the Info Page. If your device is in this category, define `IEEE_ADDR_CONF_HARDCODED` to 1 and specify `NODEID` to differentiate between devices.
 
 ### Scripted multi-image builds
 
@@ -339,7 +339,7 @@ Build a Sniffer - Live Traffic Capture with Wireshark
 -----------------------------------------------------
 There is a sniffer example in `examples/sensniff/`
 
-Diverging from platform defaults, this example configures the UART to use a baud rate of 460800. The reason is that sniffers operating at 115200 are liable to corrupt frames. This is almost certain to occur when sniffing a ContikiMAC-based deployment. See more details on how to configure UART baud rates in the "Advanced Topics" section.
+Diverging from platform defaults, this example configures the UART to use a baud rate of 460800. The reason is that sniffers operating at 115200 are liable to corrupt frames. See more details on how to configure UART baud rates in the "Advanced Topics" section.
 
 Once you have built it and flashed your device, download and run `sensniff` on your PC (Linux or OS X). Get it from:
 <https://github.com/g-oikonomou/sensniff>
@@ -428,12 +428,6 @@ The configuration directive `LPM_CONF_MAX_PM` sets a hard upper boundary. For in
 
 When setting `LPM_CONF_MAX_PM` to 0 or 1, the entire SRAM will be available. Crucially, when value 2 is used the linker will automatically stop using the SoC's SRAM non-retention area, resulting in a total available RAM of 16MB instead of 32MB.
 
-### LPM and Duty Cycling Driver
-LPM is highly related to the operations of the Radio Duty Cycling (RDC) driver of the Contiki network stack and will work correctly with ContikiMAC and NullRDC.
-
-* With ContikiMAC, PMs 0/1/2 are supported subject to user configuration.
-* When NullRDC is in use, the radio will be always on. As a result, the algorithm discussed above will always choose PM0 and will never attempt to drop to PM1/2.
-
 Build headless nodes
 --------------------
 It is possible to turn off all character I/O for nodes not connected to a PC. Doing this will entirely disable the UART as well as the USB controller, preserving energy in the long term. The define used to achieve this is (1: Quiet, 0: Normal output):
@@ -451,23 +445,6 @@ Code Size Optimisations
 The build system currently uses optimization level `-Os`, which is controlled indirectly through the value of the `SMALL` make variable. This value can be overridden by example makefiles, or it can be changed directly in `platform/cc2538dk/Makefile.cc2538dk`.
 
 Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this README, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `cpu/cc2538/Makefile.cc2538`.
-
-Doxygen Documentation
-=====================
-This port's code has been documented with doxygen. To build the documentation, navigate to `$(CONTIKI)/doc` and run `make`. This will build the entire contiki documentation and may take a while.
-
-If you want to build this platform's documentation only and skip the remaining platforms, run this:
-
-    make basedirs="platform/cc2538dk core cpu/cc2538 examples/cc2538dk"
-
-Once you've built the docs, open `$(CONTIKI)/doc/html/index.html` and enjoy.
-
-Other Versions of this Guide
-============================
-If you prefer this guide in other formats, use the excellent [pandoc] to convert it.
-
-* **pdf**: `pandoc -s --toc README.md -o README.pdf`
-* **html**: `pandoc -s --toc README.md -o README.html`
 
 More Reading
 ============
