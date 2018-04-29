@@ -53,8 +53,18 @@ script.
 
 # Usage
 
-To start the emulation, run `start`.
-Likewise, to pause the emulation type `pause`.
-To quit Renode type `quit`.
+When starting Renode with `rpl-udp.resc`, first the Renode terminal window will open, followed by one window for each node in the simulation:
+![Renode](https://contiki-ng.github.io/images/Renode-1.png)
+
+From the Renode terminal, start the simulation by running `start` (or `s` -- all commands have a shorthand).
+You can pause the simulation with `pause`, or quit with `quit`.
+The simulation is now running, and the node output confirms transmission and reception of UDP traffic over RPL:
+![Renode](https://contiki-ng.github.io/images/Renode-2.png)
+
+Depending on your setup, the simulation might be slow -- try decreasing `START_INTERVAL` and `SEND_INTERVAL` to e.g. 5s in `rpl-udp.c` for quicker feedback.
+To check simulation time, first set you context to one of the virtual machines, e.g. machine 0 with `mach set 0`. Then, use `machine ElapsedVirtualTime` and `machine ElapsedHostTime`.
+Note: `mach clear` returns to the main Renode monitor.
+
+You can also inspect the wireless traffic with Wireshark. Try `emulation LogWirelessTraffic`. Note: on Linux, your user must be in group `wireshark`. A Wireshark window will open, showing all traffic in the simulation.
 
 For more information, visit [the Renode documentation](http://renode.readthedocs.org).
