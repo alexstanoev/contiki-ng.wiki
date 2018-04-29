@@ -51,7 +51,7 @@ Please keep in mind that changing the `$bin` variable will affect all
 subsequent machines. However, you can change it many times in one
 script.
 
-# Usage
+# Using Renode
 
 When starting Renode with `rpl-udp.resc`, first the Renode terminal window will open, followed by one window for each node in the simulation:
 ![Renode](https://contiki-ng.github.io/images/renode-1.png)
