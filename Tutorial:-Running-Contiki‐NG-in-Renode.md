@@ -55,6 +55,6 @@ script.
 
 To start the emulation, run `start`.
 Likewise, to pause the emulation type `pause`.
-To quit Renode type: `quit`.
+To quit Renode type `quit`.
 
 For more information, visit [the Renode documentation](http://renode.readthedocs.org).
