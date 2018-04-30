@@ -65,6 +65,6 @@ Depending on your setup, the simulation might be slow -- try decreasing `START_I
 To check simulation time, first set you context to one of the virtual machines, e.g. machine 0 with `mach set 0`. Then, use `machine ElapsedVirtualTime` and `machine ElapsedHostTime`.
 Note: `mach clear` returns to the main Renode monitor.
 
-You can also inspect the wireless traffic with Wireshark. Try `emulation LogWirelessTraffic`. Note: on Linux, your user must be in group `wireshark`. A Wireshark window will open, showing all traffic in the simulation.
+You can also inspect the wireless traffic with Wireshark. Try `emulation LogWirelessTraffic`. Note: on Linux, your user must be in group `wireshark`. A Wireshark window will open, showing all traffic in the simulation. Note: on OS-X the wireshark feature is not currently available.
 
 For more information, visit [the Renode documentation](http://renode.readthedocs.org).
