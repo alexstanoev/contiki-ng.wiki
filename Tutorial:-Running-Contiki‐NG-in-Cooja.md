@@ -56,4 +56,4 @@ You can also try the `.csc` files provided with some examples.
 Also note that many of our continuous integration tests run on Cooja.
 For your next contribution, consider including your own test to ensure non-regression!
 
-[doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation
+[doc:toolchain-installation]: https://github.com/contiki-ng/contiki-ng/wiki#setting-up-contiki-ng
