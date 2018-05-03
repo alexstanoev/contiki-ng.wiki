@@ -11,7 +11,7 @@ $ sudo apt-get install docker-ce
 
 Then, download the Contiki-NG image:
 ```bash
-$ sudo docker pull simonduq/contiki-ng
+$ docker pull simonduq/contiki-ng
 ```
 
 This will automatically download `simonduq/contiki-ng:latest`, which is the image used in Travis and which we recommend for development.
