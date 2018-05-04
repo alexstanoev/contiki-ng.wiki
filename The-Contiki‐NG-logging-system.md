@@ -20,7 +20,7 @@ To support per-module logging, `.c` files that implement must set the following:
 #define LOG_LEVEL LOG_LEVEL_INFO
 ```
 
-The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module. The log level is then set to `LOG_LEVEL_INFO`. For examples of multi-file modules, see e.g. the RPL-Lite `.c` files.
+The first line includes the logging module. The second line defines the string used as a prefix for all logs of this module (use max 10 chars, for aligned output). The log level is then set to `LOG_LEVEL_INFO`. For examples of multi-file modules, see e.g. the RPL-Lite `.c` files.
 
 To issue a log, use:
 ```c
