@@ -4,14 +4,14 @@ Getting Started with Contiki-NG for TI CC2538DK
 This guide's aim is to help you start using Contiki-NG for TI's CC2538 Development Kit. By
 CC2538DK we mean a TI CC2538 Evaluation Module (EM), either standalone and powered by USB or attached to a SmartRF06 Evaluation Board (EB) or Battery Board (BB). The general usage scenario assumes that the EM is attached to a SmartRF06EB and is powered by it.
 
-This guide assumes that you have basic understanding of how to use the command line and perform basic admin tasks on UNIX family OSs.
+This guide assumes that you have basic understanding of how to use the command line and perform basic admin tasks on Unix family OSs.
 
 Port Features
 =============
 The platform has the following key features:
 
  * Deep Sleep support with RAM retention for ultra-low energy consumption.
- * Native USB support (CDC-ACM). SLIP over UART for border routers is no longer a bottleneck.
+ * Native USB support (CDC-ACM).
  * DMA transfers for increased performance (RAM to/from RF, RAM to/from USB).
 
 In terms of hardware support, the following drivers have been implemented:
@@ -66,9 +66,9 @@ The platform has been developed and tested under Windows XP, Mac OS X 10.9.1 and
 
 Toolchain Installation
 -------------------
-The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. If you are using Instant Contiki-NG, you may have a version pre-installed in your system.
+The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. It is readily available in our [Docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker).
 
-The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version and the one being used by Contiki-NG's regression tests on Travis is shown below.
+The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version is shown below:
 
     $ arm-none-eabi-gcc --version
     arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
@@ -218,35 +218,6 @@ The file with a `.cc2538dk` extension is a copy of the `.elf` file.
 
 Use the Port
 ============
-The following examples are intended to work off-the-shelf:
-
-* Examples under `examples/cc2538dk`
-* Border router: `examples/ipv6/rpl-border-router`
-* Webserver: `examples/webserver-ipv6`
-
-We can also use the CoAP example from `examples/er-rest-example/`. However, the example's `Makefile` is slightly problematic at the time of writing this guide. As a workaround, open it and delete this entire block:
-
-    ifneq ($(TARGET), minimal-net)
-    ifneq ($(TARGET), native)
-    ifneq ($(TARGET), econotag)
-    ifneq ($(findstring avr,$(TARGET)), avr)
-    PROJECT_SOURCEFILES += static-routing.c
-    endif
-    endif
-    endif
-    endif
-
-The key is to prevent compilation of `static-routing.c`. If you're curious about more info, see the discussion here:
-<http://thread.gmane.org/gmane.os.contiki.devel/16543>
-
-and the related bug report here:
-<https://github.com/contiki-os/contiki/issues/87>
-
-Build your First Examples
--------------------------
-It is recommended to start with the `cc2538-demo` and `timer-test` examples under `examples/cc2538dk/`. These are very simple examples which will help you get familiar with the hardware and the environment.
-
-Strictly speaking, to build them you need to run `make TARGET=cc2538dk`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. Thus, for examples under the `cc2538dk` directory, you can simply run `make`.
 
 If you want to upload the compiled firmware to a node via the serial boot loader you need to manually enable the boot loader and then use `make cc2538-demo.upload`. On the SmartRF06 board you enable the boot loader by resetting the board (EM RESET button) while holding the `select` button. (The boot loader backdoor needs to be enabled on the chip for this to work, see README in the `tools/cc2538-bsl` directory for more info)
 
@@ -289,52 +260,6 @@ As discussed above, only `ieee-addr.c` will get recompiled for every build. Thus
     cp cc2538-demo.cc2538dk cc2538-demo-$image.cc2538dk && \
     touch foo.c; done
 
-
-Build a 6LoWPAN Testbed
------------------------
-Once you are familiar with the basics, get a mini 6LoWPAN testbed.
-
-Start by building a border router from `examples/ipv6/rpl-border-router`
-
-  * Turn on debugging output by changing `#define DEBUG DEBUG_NONE` to `#define DEBUG DEBUG_PRINT` in `border-router.c`.
-  * The border router's configuration (`project-conf.h`), sets the maximum size of the uIP buffer (`UIP_CONF_BUFFER_SIZE`). This is a bit restrictive for this platform: we can afford to allocate more memory of we want to. It's not necessary, but feel free to remove the lines below from `project-conf.h`, allowing the platform to use its own default value.
-
-        #ifndef UIP_CONF_BUFFER_SIZE
-        #define UIP_CONF_BUFFER_SIZE    140
-        #endif
-
-  * `make TARGET=cc2538dk`
-  * Flash your device with `border-router.cc2538dk` or `border-router.bin`.
-  * Connect device to Linux or OS X over its XDS port.
-  * `cd $(CONTIKI)/tools`
-  * `make tunslip6`
-  * `sudo $(CONTIKI)/tools/tunslip6 -s /dev/<device> fd00::1/64`
-  * The router will print its own IPv6 address. Use it below.
-
-        Got configuration message of type P
-        Setting prefix fd00::
-        created a new RPL dag
-        Server IPv6 addresses:
-         fd00::212:4b00:89ab:cdef
-         fe80::212:4b00:89ab:cdef
-
-  * `ping6 <address>`
-  * `curl -g "http://[<address-inside-the-brackets>]"` and the border router will serve you a web-page. Try from a browser too.
-
-Afterwards, build RPL nodes in `examples/cc2538dk/udp-ipv6-echo-server`
-
-  * If you are not reading node MAC addresses from the Info Page, make sure you assign a new MAC address for each node by passing `NODEID=xyz` to the make command line, as discussed in an earlier section.
-  * `make` (or `make NODEID=xyz`). You don't need to specify `TARGET=` as this is saved in `Makefile.target`
-  * Flash device with `udp-echo-server.cc2538dk` or `.bin`.
-  * If you want to see console output, connect the device to a PC over its XDS port. You don't need to do that though, this example will work on 'headless' nodes. This may be a good chance to try out your BB, if you have one.
-  * Repeat for more nodes, each one with a new `NODEID` if necessary.
-
-More things to play around with
-
-  * Feel free to throw some webservers in the mix. In `examples/webserver-ipv6`, run `make TARGET=cc2538dk NODEID=<value>`
-  * `ping6` and `netcat` the RPL nodes (the echo server listens on UDP 3000): `nc -6u <address> 3000`
-  * Retrieve a webpage from a node. Use `curl` as above, or you can `wget` or you can fire up a browser and navigate to the websever's address.
-
 Build a Sniffer - Live Traffic Capture with Wireshark
 -----------------------------------------------------
 There is a sniffer example in `examples/sensniff/`
@@ -348,11 +273,7 @@ Instructions on what to do with `sensniff` are in its README. Make sure to set t
 
 Advanced Topics
 ===============
-The platform's functionality can be customised by tweaking the various configuration directives in `platform/cc2538dk/contiki-conf.h`. Bear in mind that defines specified in `contiki-conf.h` can be over-written by defines specified in `project-conf.h`, which is a file commonly encountered in example directories.
-
-Thus, if you want to modify the platform's default behaviour, change values in `contiki-conf.h`. If you want to configure custom behaviour for a specific example, modify this example's `project-conf.h`.
-
-N.B. Some defines in `contiki-conf.h` are not meant to be modified.
+The platform's functionality can be customized by tweaking the various configuration directives in `platform/cc2538dk/contiki-conf.h`. See how the Contiki-NG configuration system works at [doc:configuration-system].
 
 Switching between UART and USB (CDC-ACM)
 ----------------------------------------
@@ -442,9 +363,9 @@ Setting this define to 1 will automatically set the following to 0:
 
 Code Size Optimisations
 -----------------------
-The build system currently uses optimization level `-Os`, which is controlled indirectly through the value of the `SMALL` make variable. This value can be overridden by example makefiles, or it can be changed directly in `platform/cc2538dk/Makefile.cc2538dk`.
+The build system currently uses optimization level `-Os`, which is controlled indirectly through the value of the `SMALL` make variable. This value can be overridden by example makefiles, or it can be changed directly in `arch/platform/cc2538dk/Makefile.cc2538dk`.
 
-Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this README, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `cpu/cc2538/Makefile.cc2538`.
+Historically, the `-Os` flag has caused problems with some toolchains. If you are using one of the toolchains documented in this page, you should be able to use it without issues. If for whatever reason you do come across problems, try setting `SMALL=0` or replacing `-Os` with `-O2` in `arch&cpu/cc2538/Makefile.cc2538`.
 
 More Reading
 ============
@@ -457,3 +378,4 @@ More Reading
 [cc2538]: http://www.ti.com/product/cc2538     "CC2538"
 [uniflash]: http://processors.wiki.ti.com/index.php/Category:CCS_UniFlash "UniFlash"
 [pandoc]: http://johnmacfarlane.net/pandoc/ "Pandoc - a universal document converter"
+[doc:configuration-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system
