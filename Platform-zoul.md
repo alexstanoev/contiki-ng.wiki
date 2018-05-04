@@ -87,6 +87,9 @@ Toolchain Installation
 -------------------
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. It is readily available in our [Docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker).
 
+See our [installation guidelines](https://github.com/contiki-ng/contiki-ng/wiki#setting-up-contiki-ng) for native install, Docker or Vagrant.
+
+
 The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version is shown below:
 
     $ arm-none-eabi-gcc --version
