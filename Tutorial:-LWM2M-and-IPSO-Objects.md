@@ -72,7 +72,7 @@ followed by:
 If you did not already setup a leshan server and a 6LoWPAN border-router, do that (description above) and
 configure the same security Identity and keys in the leshan server. Remember to take note of the registration endpoint so that you can get the correct name on that in the security configuration in leshan. If you are using a Zolertia firefly it might look like the following:
 
-<img src="images/leshan-security.png" alt="LWM2M illustration" width="400px">
+<img src="images/leshan-security.png" alt="Security configuration.">
 
 
 
