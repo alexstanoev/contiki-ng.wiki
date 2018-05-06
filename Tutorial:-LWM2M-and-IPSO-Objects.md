@@ -56,17 +56,17 @@ First some small changes in the configuration is needed, add the following to th
 #define COAP_DTLS_PSK_DEFAULT_KEY      "secretPSK"
 ```
 
-This will chabnge the registration to secure mode as it is coaps in the URI and identity and pre-shared key for DTLS is defined.
+This will change the registration to secure mode as it is CoAPs in the URI and identity and pre-shared key for DTLS is defined.
 
 Then do a distclean:
 ```bash
->make distclean
+$ make distclean
 ```
 
-followed by:
+Followed by:
 
 ```bash
->make TARGET=zoul BOARD=firefly-reva MAKE_WITH_DTLS=1 MAKE_COAP_DTLS_KEYSTORE=MAKE_COAP_DTLS_KEYSTORE_SIMPLE example-ipso-objects.upload 
+$ make TARGET=zoul BOARD=firefly-reva MAKE_WITH_DTLS=1 MAKE_COAP_DTLS_KEYSTORE=MAKE_COAP_DTLS_KEYSTORE_SIMPLE example-ipso-objects.upload
 ```
 
 If you did not already setup a leshan server and a 6LoWPAN border-router, do that (description above) and
