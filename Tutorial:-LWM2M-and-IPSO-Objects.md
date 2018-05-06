@@ -74,7 +74,7 @@ configure the same security Identity and keys in the leshan server. Remember to 
 
 <img src="images/leshan-security.png" alt="Security configuration.">
 
-Note: if you do not know the endpoint name you can run in unsecure mode first to see the name of the endpoint.
+Note: if you do not know the endpoint name you can run in non-secure mode first to see the name of the endpoint.
 
 ## References
 Here are some references to used standards and LWM2M servers.
