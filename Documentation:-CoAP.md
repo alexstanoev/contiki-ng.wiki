@@ -24,7 +24,10 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 * Max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`, default 64.
 * Max number of open transactions (e.g. sending a confirmable packet that needs to get an ACK) `COAP_MAX_OPEN_TRANSACTIONS`, default 4.
 * Max number of observers, `COAP_MAX_OBSERVERS`, default 3 (or `COAP_MAX_OPEN_TRANSACTIONS` - 1)
+* Using DTLS for encryption - MAKE_WITH_DTLS=1 when building the code.
 
+# CoAPs - Secure CoAP
+The default implementation of CoAP transport in Contiki-NG support both secure and non-secure CoAP. If you use Secure CoAP the transport will instead of just putting the packets straight into or receive from uip6 - go via TinyDTLS. For coap_sento it will use dtls_write instead of uip_udp_packet_sendto and on the receive side it will send in data using dtls_handle_message rather than using coap_receive. Later TinyDTLS will call input_from_peer with unencrypted data which is sent into the CoAP implementation using coap_receive.
 
 ## Limitations
 - Dedicated Observe buffers
