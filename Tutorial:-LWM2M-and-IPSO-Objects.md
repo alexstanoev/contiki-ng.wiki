@@ -58,8 +58,16 @@ First some small changes in the configuration is needed, add the following to th
 
 This will chabnge the registration to secure mode as it is coaps in the URI and identity and pre-shared key for DTLS is defined.
 
-Then do a distclean
-`>make distclean`
+Then do a distclean:
+```bash
+>make distclean
+```
+
+followed by:
+
+```bash
+>make TARGET=zoul BOARD=firefly-reva MAKE_WITH_DTLS=1 MAKE_COAP_DTLS_KEYSTORE=MAKE_COAP_DTLS_KEYSTORE_SIMPLE example-ipso-objects.upload 
+```
 
 ## References
 Here are some references to used standards and LWM2M servers.
