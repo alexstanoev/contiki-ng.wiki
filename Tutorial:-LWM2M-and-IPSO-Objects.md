@@ -1,12 +1,12 @@
-To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/ipso-objects/example-ipso-objects.c`.
+To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/lwm2m-ipso-objects/example-ipso-objects.c`.
 Build this example for instance on the TI Sensortag, as follows:
 ```bash
 $ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
 ```
 
 Then, program your device with the firmware (see documentation of the platform you are using).
-After that your node will register with the default lwm2m server address: `fd00::1`.
-To set a different address, define `LWM2M_SERVER_ADDRESS` from the `project-conf.h` file:
+After that your node will register with the default LWM2M server address: `fd00::1`.
+To set a different address, define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
 ```c
 #define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
 ```
@@ -69,8 +69,8 @@ Followed by:
 $ make TARGET=zoul BOARD=firefly-reva MAKE_WITH_DTLS=1 MAKE_COAP_DTLS_KEYSTORE=MAKE_COAP_DTLS_KEYSTORE_SIMPLE example-ipso-objects.upload
 ```
 
-If you did not already setup a leshan server and a 6LoWPAN border-router, do that (description above) and
-configure the same security Identity and keys in the leshan server. Remember to take note of the registration endpoint so that you can get the correct name on that in the security configuration in leshan. If you are using a Zolertia firefly it might look like the following:
+If you did not already setup a Leshan server and a 6LoWPAN border-router, do that (description above) and
+configure the same security Identity and keys in the Leshan server. Remember to take note of the registration endpoint so that you can get the correct name on that in the security configuration in Leshan. If you are using a Zolertia firefly it might look like the following:
 
 <img src="images/leshan-security.png" alt="Security configuration.">
 
