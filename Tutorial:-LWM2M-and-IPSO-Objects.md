@@ -69,6 +69,13 @@ followed by:
 >make TARGET=zoul BOARD=firefly-reva MAKE_WITH_DTLS=1 MAKE_COAP_DTLS_KEYSTORE=MAKE_COAP_DTLS_KEYSTORE_SIMPLE example-ipso-objects.upload 
 ```
 
+If you did not already setup a leshan server and a 6LoWPAN border-router, do that (description above) and
+configure the same security Identity and keys in the leshan server. Remember to take note of the registration endpoint so that you can get the correct name on that in the security configuration in leshan. If you are using a Zolertia firefly it might look like the following:
+
+[].
+
+
+
 ## References
 Here are some references to used standards and LWM2M servers.
 
