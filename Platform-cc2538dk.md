@@ -206,7 +206,7 @@ Software to Program the Nodes
 The CC2538 can be programmed via the jtag interface or via the serial boot loader on the chip.
 
 * On Windows:
-    * Nodes can be programmed with TI's ArmProgConsole or the [SmartRF Flash Programmer 2][smart-rf-flashprog]. The README should be self-explanatory. With ArmProgConsole, upload the file with a `.bin` extension. (jtag + serial)
+    * Nodes can be programmed with TI's [SmartRF Flash Programmer 2][smart-rf-flashprog]. You can use the `.bin` file or the `.hex` file. If you use the `.hex` file, you do not need to take any further action. However if you are using the `.bin`, you need to specify the correct address on flash to start writing the firmware. The default value in SmartRF flash programmer is `0x00200000`. If you are building with CFS support, you will need to change this to `0x00202000`. If you are building _without_ CFS, leave it as `0x00200000`. If you have changed the configuration of CFS (e.g. to increase its size), you will need to adjust the start address location accordingly. CFS support is currently enabled by default, so if you are having trouble getting your device to work, check the start address or programme your device using the `.hex` file.
     * Nodes can also be programmed via the serial boot loader in the cc2538. In `tools/cc2538-bsl/` you can find `cc2538-bsl.py` this is a python script that can download firmware to your node via a serial connection. If you use this option you just need to make sure you have a working version of python installed. You can read the README in the same directory for more info. (serial)
 
 * On Linux:
