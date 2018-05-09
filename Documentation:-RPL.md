@@ -53,7 +53,7 @@ Whenever heading a DIO, the node might chose to join the DAG. The first thing ne
 
 After enough probing, the node will select a neighbor as preferred parent. This is according to the selected Objective Function and metric. By default, MRHOF and ETX are used. There are a number of important configuration parameters for link estimation and Objective Function:
 * `LINK_STATS_CONF_INIT_ETX_FROM_RSSI`: this is part of the `link-stats` module. When set (default), nodes estimate their neighbors' link quality when first hearing from them, based on the RSSI of, e.g, an incoming DIO. For a deeper understanding of how this is calculated, as well as how link quality is later maintained, take a look at `link-stats.c`
-* `RPL_MRHOF_CONF_SQUARED_ETX`: when set, MRHOF will square the link ETX before adding it to the parent rank for path cost calculation. Enabled by default. This results in more reliable paths, as it penalizes higher link ETX. Stronger links are typically selected, at the expanse of longer paths and higher churn. Check out `rpl-mrhof.c` or `rpl-of0.c` for more configuration options.
+* `RPL_MRHOF_CONF_SQUARED_ETX`: when set, MRHOF will square the link ETX before adding it to the parent rank for path cost calculation. This results in more reliable paths, as it penalizes higher link ETX. Stronger links are typically selected, at the expanse of longer paths and higher churn. The feature is disabled by default, as the higher churn can result in unstable operation in networks with poor links. Check out `rpl-mrhof.c` or `rpl-of0.c` for more configuration options.
 
 ## Route registration
 
