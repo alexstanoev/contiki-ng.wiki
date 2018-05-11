@@ -22,6 +22,7 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 
 
 <img src="images/coap-transport.png" alt="coap-transport" width="400px">
+The default implementation of CoAP transport in Contiki-NG use uIP for incoming/outgoing UDP packets. The secure version with DTLS integration is shown in the illustration below.
 
 ## Configuration
 * Max size of CoAP messages is specified in `COAP_MAX_CHUNK_SIZE`, default 64.
