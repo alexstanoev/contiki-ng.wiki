@@ -32,6 +32,9 @@ The CoAP transport implementation hand over its incoming data to the CoAP stack 
 # CoAPs - Secure CoAP
 The default implementation of CoAP transport in Contiki-NG support both secure and non-secure CoAP. If you use Secure CoAP the transport will instead of just putting the packets straight into or receive from uip6 - go via TinyDTLS. For coap_sento it will use `dtls_write` instead of `uip_udp_packet_sendto` and on the receive side it will send in data using `dtls_handle_message` rather than using `coap_receive`. Later TinyDTLS will call `input_from_peer` with unencrypted data which is sent into the CoAP implementation using `coap_receive`.
 
+<img src="images/coap-dtls.png" alt="coap-transport" width="800px">
+The integration of DTLS in CoAP.
+
 ## Limitations
 - Dedicated Observe buffers
 - Optimize message struct variable access (directly access struct without copying)
