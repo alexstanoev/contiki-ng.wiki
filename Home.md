@@ -45,6 +45,7 @@ Online presence:
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH)
 * [6TiSCH 6top sublayer](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-6TiSCH-6top-sub-layer)
 * [6TiSCH scheduler Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
+* [IPv6 over BLE with BLEach](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-over-BLE)
 
 ## Storage systems
 * [Coffee File System](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Coffee)
