@@ -1,5 +1,5 @@
 # Overview
-In 2015, the IETF released the [RFC 7668](https://tools.ietf.org/html/rfc7668) that specifies how IPv6 packets can be exchanged using BLE connections (IPv6 over BLE). This Contiki extenstion implements [BLEach](http://www.iti.tugraz.at/BLEach), a fully open-source IPv6-over-BLE stack for Contiki. Currently, BLEach can be used for IPv6-over-BLE node devices that act as a BLE slave device.
+In 2015, the IETF released the [RFC 7668](https://tools.ietf.org/html/rfc7668) that specifies how IPv6 packets can be exchanged using BLE connections (IPv6 over BLE). This Contiki-NG extenstion implements [BLEach](http://www.iti.tugraz.at/BLEach), a fully open-source IPv6-over-BLE stack for Contiki-NG. Currently, BLEach can be used for IPv6-over-BLE node devices that act as a BLE slave device.
 
 It was developed by
 
@@ -37,7 +37,7 @@ Besides implementing rudimentary L2CAP support, this module handles fragmentatio
 # Using BLEach
 A simple IPv6-over-BLE UDP-client is included under `examples/ble/ipv6-client`.
 
-For IPv6-over-BLE support, IPv6 needs to be enabled and RPL needs to disabled in Contiki:
+For IPv6-over-BLE support, IPv6 needs to be enabled and RPL needs to disabled in Contiki-NG:
 ```
 MAKE_MAC = MAKE_MAC_BLE
 MAKE_NET = MAKE_NET_IPV6
