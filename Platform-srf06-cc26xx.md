@@ -231,7 +231,9 @@ start using it at some point, you will need to rename it:
 
 From `cpu/cc26xx/lib/cc26xxware/driverlib/timer.c` to `driverlib-timer.c`
 
-# Sensortag UART usage (with or without the Debugger Devpack)
+# Some Sensortag-specific notes
+
+## UART usage (with or without the Debugger Devpack)
 
 There are two ways to get debugging (printf etc) output from the Sensortag.
 
@@ -245,6 +247,19 @@ then to modify `board.h` in order to cross the RX and TX DIO mappings. (TX to
 the jumper configuration on P408 as discussed in
 [this thread](https://e2e.ti.com/support/wireless_connectivity/f/158/p/411992/1483824#1483824)
 on E2E. For this to work, you need to set `BOARD_CONF_DEBUGGER_DEVPACK` to 0.
+
+## External flash on the sensortag
+If you are trying to use the cc26xx-web-demo on a sensortag and you are getting:
+```
+CC26XX Web Demo Process
+CC26XX Web Server
+CC26XX CoAP Server
+CC26XX Net UART Process
+Could not open flash to load config
+```
+
+Quote from: http://processors.wiki.ti.com/index.php/Debug_DevPack_User_Guide
+> The CC2650 on the SensorTag uses the same I/O pin for SPI SCLK signal and JTAG TDI signal. The current firmware version of the XDS110 does not support the 2-pin c-JTAG standard, so it needs to use TDI and TDO in addition to TCK and TMS (full 4-pin JTAG). Due to this shared resource, it is not possible to access the external serial flash while debugging the SensorTag with the Debug DevPack.
 
 # IEEE vs Sub-GHz operation
 
