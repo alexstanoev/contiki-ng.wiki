@@ -11,7 +11,7 @@ $ sudo apt-get install docker-ce
 
 Make sure your user is added to the unix group `docker`:
 ```bash
-sudo usermod -aG docker your-user
+sudo usermod -aG docker <your-user>
 ```
 
 Log out, and log in again.
