@@ -1,4 +1,4 @@
-A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, world" to the serial port periodically. It illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, see [doc:programming].
+A number of example applications for Contiki-NG are provided under `examples` in the root directory. In this tutorial, we will show how the `hello-world` example works. This classic programming example will just print "Hello, world" to the serial port periodically. Take a look at the `hello-world.c` file to see the source code. This example illustrates how processes are defined, and how to make sure that the operating system automatically starts a process after booting up. To find out how this example is implemented, see [doc:programming].
 
 # Running the example as a native node
 
@@ -38,7 +38,7 @@ $ make TARGET=zoul BOARD=firefly PORT=<your-device-usb-port> hello-world.upload
 $ make TARGET=zoul BOARD=firefly PORT=<your-device-usb-port> login
 ```
 
-You should get the following output:
+You should get the following output (boot messages might not show up, unless you press the reset button on the device while the `login` command is already running):
 ```
 [INFO: Main      ] Starting Contiki-NG-4.0
 [INFO: Main      ]  Net: sicslowpan
