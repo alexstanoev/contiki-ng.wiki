@@ -82,6 +82,7 @@ Networking:
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
 * [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [LWM2M, IPSO objects, and NAT64](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
+* [LWM2M Queue Mode](https://github.com/contiki-ng/contiki-ng/wiki/LWM2M-and-IPSO-Objects-with-Queue-Mode)
 * [MQTT](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-MQTT)
 
 Simulation:
