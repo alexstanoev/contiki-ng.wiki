@@ -33,9 +33,7 @@ Online presence:
 * [UDP communication](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-UDP-communication)
 * [IPv6-less networking with NullNet](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-NullNet)
 * [A guide on porting Contiki-NG to new platforms](https://github.com/contiki-ng/contiki-ng/wiki/Porting-Contiki%E2%80%90NG-to-new-platforms)
-* API documentation (partial):
-  * Primary location: https://contiki-ng.readthedocs.io
-  * Alternative: https://contiki-ng.github.io/ngdoc/modules
+* API documentation (partial): https://contiki-ng.readthedocs.io
 
 ## Key networking modules and services
 
