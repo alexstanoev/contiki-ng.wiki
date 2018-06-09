@@ -21,7 +21,7 @@ Finally, the Queue Mode object can be added in the client's resource directory. 
 ```c
 #define LWM2M_QUEUE_MODE_OBJECT_CONF_ENABLED 1
 ```
-After doing all this, the `example-ipso-objects.c` can be compiled and programmed into the device as it was explained at the beginning of this tutorial. For the Queue Mode usage, the border router needs to be set up too. Using it, the device will try to register to the server using Queue Mode as binding mode. 
+After doing all this, the `example-ipso-objects.c` can be compiled and programmed into the device as it was explained in [tutorial:lwm2m]. For the Queue Mode usage, the border router needs to be set up too. Using it, the device will try to register to the server using Queue Mode as binding mode. 
 
 The last part is to set up the Leshan server to run with Queue Mode support. For doing that, run:
 ```bash
