@@ -1,7 +1,15 @@
 This tutorial assumes you have already run [tutorials:rpl].
 We will now set up a node as border router, acting not only as DAG root but also as Internet access point for all nodes in the network.
 
-First, program one or several nodes with `hello-world` (which has RPL enabled). Then, go to `examples/rpl-border-router`, compile and upload the example to the node you want to use as border router. The Makefile in this examples includes a number of targets that help setting up the border router on the host (e.g. linux) side. We will use target `connect-router`:
+First, program one or several nodes with `hello-world` (which has RPL enabled). Then, go to `examples/rpl-border-router`, compile and upload the example to the node you want to use as border router. The Makefile in this examples includes a number of targets that help setting up the border router on the host (e.g. linux) side.
+
+The connection with the border router is achieved using a tool called `tunslip6`. In this tutorial, we will use the make target `connect-router`. This make target will invoke `tunslip6` using some default parameters, including a default serial port name (`/dev/ttyUSB0`). If your device has enumerated using a different serial port name (which will almost certainly be the case on Mac OS), you will have to call `tunslip6` manually and provide the correct serial port name using the `-s` argument. For example, you may need to run:
+
+```
+sudo ../../tools/serial-io/tunslip6 -s /dev/tty.usbmodemL1001111 fd00::1/64
+```
+
+Using the `connect-router` target:
 ```
 $ make TARGET=zoul connect-router 
 sudo ../../tools/tunslip6 fd00::1/64
