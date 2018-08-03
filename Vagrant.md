@@ -45,3 +45,9 @@ If you want to enable the VirtualBox GUI, edit the `tools/vagrant/Vagrantfile`, 
   #   vb.memory = "1024"
   # end
 ```
+
+# Connecting USB devices to your vagrant guest image
+
+The instructions on how to achieve this largely depend on what virtualization environment you have chosen to use. For that reason, our setup will leave USB devices connected to your host OS. To connect a USB device to the vagrant image, you will have to use the recommended method for your virtualization environment.
+
+For example with VirtualBox you will first need to make sure the vagrant image is not running. If you have previously fired it up with `vagrant up`, shut it down with `vagrant halt`. Install the VirtualBox Extension Pack which will add USB support to VirtualBox. You then need to open the VirtualBox Manager, select your Vagrant VM and enable USB support for the guest. You can then connect/disconnect USB device as normal, or you can use filters that will allow USB devices to automatically connect to the vagrant image. When you are done re-boot your image.
