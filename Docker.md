@@ -37,15 +37,32 @@ export CNG_PATH=<absolute-path-to-your-contiki-ng>
 alias contiker="docker run --privileged --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti contiker/contiki-ng"
 ```
 
-# Usage
+# Launching and Exiting
 
+## Shell for new container
 To start a bash inside a new container, simply type:
 ```bash
 $ contiker
 ```
 
 You will be under `/home/user/contiki-ng` in the container, which is mapped to your local copy of Contiki-NG.
+
+## Additional shell for existing container
+Typing `contiker` as above will launch a new container. Sometimes it is useful to have multiple terminal sessions within a single container, e.g. to run a tunslip6 on one terminal and other commands on another one. To achieve this, start by running:
+
+```bash
+$ docker ps
+```
+This will present you with a list of container IDs. Select the ID of the container you wish to open a terminal for and then
+
+```bash
+$ docker exec -it <the ID>
+```
+
+## Exit
 To exit a container, use `exit`.
+
+# Usage
 
 From the container, you can directly go to an example project and build it (see [tutorial:hello-world]).
 It is also possible to run CI tests, e.g.:
@@ -81,7 +98,7 @@ To run a CI test:
 $ contiker bash -c "make -C tests/14-rpl-lite 01-rpl-up-route.testlog"
 ```
 
-If you need multiple terminal sessions within a given container, e.g. to run a tunslip6 on one and other commands on another one, you can simply install and use `tmux` or `screen` in the container using `apt-get`. 
+
 The user has `sudo` rights with no password (obviously sandboxed in the container).
 
 # On Windows
