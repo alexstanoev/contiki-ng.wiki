@@ -32,6 +32,17 @@ $ dos2unix contiki-ng/tools/vagrant/bootstrap.sh
 ```bash
 $ sudo ./contiki-ng/tools/vagrant/bootstrap.sh
 ```
+* Exit the SSH session
+
+* Restart the vagrant image.
+```bash
+$ vagrant reload
+``` 
+
+* Log in to the Vagrant image again
+```bash
+$ vagrant ssh
+``` 
 
 That's it :)
 You have a provisioned Linux box with all the required dependencies to get started with Contiki-NG.
