@@ -46,8 +46,35 @@ If you want to enable the VirtualBox GUI, edit the `tools/vagrant/Vagrantfile`, 
   # end
 ```
 
+# Making local modifications to your Vagrant image
+
+You may wish to make local modifications to the Vagrant image, to e.g. add to the list of directories to be shared between your computer and the Contiki-NG Vagrant image. The easy way to do this is by modifying the `Vagrantfile` in the Contiki-NG tree, but this will cause git to flag the file as changed. Alternatively, you can exploit [how Vagrant loads Vagrantfiles](https://www.vagrantup.com/docs/vagrantfile/):
+
+> An important concept to understand is how Vagrant loads Vagrantfiles. Vagrant actually loads a series of Vagrantfiles, merging the settings as it goes. This allows Vagrantfiles of varying level of specificity to override prior settings. 
+
+Therefore, you can for example modify (or create) `~/.vagrant.d/Vagrantfile` and extend the VM's configuration therein.
+
 # Connecting USB devices to your vagrant guest image
 
 The instructions on how to achieve this largely depend on what virtualization environment you have chosen to use. For that reason, our setup will leave USB devices connected to your host OS. To connect a USB device to the vagrant image, you will have to use the recommended method for your virtualization environment.
 
-For example with VirtualBox you will first need to make sure the vagrant image is not running. If you have previously fired it up with `vagrant up`, shut it down with `vagrant halt`. Install the VirtualBox Extension Pack which will add USB support to VirtualBox. You then need to open the VirtualBox Manager, select your Vagrant VM and enable USB support for the guest. You can then connect/disconnect USB device as normal, or you can use filters that will allow USB devices to automatically connect to the vagrant image. When you are done re-boot your image.
+## An example for VirtualBox
+In all cases, start by installing the VirtualBox Extension Pack which will add USB support to VirtualBox.
+
+### VirtualBox: Adding USB devices manually
+Make sure the vagrant image is not running. If you have previously fired it up with `vagrant up`, shut it down with `vagrant halt`. Install the VirtualBox Extension Pack which will add USB support to VirtualBox. You then need to open the VirtualBox Manager, select your Vagrant VM and enable USB support for the guest. You can then connect/disconnect USB device as normal, or you can use filters that will allow USB devices to automatically connect to the vagrant image. When you are done re-boot your image.
+
+### VirtualBox: Adding USB devices by configuring the Vagrant image
+You can configure the Vagrant image to enable USB support. Modify a `Vagrantfile` and add:
+
+```
+config.vm.provider "virtualbox" do |vb|
+  vb.customize ["modifyvm", :id, "--usb", "on"]
+end
+```
+
+You can also create a filter such that your USB device will connect automatically with the Vagrant image as soon as its plugged in. To achieve this, add this line to the virtualbox provider configuration block that you created above (Don't forget to select correct values for `name`, `vendorid` and `productid` below):
+
+```
+vb.customize ['usbfilter', 'add', '0', '--target', :id, '--name', '<a name for the filter>', '--vendorid', '<VID>', '--productid', '<PID>']
+```
