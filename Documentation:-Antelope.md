@@ -130,5 +130,5 @@ Next, we can issue various queries on the database relation. For example, the fo
 that we are querying for `recharge` and `eruption` attribute values. After the `FROM` keyword, we write the name of the database relation to query. After the `WHERE` keyword, we write a logical condition that might contain multiple subconditions connected through keywords such as `AND` and `OR`. The logical condition is the part that is compiled to LVM bytecode for efficient execution, as mentioned above. The query is terminated by a semicolon character.
 
 ```
-SELECT recharge, eruption FROM faithful WHERE recharge < 5000 AND eruption >= 60000 AND eruption < 70000;
+SELECT recharge, eruption FROM faithful WHERE recharge > 5000 AND eruption >= 60000 AND eruption < 90000;
 ```
