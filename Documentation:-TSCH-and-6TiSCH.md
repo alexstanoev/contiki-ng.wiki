@@ -54,8 +54,8 @@ This implementation can run with any network layer. In the IPv6+RPL case, `tsch-
 # Code structure
 
 The IEEE 802.15.4e-2012 frame format is implemented in:
-* `os/net/mac/frame802154.[ch]`: handling of frame version 2
-* `os/net/mac/frame802154-ie.[ch]`: handling of Information Elements
+* `os/net/mac/framer/frame802154.[ch]`: handling of frame version 2
+* `os/net/mac/framer/frame802154-ie.[ch]`: handling of Information Elements
 
 TSCH is implemented in:
 * `os/net/mac/tsch/tsch.[ch]`: TSCH management (association, keep-alive), processes handling pending
