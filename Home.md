@@ -59,7 +59,7 @@ Online presence:
 * [native: Contiki-NG as a native process](https://github.com/contiki-ng/contiki-ng/wiki/Platform-native)
 * [nrf52dk: Nordic Semiconductor nRF52 development kit](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52dk)
 * [openmote-cc2538: OpenMote cc2538](https://github.com/contiki-ng/contiki-ng/wiki/Platform-openmote-cc2538)
-* [simplelink: Simplelink](https://github.com/contiki-ng/contiki-ng/wiki/Platform-simplelink)
+* [simplelink: SimpleLink MCU Platform](https://github.com/contiki-ng/contiki-ng/wiki/Platform-simplelink)
 * [sky: Tmote Sky / TelosB](https://github.com/contiki-ng/contiki-ng/wiki/Platform-sky)
 * [srf06-cc26xx: TI cc26xx and cc13xx platforms](https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx)
 * [zoul: Zolertia Zoul platforms: Firefly, RE-mote and Orion](https://github.com/contiki-ng/contiki-ng/wiki/Platform-zoul)
