@@ -4,8 +4,6 @@ As all Continuous Integration tests in Travis are run in a Docker container, it 
 
 # Setup
 
-## Linux
-
 To get started, install Docker. On Ubuntu for instance (you'll need set up the repository; see [install-docker-ce] for details):
 ```bash
 $ sudo apt-get install docker-ce
@@ -17,22 +15,6 @@ sudo usermod -aG docker <your-user>
 ```
 
 Log out, and log in again.
-
-## Mac OS
-You can download Docker CE from https://www.docker.com/get-started or you can install it using homebrew:
-
-```bash
-$ brew install docker
-$ brew cask install docker
-```
-Launch the Docker app and confirm privileged access when it asks for it. Check for the Docker icon in your menu bar. Once its status says "Docker is running" you can execute docker command line commands:
-
-```bash
-$ docker ps
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-```
-
-# Download and execute the image
 
 Download the Contiki-NG image:
 ```bash
