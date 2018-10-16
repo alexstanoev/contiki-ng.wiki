@@ -24,7 +24,7 @@ RPL Lite is Contiki-NG's default RPL implementation. It started as a major rewri
 # RPL Lite: topology formation and configuration
 
 We review here how RPL Lite builds a topology and the configuration parameters that matter most in this process.
-For an extensive list of configuration parameters, see https://github.com/contiki-ng/contiki-ng/blob/master/os/net/rpl-lite/rpl-conf.h
+For an extensive list of configuration parameters, see https://github.com/contiki-ng/contiki-ng/blob/master/os/net/routing/rpl-lite/rpl-conf.h
 
 ## DAG Advertisement
 
