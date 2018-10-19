@@ -40,9 +40,10 @@ It has been tested on the following platforms:
   * NXP JN516x (`jn516x`, tested on hardware)
   * Tmote Sky (`sky`, tested on hardware and in cooja)
   * CC2538DK (`cc2538dk`, tested on hardware)
-  * Zolertia Zoul (`zoul`, tested on hardware)
+  * Zolertia Zoul (`zoul`, tested on hardware, both cc2538 and CC1200)
   * OpenMote-CC2538 (`openmote-cc2538`, tested on hardware)
   * CC2650 (`srf06-cc26xx`, tested on hardware)
+  * CC1310 (`srf06-cc26xx`, tested on hardware)
   * Cooja mote (`cooja`, tested with cooja)
 
 This implementation was present at the ETSI Plugtest
