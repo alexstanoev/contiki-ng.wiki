@@ -37,14 +37,15 @@ This implementation includes:
   * A drift compensation mechanism
 
 It has been tested on the following platforms:
-  * NXP JN516x (`jn516x`, tested on hardware)
-  * Tmote Sky (`sky`, tested on hardware and in cooja)
-  * CC2538DK (`cc2538dk`, tested on hardware)
-  * Zolertia Zoul (`zoul`, tested on hardware, both cc2538 and CC1200)
-  * OpenMote-CC2538 (`openmote-cc2538`, tested on hardware)
-  * CC2650 (`srf06-cc26xx`, tested on hardware)
-  * CC1310 (`srf06-cc26xx`, tested on hardware)
-  * Cooja mote (`cooja`, tested with cooja)
+  * NXP JN516x (`jn516x`)
+  * Tmote Sky (`sky`)
+  * CC2538DK (`cc2538dk`)
+  * Zolertia Zoul CC2538 (`zoul`)
+  * Zolertia Zoul CC1200 (`zoul`, sub-GHz, with timeslots ranging between 5.8 and 31.5ms)
+  * OpenMote-CC2538 (`openmote-cc2538`)
+  * CC2650 (`srf06-cc26xx`)
+  * CC1310 (`srf06-cc26xx`, sub-GHz, with 40ms timeslots)
+  * Cooja mote (`cooja`)
 
 This implementation was present at the ETSI Plugtest
 events in Prague in July 2015 and July 2017, and did successfully inter-operate with all
@@ -161,8 +162,11 @@ The following macros must be provided:
 * `RTIMERTICKS_TO_US(T)`: converts rtimer ticks to micro-seconds
 * `RADIO_DELAY_BEFORE_TX`: the delay between radio Tx request and SFD sent, in rtimer ticks
 * `RADIO_DELAY_BEFORE_RX`: the delay between radio Rx request and start listening, in rtimer ticks
-* optionally, `TSCH_CONF_DEFAULT_TIMESLOT_LENGTH`: the default TSCH timeslot length, useful i.e. for platforms
-too slow for the default 10ms timeslots.
+* `RADIO_DELAY_BEFORE_DETECT`: the delay between the end of SFD reception and the radio returning `1` to `receiving_packet()`
+* `RADIO_PHY_OVERHEAD`: the number of header and footer bytes of overhead at the PHY layer after SFD, e.g. `3` for 802.15.4 in the 2.4 GHz spectrum (1 for the length field and 2 for the CRC)
+* `RADIO_BYTE_AIR_TIME`: the air time for one byte in microsecond
+* optionally, `TSCH_CONF_DEFAULT_TIMESLOT_TIMING`: the default TSCH timeslot timing, useful i.e. for platforms
+slower or faster than 10ms timeslots (which are defined as `tsch_timeslot_timing_us_10000`).
 
 # Per-slot logging
 
