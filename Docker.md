@@ -57,7 +57,7 @@ $ docker ps
 This will present you with a list of container IDs. Select the ID of the container you wish to open a terminal for and then
 
 ```bash
-$ docker exec -it <the ID>
+$ docker exec -it <the ID> /bin/bash
 ```
 
 ## Exit
