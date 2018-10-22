@@ -64,17 +64,7 @@ To use the port you need:
   included [cc2538-bsl script](https://github.com/JelmerT/cc2538-bsl).
   Note that uploading over serial doesn't work for the Sensortag, you can use
   TI's SmartRF Flash Programmer in this case.
-* A toolchain to build firmware: The port has been developed and tested with
-  GNU Tools for ARM Embedded Processors (<https://launchpad.net/gcc-arm-embedded>).
-  The current recommended version and the one being used by Contiki's regression
-  tests on Travis is shown below.
-
-        $ arm-none-eabi-gcc --version
-        arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
-        Copyright (C) 2015 Free Software Foundation, Inc.
-        This is free software; see the source for copying conditions.  There is NO
-        warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
+* A toolchain to build firmware: If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native OS X](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)).
 * srecord (http://srecord.sourceforge.net/)
 * You may also need other drivers so that the SmartRF can communicate with your
 operating system and so that you can use the chip's UART for I/O. Please read
