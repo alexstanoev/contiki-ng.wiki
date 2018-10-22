@@ -23,13 +23,18 @@ an code/text editor. There are many alternatives so we leave that up to you!
 
 ### Install ARM compiler
 
-An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and _Zoul_. 
+An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and Zoul.
+
+You should download it from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads or you can grab an older version from launchpad.net.
 
 ```bash
-$ sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
-$ sudo apt update
-$ sudo apt install srecord gcc-arm-embedded
+$ wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-linux.tar.bz2
+$ tar xjf gcc-arm-none-eabi-5_2-2015q4-20151219-linux.tar.bz2
 ```
+
+This will create a directory named `gcc-arm-none-eabi-5_2-2015q4` in your current working dir. Add `<working-directory>/gcc-arm-none-eabi-5_2-2015q4/bin` to your path.
+
+You can also try using the latest version, but be prepared to get compilation warnings and/or errors.
 
 ### Install MSP430 compiler
 
