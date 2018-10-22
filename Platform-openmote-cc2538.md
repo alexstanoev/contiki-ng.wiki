@@ -31,17 +31,9 @@ To start using Contiki-NG with the OpenMote-CC2538, the following is required:
 
 Toolchain Installation
 -------------------
-The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports. It is readily available in our [Docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker).
+The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports.
 
-See our [installation guidelines](https://github.com/contiki-ng/contiki-ng/wiki#setting-up-contiki-ng) for native install, Docker or Vagrant.
-
-The platform is currently being used/tested with "GNU Tools for ARM Embedded Processors" (<https://launchpad.net/gcc-arm-embedded>). The current recommended version is shown below:
-
-    $ arm-none-eabi-gcc --version
-    arm-none-eabi-gcc (GNU Tools for ARM Embedded Processors) 5.2.1 20151202 (release) [ARM/embedded-5-branch revision 231848]
-    Copyright (C) 2015 Free Software Foundation, Inc.
-    This is free software; see the source for copying conditions.  There is NO
-    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native OS X](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)).
 
 Software to Program the Nodes
 -----------------------------
