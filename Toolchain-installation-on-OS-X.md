@@ -31,7 +31,9 @@ $ pip install intelhex pyserial python-magic
 
 ### Install the ARM GCC toolchain
 
-An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and Zoul. You should download it from launchpad.net: https://launchpad.net/gcc-arm-embedded. Follow the steps below to download the version used by our continuous integration on Travis.
+An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and Zoul.
+
+You should download it from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads or you can grab an older version from launchpad.net.
 
 ```bash
 $ wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
