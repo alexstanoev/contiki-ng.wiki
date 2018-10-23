@@ -139,12 +139,12 @@ Note that your host-based firewall may block connections on TCP Port 6000.
 1. install "Docker for Mac" or "Docker Toolbox on macOS"
 1. install XQuartz: `$ brew cask install xquartz`
 1. (option) install socat: `$ brew install socat`
-1. open XQuartz: `$ open a xquartz`
+1. open XQuartz: `$ open -a XQuartz`
 1. (option) map TCP Port 6000 of 127.0.0.1 to `/tmp/.X11-unix/X0`:
     ```
     $ socat TCP-LISTEN:6000,reuseaddr,fork,range=127.0.0.1/32 UNIX-CLIENT:/tmp/.X11-unix/X0
     ```
-1. run contiker: `$ contiker`
+1. run contiker: `$ contiker bash`
 
 `contiker` alias is a bit complex compared to one for a Linux system.
 Actually, we make `contiker` function instead of alias.
