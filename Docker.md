@@ -154,7 +154,7 @@ Put the following lines into `~/.profile` or similar below the `CNG_PATH` defini
 ```
 contiker () {
     COMMAND_STRING="
-        cp ~/dot.Xauthority ~/.Xauthority
+        cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
         DISPLAY_NAME=host.docker.internal:0
         export DISPLAY=\${DISPLAY_NAME}.0
         XAUTH_HEXKEY=`xauth list | head -n 1 | awk '{print $3}'`
@@ -163,8 +163,8 @@ contiker () {
     docker run --privileged                                                          \
                --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
                -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
-               -ti simonduq/contiki-ng                                               \
-               bash -c ${COMMAND_STRING}
+               -ti contiker/contiki-ng                                               \
+               bash -c "${COMMAND_STRING}"
 }
 ```
 
@@ -172,7 +172,7 @@ contiker () {
 ```
 contiker () {
     COMMAND_STRING="
-        cp ~/dot.Xauthority ~/.Xauthority
+        cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
         DISPLAY_NAME=`ifconfig vboxnet0 | awk '$1=="inet"{print $2}'`:0
         export DISPLAY=\${DISPLAY_NAME}.0
         XAUTH_HEXKEY=`xauth list | head -n 1 | awk '{print $3}'`
@@ -183,9 +183,8 @@ contiker () {
                -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
                --device=/dev/ttyUSB0                                                 \
                --device=/dev/ttyUSB1                                                 \
-               -ti simonduq/contiki-ng                                               \
-               bash -c ${COMMAND_STRING}
-
+               -ti contiker/contiki-ng                                               \
+               bash -c "${COMMAND_STRING}"
 }
 ```
 You need to enable USB devices in VirtualBox; start Virtualbox, and edit the settings for the machine running Docker to allow USB devices. You may want to download Oracle VM VirtualBox Extension Pack for USB 2.0 and USB 3.0 drivers.
