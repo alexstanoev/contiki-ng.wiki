@@ -130,6 +130,37 @@ Refer to [Docker for Mac vs. Docker Toolbox](https://docs.docker.com/docker-for-
 If you want to access USB devices from a Docker container, "Docker Toolbox on macOS" is the **only** choice as of writhing this.
 "Docker for Mac" doesn't support USB pass-through (https://docs.docker.com/docker-for-mac/faqs/#questions-about-dockerapp).
 
+## Without XQuartz
+If you don't need to run `cooja` with its GUI, the setup procedure becomes simple:
+
+1. install "Docker for Mac" or "Docker Toolbox on macOS"
+1. prepare `contiker` alias
+1. run contiker: `$ contiker bash`
+
+`contiker` alias you need is slightly different depending on your Docker solution. Note you need `CNG_PATH` definition as mentioned above.
+
+### for "Docker for Mac"
+```bash
+export CNG_PATH=<absolute-path-to-your-contiki-ng>
+alias contiker="docker run                                                           \
+               --privileged                                                          \
+               --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
+               -ti contiker/contiki-ng"
+```
+
+### for "Docker Toolbox on macOS"
+```bash
+export CNG_PATH=<absolute-path-to-your-contiki-ng>
+alias contiker="docker run                                                           \
+               --privileged                                                          \
+               --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
+               --device=/dev/ttyUSB0                                                 \
+               --device=/dev/ttyUSB1                                                 \
+               -ti contiker/contiki-ng"
+```
+
+## With XQuartz
+
 In order to access the X server from a Docker container, you need to use TCP because neither of the Docker solutions can handle Unix domain sockets properly.
 The option "Allow connections from network clients" in "Security" tab of "X11 Preferences" is for this purpose.
 You can open "X11 Preferences" by clicking "Preferences..." in XQuartz menu.
@@ -141,9 +172,10 @@ Note that your host-based firewall may block connections on TCP Port 6000.
 1. (option) install socat: `$ brew install socat`
 1. open XQuartz: `$ open -a XQuartz`
 1. (option) map TCP Port 6000 of 127.0.0.1 to `/tmp/.X11-unix/X0`:
-    ```
+    ```bash
     $ socat TCP-LISTEN:6000,reuseaddr,fork,range=127.0.0.1/32 UNIX-CLIENT:/tmp/.X11-unix/X0
     ```
+1. prepare `contiker` function
 1. run contiker: `$ contiker bash`
 
 `contiker` alias is a bit complex compared to one for a Linux system.
@@ -151,7 +183,8 @@ Actually, we make `contiker` function instead of alias.
 Put the following lines into `~/.profile` or similar below the `CNG_PATH` definition.
 
 ### for "Docker for Mac"
-```
+```bash
+export CNG_PATH=<absolute-path-to-your-contiki-ng>
 contiker () {
     COMMAND_STRING="
         cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
@@ -169,7 +202,8 @@ contiker () {
 ```
 
 ### for "Docker Toolbox on macOS"
-```
+```bash
+export CNG_PATH=<absolute-path-to-your-contiki-ng>
 contiker () {
     COMMAND_STRING="
         cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
