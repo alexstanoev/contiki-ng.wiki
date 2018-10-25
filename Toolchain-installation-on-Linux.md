@@ -8,7 +8,7 @@ This page describes how to do so, for a Linux development environment.
 Start by installing some necessary packages:
 ```bash
 $ sudo apt update
-$ sudo apt install build-essential doxygen git curl wireshark python-serial
+$ sudo apt install build-essential doxygen git curl wireshark python-serial srecord
 ```
 
 While installing Wireshark, select enable the feature that lets non-superuser capture packets (select "yes").
