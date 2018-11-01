@@ -7,7 +7,7 @@ This platform/CPU is in the process of being renamed:
 * Current name `srf06-cc26xx`: Used in releases v4.0, v4.1 and v4.2. Used in the pre-release `release-4.2` branch. Used in branch `develop` before 24 October 2018.
   * Platform code under `arch/platform/srf06-cc26xx`
   * CPU code under `arch/cpu/cc26xx-cc13xx`
-  * Platform-specific examples under `examples/platform-specific/cc26xx-cc13xx`
+  * Platform-specific examples under `examples/platform-specific/cc26xx`
 * New name `cc26x0-cc13x0`: Used in branch `develop` as of 24 October 2018.
   * Platform code under `arch/platform/cc26x0-cc13x0`
   * CPU code under `arch/cpu/cc26x0-cc13x0`
