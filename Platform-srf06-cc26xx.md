@@ -1,4 +1,7 @@
-# Important note: Read and understand before proceeding with this guide
+# Important Note
+
+### Before you proceed with reading this guide, make sure you have read and understood this section.
+
 This platform/CPU is in the process of being renamed:
 
 * Current name `srf06-cc26xx`: Used in releases v4.0, v4.1 and v4.2. Used in the pre-release `release-4.2` branch. Used in branch `develop` before 24 October 2018.
@@ -25,7 +28,7 @@ platform supports multiple boards:
 * CC1310 LaunchPad (relevant drivers under `launchpad/cc1310`)
 * CC1350 LaunchPad (relevant drivers under `launchpad/cc1350`)
 
-The CPU code, common for all boards, can be found under `$(CONTIKI)/cpu/cc26x0-cc13x)` (or `$(CONTIKI)/cpu/cc26xx-cc13xx` - see note at the start of this guide).
+The CPU code, common for all boards, can be found under `$(CONTIKI)/cpu/cc26x0-cc13x)` (or `$(CONTIKI)/cpu/cc26xx-cc13xx` - see [important note at the start of this guide][important-note].
 
 The port was developed and tested with CC2650s, but the intention is for it to
 work with the CC2630 as well. Thus, bug reports are welcome for both chips.
@@ -102,7 +105,7 @@ More details about those three examples can be found in their respective READMEs
 
 It is recommended to start with the `cc26xx-demo` example under `examples/platform-specific/cc26xx/`. This is a very simple example which will help you get familiar with the hardware and the environment.
 
-To build for this platform, you need to specify the correct value of the `TARGET` make variable. The value changes depending on your version of Contiki-NG (see note at the start of this page). Here we assume that you are using the current naming.
+To build for this platform, you need to specify the correct value of the `TARGET` make variable. The value changes depending on your version of Contiki-NG - see [important note at the start of this guide][important-note]. Here we assume that you are using the current naming (`srf06/cc26xx`).
 
 Strictly speaking, to build it you need to run `make TARGET=srf06-cc26xx BOARD=srf06/cc26xx`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. The `BOARD=` environment variable defaults to `srf06/cc26xx` (which is the SmartRF06 EB + CC26X0EM). Thus, for examples under the `cc26xx` directory, and when using the SmartRF06 EB, you can simply run `make`.
 
@@ -333,3 +336,4 @@ The chip will come out of low power mode by one of the following events:
 
 [smart-rf-flashprog]: http://www.ti.com/tool/flash-programmer "SmartRF Flash Programmer"
 [6lbr]: http://cetic.github.io/6lbr/
+[important-note]: https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx#important-note "Important note at the start of this page"
