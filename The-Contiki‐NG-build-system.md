@@ -11,9 +11,26 @@ After defining the project name and Contiki-NG path, the common makefile is simp
 
 To compile the hello-world application for a different platform, use the flag `TARGET`, e.g. with `TARGET=zoul`. On some platforms, an additional `BOARD` is necessary to further specify the target.
 
+# Build system output structure
+The build system will generate a number of files that will be placed in a number of locations. This guide uses the `hello-world` example as a use-case, but the output will be the same for all other examples.
+
+The build system will always put the final build output file (firmware) in the example's `.` directory. This is the firmware to use to programme your device (embedded targets) or to execute (native paltform). For the hello-world example, this will be called `hello-world.$(TARGET)` (e.g. `hello-world.native` or `hello-world.zoul`.
+
+The build system will also generate a `build/` directory, and within it various sub-directories, where it will place intermediate files. The logic is as follows:
+
+* A directory named `build/$(TARGET)` will always be created (e.g. `build/native` or `build/zoul`).
+* If the platform supports the `BOARD` make variable, then a board-specific sub-directory will also be created under `build/$(TARGET)`. For example `build/zoul/remote-reva` or `build/srf06-cc26xx/launchpad/cc2650`.
+* You may wish to switch between different configurations while building an example. For instance, you may wish to have a build to be used for debugging and testing and a separate build to be used for deployment. The Contiki-NG supports this through the `BUILD_DIR_CONFIG` make variable, to which you can assign different values for your different builds. If you do choose to use `BUILD_DIR_CONFIG`, then the build system will create a further subdirectory called `$(BUILD_DIR_CONFIG)/` under `build/$(TARGET)/[ $(BOARD) ]/`. For example `build/zoul/remote-reva/deploy` if you run `make BUILD_DIR_CONFIG=deploy`.
+* Lastly, a further sub-directory called `obj` will be created under `build/$(TARGET)/[ $(BOARD) ]/[ $(BUILD_DIR_CONFIG) ]`. For example `build/srf06-cc26xx/launchpad/cc2650/debug/obj`.
+
+With the above sub-directory structure in mind, the build system will output files as follows:
+* All compilation output files (`.o`) and dependency files (`.d`) will be placed under the `obj/` dir.
+* All link and post-processing out files (e.g. `hello-world.elf`, `hello-world.hex`, `hello-world.bin`) will be placed in `build/$(TARGET)/[ $(BOARD) ]/[ $(BUILD_DIR_CONFIG) ]`. In the same directory, you will often also file a `.map` file. Lastly, this directory will also always host a copy of the `hello-world.$(TARGET)` file.
+
+# Cleaning
 To clean built artifacts, use:
-* `clean`: cleans for `TARGET`
-* `distclean`: cleans for all Contiki-NG targets
+* `clean`: Removes all build output files for `TARGET`, including the entire `build/$(TARGET)` dir. There is currently no way to only clean files built for a specific `BOARD`.
+* `distclean`: Cleans all build output files for all Contiki-NG targets and also deletes the entire `build/` directory. It basically invokes `make TARGET=xyz clean` for all Contiki-NG supported platforms and once this has finished it then force-removes the `build/` directory.
 
 # More options
 
