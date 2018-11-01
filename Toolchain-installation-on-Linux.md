@@ -11,6 +11,8 @@ $ sudo apt update
 $ sudo apt install build-essential doxygen git curl wireshark python-serial srecord
 ```
 
+On recent Ubuntu releases, you may get an error `ifconfig: not found` and `netstat: not found` when trying to run `tunslip6`. If this is the case, use apt to install `net-tools`.
+
 While installing Wireshark, select enable the feature that lets non-superuser capture packets (select "yes").
 Now add yourself to the `wireshark` group:
 ```bash
