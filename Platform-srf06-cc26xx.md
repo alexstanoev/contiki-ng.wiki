@@ -28,7 +28,7 @@ platform supports multiple boards:
 * CC1310 LaunchPad (relevant drivers under `launchpad/cc1310`)
 * CC1350 LaunchPad (relevant drivers under `launchpad/cc1350`)
 
-The CPU code, common for all boards, can be found under `$(CONTIKI)/cpu/cc26x0-cc13x)` (or `$(CONTIKI)/cpu/cc26xx-cc13xx` - see [important note at the start of this guide][important-note].
+The CPU code, common for all boards, can be found under `$(CONTIKI)/cpu/cc26x0-cc13x0` (or `$(CONTIKI)/cpu/cc26xx-cc13xx` - see [important note at the start of this guide][important-note].
 
 The port was developed and tested with CC2650s, but the intention is for it to
 work with the CC2630 as well. Thus, bug reports are welcome for both chips.
