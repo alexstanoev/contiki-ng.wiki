@@ -1,3 +1,17 @@
+# Important note: Read and understand before proceeding with this guide
+This platform/CPU is in the process of being renamed:
+
+* Current name `srf06-cc26xx`: Used in releases v4.0, v4.1 and v4.2. Used in the pre-release `release-4.2` branch. Used in branch `develop` before 24 October 2018.
+  * Platform code under `arch/platform/srf06-cc26xx`
+  * CPU code under `arch/cpu/cc26xx-cc13xx`
+  * Platform-specific examples under `examples/platform-specific/cc26xx-cc13xx`
+* New name `cc26x0-cc13x0`: Used in branch `develop` as of 24 October 2018.
+  * Platform code under `arch/platform/cc26x0-cc13x0`
+  * CPU code under `arch/cpu/cc26x0-cc13x0`
+  * Platform-specific examples under `examples/platform-specific/cc26x0-cc13x0`
+
+While reading the guide below, you may have to use a different platform name depending on the version of Contiki-NG that you are using. The name `srf06-cc26xx` will be obsoleted in Release v4.3.
+
 # Getting Started with Contiki for TI CC13x0/CC26x0
 
 This guide's aim is to help you start using Contiki for TI's CC13x0/CC26x0. The
@@ -11,7 +25,8 @@ platform supports multiple boards:
 * CC1310 LaunchPad (relevant drivers under `launchpad/cc1310`)
 * CC1350 LaunchPad (relevant drivers under `launchpad/cc1350`)
 
-The CPU code, common for both platforms, can be found under `$(CONTIKI)/cpu/cc26xx-cc13xx`.
+The CPU code, common for all boards, can be found under `$(CONTIKI)/cpu/cc26x0-cc13x)` (or `$(CONTIKI)/cpu/cc26xx-cc13xx` - see note at the start of this guide).
+
 The port was developed and tested with CC2650s, but the intention is for it to
 work with the CC2630 as well. Thus, bug reports are welcome for both chips.
 Bear in mind that the CC2630 does not have BLE capability. Similar rules apply
@@ -86,6 +101,8 @@ More details about those three examples can be found in their respective READMEs
 ## Build your First Example
 
 It is recommended to start with the `cc26xx-demo` example under `examples/platform-specific/cc26xx/`. This is a very simple example which will help you get familiar with the hardware and the environment.
+
+To build for this platform, you need to specify the correct value of the `TARGET` make variable. The value changes depending on your version of Contiki-NG (see note at the start of this page). Here we assume that you are using the current naming.
 
 Strictly speaking, to build it you need to run `make TARGET=srf06-cc26xx BOARD=srf06/cc26xx`. However, the example directories contain a `Makefile.target` which is automatically included and specifies the correct `TARGET=` argument. The `BOARD=` environment variable defaults to `srf06/cc26xx` (which is the SmartRF06 EB + CC26X0EM). Thus, for examples under the `cc26xx` directory, and when using the SmartRF06 EB, you can simply run `make`.
 
