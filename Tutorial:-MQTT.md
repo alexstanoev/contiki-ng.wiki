@@ -110,6 +110,8 @@ Firstly, you will need establish network communication between your 6LoWPAN mesh
 Build the example for your device and program your device with the corresponding firmware. Once the device has connected to the mesh network, it will try to connect with an MQTT broker running at address `fd00::1`. If you have correctly set up your border router, your device should already have an interface with this address. Once the MQTT connection has been established, the device will start publishing periodically, in a fashion similar to what is shown above.
 
 # Control your device using MQTT subscriptions
+This functionality only supports MQTT QoS 0.
+
 The MQTT client will also subscribe to topic `iot-2/cmd/leds/fmt/json`.
 
 Using a terminal window, you can use `mosquitto_pub` to send a publish message to this topic in order to control your device.
