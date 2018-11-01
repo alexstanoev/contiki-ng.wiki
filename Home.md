@@ -62,7 +62,7 @@ Online presence:
 * [openmote-cc2538: OpenMote cc2538](https://github.com/contiki-ng/contiki-ng/wiki/Platform-openmote-cc2538)
 * [simplelink: TI SimpleLink MCU Platform](https://github.com/contiki-ng/contiki-ng/wiki/Platform-simplelink)
 * [sky: Tmote Sky / TelosB](https://github.com/contiki-ng/contiki-ng/wiki/Platform-sky)
-* [srf06-cc26xx: TI cc26x0 and cc13x0 platforms](https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx)
+* [cc26x0-cc13x0 / srf06-cc26xx: TI cc26x0 and cc13x0 platforms](https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx)
 * [zoul: Zolertia Zoul platforms: Firefly, RE-mote and Orion](https://github.com/contiki-ng/contiki-ng/wiki/Platform-zoul)
 
 # Tutorials
