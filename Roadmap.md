@@ -2,6 +2,7 @@
 The Contiki-NG Roadmap contains features and improvements that are currently in the pipeline and are worked on for the next or next few releases. You will find a list of all items currently on our roadmap at: [github:roadmap]. Please contact us if you have comments or suggestions.
 
 Per-release milestones are available below:
+* Release 4.3: Spring 2019 [github:milestone-4.3]
 * Release 4.2: Fall 2018 [github:milestone-4.2]
 * Release 4.1: Spring 2018 [github:milestone-4.1]
 * Release 4.0: Fall 2017 [github:milestone-4.0]
