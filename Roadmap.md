@@ -11,3 +11,4 @@ Per-release milestones are available below:
 [github:milestone-4.0]: https://github.com/contiki-ng/contiki-ng/issues?utf8=%E2%9C%93&q=is%3Aissue%20milestone%3A%22Version%204.0%22
 [github:milestone-4.1]: https://github.com/contiki-ng/contiki-ng/issues?utf8=%E2%9C%93&q=is%3Aissue%20milestone%3A%22Version%204.1%22
 [github:milestone-4.2]: https://github.com/contiki-ng/contiki-ng/issues?utf8=%E2%9C%93&q=is%3Aissue%20milestone%3A%22Version%204.2%22
+[github:milestone-4.3]: https://github.com/contiki-ng/contiki-ng/issues?utf8=%E2%9C%93&q=is%3Aissue%20milestone%3A%22Version%204.3%22
