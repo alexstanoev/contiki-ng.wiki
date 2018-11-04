@@ -19,6 +19,7 @@ Roadmap-related labels are used for issues that are used to document upcoming fu
 ### Bugs
 Issues that report a bug will have the `bug` label, plus a label that starts with `bug/`, followed by its severity:
 
+* `bug/vulnerability`: A security vulnerability. 
 * `bug/critical`: The bug affects critical functionality and does not have a workaround. Fixes for bugs in this category may be eligible for immediate merging with branch `master`. Example: Complete failure of a feature.
 * `bug/medium`: A bug that affects key functionality. A workaround is available, but it requires code modifications. Examples: A defect in the implementation of a networking protocol. A platform-independent example is not working for a specific platform.
 * `bug/low`: A bug that has a straightforward workaround.
