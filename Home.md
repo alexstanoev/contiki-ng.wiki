@@ -16,7 +16,7 @@ Online presence:
 * [Docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker)
 * [Vagrant image](https://github.com/contiki-ng/contiki-ng/wiki/Vagrant)
 * [Native toolchain installation (Linux)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux)
-* [Native toolchain installation (OS X)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)
+* [Native toolchain installation (macOS)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)
 * [IP64 setup with Jool](https://github.com/contiki-ng/contiki-ng/wiki/NAT64-for-Contiki%E2%80%90NG)
 * [The Contiki-NG build system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system)
 * [The Contiki-NG configuration system](https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system)
