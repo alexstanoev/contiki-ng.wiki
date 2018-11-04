@@ -261,7 +261,7 @@ You do not need to add tests for every single example/board combination, apply c
 
 If you are uncertain in terms of which `Makefile` to add your tests to, don't hesitate to get in touch.
 ## Add documentation
-if you are not planning to release the port then this section is of little relevance. However, if you _are_ planning to release your port and especially if you wish for it to be considered for upstream merge, you will be expected to provide the following:
+If you are not planning to release the port then this section is of little relevance. However, if you _are_ planning to release your port and especially if you wish for it to be considered for upstream merge, you will be expected to provide the following:
 
 * A basic how-to page on the wiki, similar to those listed under [The Contiki-NG platforms][wiki-platforms]. Make sure to name long-term maintainers.
 * README files in platform-specific examples.
