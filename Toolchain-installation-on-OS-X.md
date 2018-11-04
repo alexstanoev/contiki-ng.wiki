@@ -15,10 +15,10 @@ This guide makes extensive usage of [homebrew](https://brew.sh/). If you don't a
 $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (to build the API documentation), mosquitto (to test Contiki-NG's MQTT functionality), tuntap (for tunslip and to run native examples with networking), rlwrap (for shell history).
+Using homebrew, install a bunch of helper tools, such as git, srecord, doxygen (to build the API documentation), mosquitto (to test Contiki-NG's MQTT functionality), tuntap (for tunslip and to run native examples with networking), rlwrap (for shell history), python (python 3 for running scripts and pip).
 
 ```bash
-$ brew install git srecord doxygen uncrustify ant mosquitto wget libmagic rlwrap
+$ brew install git srecord doxygen uncrustify ant mosquitto wget libmagic rlwrap python
 $ brew tap caskroom/cask
 $ brew cask install tuntap
 ```
