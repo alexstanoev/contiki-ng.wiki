@@ -40,14 +40,12 @@ If you like to register with the demo server at Eclipse you can change the regis
 When you run a successful registration here you should see your device at the URL:
 http://leshan.eclipse.org
 
-# LWM2M with DTLS - Pre-shared keys
-DTLS is used to secure the communication with the registration server in LWM2M. Contiki-NG's LWM2M implementation supports using DTLS.
+# LWM2M with DTLS (pre-shared keys)
 
+Contiki-NG's LWM2M implementation supports DTLS, to secure the communication with the registration server in LWM2M.
 First some small changes in the configuration is needed, add the following to the project-conf.h:
-
 ```c
 #define LWM2M_SERVER_ADDRESS "coaps://[fd00::1]"
-
 #define COAP_DTLS_PSK_DEFAULT_IDENTITY "Client_identity"
 #define COAP_DTLS_PSK_DEFAULT_KEY      "secretPSK"
 ```
