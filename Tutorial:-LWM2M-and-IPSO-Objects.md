@@ -46,7 +46,7 @@ Contiki-NG's LWM2M implementation supports DTLS, to secure the communication wit
 First some small changes in the configuration are needed.
 Add the following to the project-conf.h:
 ```c
-#define LWM2M_SERVER_ADDRESS "coaps://[fd00::1]"
+#define LWM2M_SERVER_ADDRESS           "coaps://[fd00::1]"
 #define COAP_DTLS_PSK_DEFAULT_IDENTITY "Client_identity"
 #define COAP_DTLS_PSK_DEFAULT_KEY      "secretPSK"
 ```
