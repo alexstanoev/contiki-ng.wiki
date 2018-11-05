@@ -32,7 +32,7 @@ In the IPv6 case, you can select one of the three routing configurations by sett
 * `MAKE_ROUTING_RPL_CLASSIC`: The RPL-Classic implementation of RPL (see [doc:rpl]).
 
 # System configuration
-All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`.
+All other configuration parameters are set from the `.h` files. To set project-specific configurations, create a `project-conf.h` file inside the project directory. For instance, to enable TCP, set `#define UIP_CONF_TCP 1`. A list of commonly used configuration flags is shown in `os/contiki-default-conf.h`. After adding a `project-conf.h`, make sure to clean all build artifacts with `make distclean`.
 
 There are a number of different `.h` files included in the following order:
 * `module-macros.h`: For each module included in the build, a set of macros that are included first. Used to define constants values rather than to configure other Contiki-NG module parameters.
