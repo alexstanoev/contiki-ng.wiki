@@ -43,7 +43,8 @@ http://leshan.eclipse.org
 # LWM2M with DTLS (pre-shared keys)
 
 Contiki-NG's LWM2M implementation supports DTLS, to secure the communication with the registration server in LWM2M.
-First some small changes in the configuration is needed, add the following to the project-conf.h:
+First some small changes in the configuration are needed.
+Add the following to the project-conf.h:
 ```c
 #define LWM2M_SERVER_ADDRESS "coaps://[fd00::1]"
 #define COAP_DTLS_PSK_DEFAULT_IDENTITY "Client_identity"
