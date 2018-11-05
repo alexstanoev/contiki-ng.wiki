@@ -14,7 +14,7 @@ Pinging fe80::212:4b00:616:fc4
 Received ping reply from fe80::212:4b00:616:fc4, len 4, ttl 64, delay 31 ms
 ```
 
-If you enable INFO logs on your need (e.g., by typing `log ipv6 3` into the shell), you will see more information. On the source host side:
+If you enable INFO logs on your need (see [tutorial:logging]), you will see more information. On the source host side:
 ```
 > ping fe80::212:4b00:616:fc4
 Pinging fe80::212:4b00:616:fc4
@@ -51,3 +51,4 @@ Node IPv6 neighbors:
 [doc:configuration]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-configuration-system
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [tutorial:shell]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell
+[tutorial:logging]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging
