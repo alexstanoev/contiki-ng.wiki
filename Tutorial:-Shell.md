@@ -26,12 +26,17 @@ Available commands:
 '> reboot': Reboot the board by watchdog_reboot()
 '> ip-addr': Shows all IPv6 addresses
 '> ip-nbr': Shows all IPv6 neighbors
-'> log module level': Sets log level (0--4) for a given module (or "all"). For module "mac", level 4 also enables per-slot logg'> ping addr': Pings the IPv6 address 'addr'
-'> rpl-set-root 0/1 [prefix]': Sets node as root (on) or not (off). A /64 prefix can be optionally specified.
-'> rpl-status': Shows a summary of the current RPL state
-'> rpl-global-repair': Triggers a RPL global repair
+'> log module level': Sets log level (0--4) for a given module (or "all"). For module "mac", level 4 also enables per-slot logging.
+'> ping addr': Pings the IPv6 address 'addr'
+'> rpl-set-root 0/1 [prefix]': Sets node as root (1) or not (0). A /64 prefix can be optionally specified.
 '> rpl-local-repair': Triggers a RPL local repair
+'> rpl-refresh-routes': Refreshes all routes through a DTSN increment
+'> rpl-global-repair': Triggers a RPL global repair
+'> rpl-status': Shows a summary of the current RPL state
+'> rpl-nbr': Shows the RPL neighbor table
 '> routes': Shows the route entries
+'> radio help': Shows radio command usage.
+'> leds [on/off led]': Controls the leds.
 ```
 
 Note that depending on your compile-time configuration, different commands might show. For instance, 6TiSCH will come with its own shell commands. With the `log` command, if you enable logging for some modules (see [tutorial:logging]), you will have the ability to change the log level at run-time on a per-module basis, with e.g. `>log rpl 2`.
