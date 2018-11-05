@@ -5,7 +5,7 @@ $ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
 ```
 
 Then, program your device with the firmware (see documentation of the platform you are using).
-After that your node will register with the default LWM2M server address: `fd00::1`.
+After booting, your node will register with the default LWM2M server address: `fd00::1`.
 To set a different address, define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
 ```c
 #define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
