@@ -12,7 +12,6 @@ $ make distclean
 
 Now compile the firmware, flash a node, and connect to its serial interface (see [tutorial:hello-world]). Press enter to get a prompt:
 ```
-Command not found. Type 'help' for a list of commands
 0012.4b00.0616.0fcc>
 ```
 
