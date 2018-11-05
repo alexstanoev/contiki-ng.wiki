@@ -38,6 +38,8 @@ $ make TARGET=zoul BOARD=firefly PORT=<your-device-usb-port> hello-world.upload
 $ make TARGET=zoul BOARD=firefly PORT=<your-device-usb-port> login
 ```
 
+This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again. See [doc:toolchain-installation-linux]).
+
 You should get the following output (boot messages might not show up, unless you press the reset button on the device while the `login` command is already running):
 ```
 [INFO: Main      ] Starting Contiki-NG-4.0
@@ -47,14 +49,7 @@ You should get the following output (boot messages might not show up, unless you
 [INFO: Main      ] Tentative link-local IPv6 address fe80::212:4b00:60d:b200
 [INFO: Zoul      ] Zolertia Firefly revision B platform
 Hello, world
-```
-
-This will first program the IoT device with the compiled system firmware, and the connect to the first available serial port. Note that you may have to make arrangements in your OS to give permission to your user to access a particular serial port (on Linux, try `sudo adduser <username> dialout`, and the log off your session and in again. See [doc:toolchain-installation-linux]).
-
-To connect to a specific serial port (e.g., `/dev/ttyUSB3`), change the above command to
-
-```shell
-$ make TARGET=zoul BOARD=firefly MOTES=/dev/ttyUSB3 hello-world.upload login
+Hello, world
 ```
 
 # Running the example in Cooja
