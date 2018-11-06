@@ -45,6 +45,10 @@ The following `make` target are provided:
 * `%.s`: produces an assembly file from a given source file
 * `%.ramprof`: shows a RAM profile of a given firmware
 * `%.flashprof`: shows a Flash/ROM profile of a given firmware
+* `login`: view the serial output of the device connected to PORT
+* `serialview`: same as login, but prepend serial output with a unix timestamp
+* `serialdump`: same as serialview, but also save the output to a file
+* `motelist-all`: prints a list of connected devices
 * `usage` and `help`: show a brief help
 
 # Makefiles used in the Contiki-NG build system
