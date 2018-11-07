@@ -9,6 +9,8 @@ Online presence:
 * Twitter: https://twitter.com/contiki_ng
 * Web site: http://contiki-ng.org
 
+Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resources/contiki-ng-cheat-sheet.pdf)!
+
 # Documentation
 
 ## Setting up Contiki-NG
