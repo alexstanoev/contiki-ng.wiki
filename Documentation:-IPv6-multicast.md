@@ -61,8 +61,9 @@ To disable:
 ```
 You also need to make sure the multicast code gets built. Your example's
 (or platform's) Makefile should include this:
-
-        MODULES += os/net/ipv6/multicast
+```
+MODULES += os/net/ipv6/multicast
+```
 
 How to extend
 =============
