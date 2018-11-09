@@ -43,4 +43,12 @@ Access rules for `queuebuf`:
 * only from 6LoWPAN or below, but not from any layer above
 * outside of interrupt context, or from interrupt context if the `queuebuf` instance is protected with a lock (like in TSCH)
 
+When enabled, the `queuebuf` module will be initialised automatically by Contiki-NG. Depending on your platform's configuration, it may be possible to disable the `queuebuf` module by setting:
+
+```
+#define QUEUEBUF_CONF_ENABLED 0
+```
+
+Keep in mind that some Contiki-NG features strictly need the `queuebuf` module (e.g. CSMA, TSCH, 6LoWPAN fragmentation support), so you should only try to disable it if you do need any of this functionality.
+
 [doxygen:packetbuf]: https://contiki-ng.readthedocs.io/en/latest/_api/group__packetbuf.html
