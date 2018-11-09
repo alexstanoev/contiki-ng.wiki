@@ -90,7 +90,7 @@ To use the port you need:
 
 * A toolchain to build firmware:
 
-    * If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native OS X](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)).
+    * If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native mac OS](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)).
 
     * TI's [Code Composer Studio][ccs] can be used to build and debug
       Contiki-NG applications for the SimpleLink platform, which is especially
