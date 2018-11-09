@@ -52,10 +52,10 @@ $ make TARGET=zoul viewconf
 ##### "MAKE_ROUTING": __________________________ MAKE_ROUTING_RPL_LITE
 ----------------- C variables: -----------------
 ##### "PROJECT_CONF_PATH": _____________________ ><
-##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-NG-4.0"
-##### "IEEE802154_CONF_PANID":__________________ == 0xabcd
+##### "CONTIKI_VERSION_STRING": ________________ == "Contiki-NG-release/v4.2"
 ##### "FRAME802154_CONF_VERSION":_______________ == (0x01)
-##### "RF_CHANNEL": ____________________________ ><
+##### "IEEE802154_CONF_PANID":__________________ == 0xabcd
+##### "IEEE802154_CONF_DEFAULT_CHANNEL": _______ == 26
 ##### "QUEUEBUF_CONF_NUM": _____________________ == 8
 ##### "NBR_TABLE_CONF_MAX_NEIGHBORS": __________ == 16
 ##### "NETSTACK_MAX_ROUTE_ENTRIES": ____________ == 16
@@ -70,20 +70,24 @@ $ make TARGET=zoul viewconf
 ##### "UIP_CONF_ND6_AUTOFILL_NBR_CACHE": _______ == 1
 ##### "SICSLOWPAN_CONF_FRAG": __________________ == 1
 ##### "SICSLOWPAN_CONF_COMPRESSION": ___________ == SICSLOWPAN_COMPRESSION_IPHC
-##### "LOG_CONF_LEVEL_RPL": ____________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_TCPIP": __________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_IPV6": ___________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_6LOWPAN": ________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_NULLNET": ________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_MAC": ____________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_FRAMER": _________________ == LOG_LEVEL_NONE
-##### "LOG_CONF_LEVEL_6TOP": ___________________ == LOG_LEVEL_NONE
+##### "ENERGEST_CONF_ON": ______________________ == 0
+##### "LOG_CONF_LEVEL_RPL": ____________________ == 0
+##### "LOG_CONF_LEVEL_TCPIP": __________________ == 0
+##### "LOG_CONF_LEVEL_IPV6": ___________________ == 0
+##### "LOG_CONF_LEVEL_6LOWPAN": ________________ == 0
+##### "LOG_CONF_LEVEL_NULLNET": ________________ == 0
+##### "LOG_CONF_LEVEL_MAC": ____________________ == 0
+##### "LOG_CONF_LEVEL_FRAMER": _________________ == 0
+##### "LOG_CONF_LEVEL_6TOP": ___________________ == 0
+##### "LOG_CONF_LEVEL_COAP": ___________________ == 0
+##### "LOG_CONF_LEVEL_LWM2M": __________________ == 0
+##### "LOG_CONF_LEVEL_MAIN": ___________________ == 3
 ------------------------------------------------
 '==' Means the flag is set to a given a value
 '->' Means the flag is unset, but will default to a given value
 '><' Means the flag is unset and has no default value
 To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
-To view more C variables, edit ../../tools/viewconf.c
+To view more C variables, edit ../../tools/viewconf/viewconf.c
 ```
 
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-build-system
