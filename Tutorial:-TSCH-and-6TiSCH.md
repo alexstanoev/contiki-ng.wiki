@@ -41,7 +41,7 @@ You can run TSCH transparently with RPL ([tutorial:rpl] and [tutotiral:rpl-borde
 ## Enabling link-layer security
 
 Our implementation supports standard link-layer security as per IEEE 802.15.4-2015 and 6TiSCH minimal configuration. To include security support in the firmware, add the following to your `project-conf.h`:
-```
+```c
 #define LLSEC802154_CONF_ENABLED 1
 ```
 
