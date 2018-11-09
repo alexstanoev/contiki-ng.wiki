@@ -90,7 +90,7 @@ To view more Make variables, edit ../../Makefile.include, rule 'viewconf'
 To view more C variables, edit ../../tools/viewconf/viewconf.c
 ```
 
-[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki-NG-build-system
+[doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
 [doc:6tisch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH
 [doc:ipv6]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6
 [doc:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-RPL
