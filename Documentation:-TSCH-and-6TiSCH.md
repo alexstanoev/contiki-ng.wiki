@@ -99,7 +99,7 @@ To configure TSCH further, see the macros in `.h` files under `os/net/mac/tsch/`
 ## Using TSCH with Security
 
 To include TSCH standard-compliant security, set the following:
-```
+```c
 /* Enable security */
 #define LLSEC802154_CONF_ENABLED 1
 ```
