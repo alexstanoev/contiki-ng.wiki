@@ -50,15 +50,15 @@ Look in `os/net/ipv6/multicast/uip-mcast6-engines.h` for a list of supported
 multicast engines.
 
 To turn on multicast support, add this line in your `project-` or `contiki-conf.h`
-
-        #define UIP_MCAST6_CONF_ENGINE xyz
-
+```c
+#define UIP_MCAST6_CONF_ENGINE xyz
+```
   where xyz is a value from `uip-mcast6-engines.h`.
 
 To disable:
-
-        #define UIP_MCAST6_CONF_ENGINE 0
-
+```c
+#define UIP_MCAST6_CONF_ENGINE 0
+```
 You also need to make sure the multicast code gets built. Your example's
 (or platform's) Makefile should include this:
 
@@ -73,9 +73,9 @@ multicast operations (init, in, out).
 In order to extend multicast with a new engine, perform the following steps:
 
 - Open `uip-mcast6-engines.h` and assign a unique integer code to your engine
-
+```c
         #define UIP_MCAST6_ENGINE_FOO        xyz
-
+```
   - Include your engine's `foo.h`
 
 - In `foo.c`, implement:
@@ -83,9 +83,9 @@ In order to extend multicast with a new engine, perform the following steps:
   * `in()`
   * `out()`
   * Define your driver like so:
-
-        `const struct uip_mcast6_driver foo_driver = { ... }`
-
+```c
+const struct uip_mcast6_driver foo_driver = { ... }
+```
 - If you want to maintain stats:
   * Standard multicast stats are maintained in `uip_mcast6_stats`. Don't access
     this struct directly, use the macros provided in `uip-mcast6-stats.h` instead
@@ -100,11 +100,11 @@ In order to extend multicast with a new engine, perform the following steps:
   * Specify if you want to put RPL in MOP3 by defining
       `RPL_WITH_MULTICAST`: 1: MOP 3, 0: non-multicast MOP
   * Define your engine details
-
-            #define UIP_MCAST6             foo_driver
-            #define UIP_MCAST6_STATS       foo_stats
-            typedef struct foo_stats uip_mcast6_stats_t;
-
+```c
+#define UIP_MCAST6             foo_driver
+#define UIP_MCAST6_STATS       foo_stats
+typedef struct foo_stats uip_mcast6_stats_t;
+```
   * Optionally, add a configuration check block to stop builds when the
     configuration is not sane.
 
