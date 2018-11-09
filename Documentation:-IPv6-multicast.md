@@ -74,7 +74,7 @@ In order to extend multicast with a new engine, perform the following steps:
 
 - Open `uip-mcast6-engines.h` and assign a unique integer code to your engine
 ```c
-        #define UIP_MCAST6_ENGINE_FOO        xyz
+#define UIP_MCAST6_ENGINE_FOO        xyz
 ```
   - Include your engine's `foo.h`
 
