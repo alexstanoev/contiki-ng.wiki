@@ -43,4 +43,4 @@ Access rules for `queuebuf`:
 * only from 6LoWPAN or below, but not from any layer above
 * outside of interrupt context, or from interrupt context if the `queuebuf` instance is protected with a lock (like in TSCH)
 
-[doxygen:packetbuf]: https://contiki-ng.github.io/ngdoc/group__packetbuf.html
+[doxygen:packetbuf]: https://contiki-ng.readthedocs.io/en/latest/_api/group__packetbuf.html
