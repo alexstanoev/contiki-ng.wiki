@@ -77,6 +77,7 @@ Implements the 6TiSCH minimal configuration K1-K2 keys pair (needs updating to l
 rank -> join priority) as defined in the 6TiSCH minimal configuration.
 * `tsch-log.[ch]`: logging system for TSCH, including delayed messages for logging from slot operation interrupt.
 * `tsch-adaptive-timesync.c`: used to learn the relative drift to the node's time source and automatically compensate for it.
+* `tsch-timeslot-timing.c`: defines TSCH timeslot timing templates.
 * `tsch-const.h`: the constants required by TSCH.
 * `tsch-types.h`: the data types defined by TSCH.
 * `tsch-conf.h`: general configuration file for TSCH.
