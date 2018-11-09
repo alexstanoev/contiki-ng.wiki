@@ -11,6 +11,7 @@ Visit [tutorial:mqtt] for an example on how to use the MQTT client on your devic
 
 # Limitations
 * The implementation does not support MQTT QoS 2.
+* The implementation does not support reception of publish messages with QoS 1.
 * The implementation does not support MQTT over TLS.
 
 [mqtt-3-1-spec]: http://public.dhe.ibm.com/software/dw/webservices/ws-mqtt/mqtt-v3r1.html
