@@ -210,7 +210,7 @@ Which shows eight consecutive failed attempts (`st 2`, and transmission count in
 
 # Additional documentation
 
-1. [IEEE 802.15.4e-2012 ammendment][ieee802.15.4e-2012]
+1. [IEEE 802.15.4-2015][ieee802.15.4-2015]
 2. [IETF 6TiSCH Working Group][ietf-6tisch-wg]
 3. [A test procedure for Contiki-NG timers in TSCH][tsch-sync-test]
 
