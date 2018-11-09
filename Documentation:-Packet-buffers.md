@@ -45,7 +45,7 @@ Access rules for `queuebuf`:
 
 When enabled, the `queuebuf` module will be initialised automatically by Contiki-NG. Depending on your platform's configuration, it may be possible to disable the `queuebuf` module by setting:
 
-```
+```c
 #define QUEUEBUF_CONF_ENABLED 0
 ```
 
