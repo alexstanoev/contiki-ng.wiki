@@ -192,11 +192,9 @@ The Node ID is set from the last 16-bits of the 64-bit MAC address.
 1. [Datasheet: JN516x IEEE802.15.4 Wireless Microcontroller][jn516x-datasheet]
 2. [JN516x web page][jn516x-web]
 3. [JN5168 web page][jn5168-web]
-4. [JN516x user manuals][user-manuals]
 
 [jn516x-datasheet]: http://www.nxp.com/documents/data_sheet/JN516X.pdf
-[jn516x-web]: http://www.nxp.com/products/microcontrollers/product_series/jn516x
+[jn516x-web]: https://www.nxp.com/products/wireless/proprietary-ieee-802.15.4-based/support-resources-for-jn516x-mcus:SUPPORT-RESOURCES-JN516X-MCUS
 [jn5168-web]: http://www.nxp.com/products/microcontrollers/product_series/jn516x/JN5168.html
-[user-manuals]: http://www.nxp.com/technical-support-portal/#/tid=1,sid=,bt=,tab=usermanuals,p=1,rpp=,sc=,so=,jump=
 [NXP-802.15.4-software]: https://www.nxp.com/webapp/Download?colCode=JN-SW-4263-SDK&location=null
 [JennicModuleProgrammer]: https://github.com/WRTIOT/JennicModuleProgrammer
