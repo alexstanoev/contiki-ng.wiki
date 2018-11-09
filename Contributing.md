@@ -24,7 +24,8 @@ Please adhere to the following guidelines:
 * Doxygen comments are strongly encouraged.
 * Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files.
 * Write a descriptive pull request message. Explain the advantages and disadvantages of your proposed changes.
-
+* If your PR introduces changes that need reflected in some pages in the wiki, make sure to point out which wiki pages are affected as part of your PR message. Providing updated text for those pages is always welcome.
+ 
 # To which branch do I submit my PR?
 
 In compliance with our Gitflow process [doc:development-cycle]:
