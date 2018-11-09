@@ -90,7 +90,7 @@ the section ["Drivers" in the CC2538DK readme](https://github.com/contiki-os/con
 
 For additional help on how to set your system up, you may also find the guides below useful:
 * [Native toolchain installation (Linux)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux)
-* [Native toolchain installation (OS X)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)
+* [Native toolchain installation (mac OS)](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)
 
 # Examples
 
