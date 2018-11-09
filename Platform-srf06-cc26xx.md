@@ -82,7 +82,7 @@ To use the port you need:
   included [cc2538-bsl script](https://github.com/JelmerT/cc2538-bsl).
   Note that uploading over serial doesn't work for the Sensortag, you can use
   TI's SmartRF Flash Programmer in this case.
-* A toolchain to build firmware: If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native OS X](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-OS-X)).
+* A toolchain to build firmware: If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native mac OS](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)).
 * srecord (http://srecord.sourceforge.net/)
 * You may also need other drivers so that the SmartRF can communicate with your
 operating system and so that you can use the chip's UART for I/O. Please read
