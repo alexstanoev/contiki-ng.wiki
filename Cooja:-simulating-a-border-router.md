@@ -8,14 +8,14 @@ Then, add another mote type, e.g., `hello-world`.
 Add one node of each, and place the nodes such as they are within communication range:
 ![Cooja](https://contiki-ng.github.io/images/Cooja-br-2.png)
 
-To connect the border router to the outside world, we will use a "Serial Socket".
+To connect the border router to the outside world, we will use a *Serial Socket*.
 This will basically map the border router node's serial port to a UDP port on the host computer that runs Cooja.
-Right click on the border router in the "Network view", "More tools...", "Serial socket (SERVER)".
+Right click on the border router in the *Network view*, *More tools...*, *Serial socket (SERVER)*.
 This will create a new window in the Cooja GUI.
 By default the UDP port is `60001`.
 ![Cooja](https://contiki-ng.github.io/images/Cooja-br-3.png)
 
-Now click "Start" in the "Serial Socket" plugin, and then in the simulation control.
+Now click *Start* in the *Serial Socket* plugin, and then also in the simulation control to start the simulation.
 From a terminal in the same host that runs Cooja, go to `examples/rpl-border-router`, and run:
 ```bash
 $ make TARGET=cooja connect-router-cooja 
