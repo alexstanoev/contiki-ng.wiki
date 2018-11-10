@@ -44,7 +44,7 @@ Add the following to the project-conf.h:
 #define COAP_DTLS_PSK_DEFAULT_KEY      "secretPSK"
 ```
 
-This will change the registration to secure mode as it is CoAPs in the URI and identity and pre-shared key for DTLS is defined.
+This will change the registration to secure mode as it is CoAPs in the URI and identity and pre-shared key for DTLS is defined. The key needs to be entered in Leshan as hexadecimal - "secretPSK" is "73656372657450534b" in hex.
 
 Then do a distclean:
 ```bash
