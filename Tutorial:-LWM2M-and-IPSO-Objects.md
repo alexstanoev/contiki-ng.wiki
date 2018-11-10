@@ -10,13 +10,6 @@ To set a different address, define `LWM2M_SERVER_ADDRESS` in the `project-conf.h
 ```c
 #define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
 ```
-
-LWM2M offers a bootstrap option where the node first contacts a hardcoded server, and from there, obtain the server to actually register with.
-To enable bootstrapping, set the following flag:
-```c
-#define REGISTER_WITH_LWM2M_BOOTSTRAP_SERVER 1
-```
-
 In order to get anything registered you will need to setup a 6LoWPAN network with a border-router on an prefix and interface address such as `fd00::1/64` (see [tutorial:rpl-br]).
 Then also make sure that your LWM2M server is started and is listening on this interface (the tun interface corresponding to the 6LoWPAN network).
 Another option is to set up a globally routable IPv6 network so that you can register with any IPv6 enabled LWM2M server.
@@ -70,6 +63,14 @@ configure the same security Identity and keys in the Leshan server. Remember to 
 <img src="images/leshan-security.png" alt="Security configuration.">
 
 Note: if you do not know the endpoint name you can run in non-secure mode first to see the name of the endpoint.
+
+#Bootstrapping
+This tutorial describe how to setup a LWM2M client registering to a server with all security keys (or none)
+configured beforehand. LWM2M also offers a bootstrap option where the node first contacts a local server, and from there, obtain the server to actually register with. When bootstrapping the bootstrap server can also set the security keys that should be used for the other server connection.
+To enable bootstrapping in the Contiki-NG LWM2M client, set the following flag:
+```c
+#define REGISTER_WITH_LWM2M_BOOTSTRAP_SERVER 1
+```
 
 ## References
 Here are some references to used standards and LWM2M servers.
