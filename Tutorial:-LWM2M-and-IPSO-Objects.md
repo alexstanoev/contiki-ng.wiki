@@ -64,7 +64,7 @@ configure the same security Identity and keys in the Leshan server. Remember to 
 
 Note: if you do not know the endpoint name you can run in non-secure mode first to see the name of the endpoint.
 
-#Bootstrapping
+## Bootstrapping
 This tutorial describe how to setup a LWM2M client registering to a server with all security keys (or none)
 configured beforehand. LWM2M also offers a bootstrap option where the node first contacts a local server, and from there, obtain the server to actually register with. When bootstrapping the bootstrap server can also set the security keys that should be used for the other server connection.
 To enable bootstrapping in the Contiki-NG LWM2M client, set the following flag:
