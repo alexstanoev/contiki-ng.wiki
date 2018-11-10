@@ -20,7 +20,7 @@ tun0: flags=8851<UP,POINTOPOINT,RUNNING,SIMPLEX,MULTICAST> mtu 1500
 	inet6 fd00::1 prefixlen 64 tentative 
 	nd6 options=201<PERFORMNUD,DAD>
 	open (pid 19168)
-[INFO: Main      ] Starting Contiki-NG-develop/v4.2-30-g98f35fe09-dirty
+[INFO: Main      ] Starting Contiki-NG-develop/v4.2-30-g98f35fe09
 [INFO: Main      ] - Routing: RPL Lite
 [INFO: Main      ] - Net: tun6
 [INFO: Main      ] - MAC: nullmac
