@@ -217,8 +217,7 @@ More details regarding RTT can be found at https://www.segger.com/jlink-rtt.html
 
 Support
 =======
-This port is officially supported by Nordic Semiconductor. Please send bug 
-reports or/and suggestions to <wojciech.bober@nordicsemi.no>.
+For bug reports or/and suggestions please open a github issue.
 
 License
 =======
