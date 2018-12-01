@@ -51,19 +51,9 @@ In order to compile for the nRF52 DK platform you'll need:
     ```
     
 * An ARM compatible toolchain
-  The port has been tested with GNU Tools for ARM Embedded Processors 
-  version 5.2.1. 
-  
-  For Ubuntu you can use package version provided by your distribution:
-    ```
-    sudo apt-get install gcc-arm-none-eabi
-    ```
+The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports.
 
-  Alternatively, install the toolchain from PPA to get the latest version
-  of the compiler: https://launchpad.net/~team-gcc-arm-embedded/+archive/ubuntu/ppa
-  
-  For other systems please download and install toolchain available at 
-  https://launchpad.net/gcc-arm-embedded
+If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native mac OS](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)).
 
 * GNU make
 
