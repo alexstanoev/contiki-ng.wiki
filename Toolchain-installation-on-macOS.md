@@ -46,7 +46,7 @@ You can also try using the latest version, but be prepared to get compilation wa
 
 ### Install the MSP430 toolchain
 
-The best way to achieve this on OS X is through homebrew, using a formula provided in a tap. Follow the instructions here: https://github.com/beshrns/homebrew-mspgcc
+The best way to achieve this on OS X is through homebrew, using a formula provided in a tap. Follow the instructions here: https://github.com/tgtakaoka/homebrew-mspgcc
 
 ### Installing JN compiler
 Untested on OS X, but start by reading the JN page for instruction on setting up the JN compiler:
