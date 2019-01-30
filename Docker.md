@@ -1,4 +1,4 @@
-We provide a Docker image for Contiki-NG hosted on DuckerHub, as `contiker/contiki-ng`.
+We provide a Docker image for Contiki-NG hosted on DockerHub, as `contiker/contiki-ng`.
 The `Dockerfile` can be found in the Contiki-NG repository under `tools/docker`.
 As all Continuous Integration tests in Travis are run in a Docker container, it is easy to reproduce the testing environment locally via Docker.
 
@@ -49,7 +49,7 @@ $ contiker
 You will be under `/home/user/contiki-ng` in the container, which is mapped to your local copy of Contiki-NG.
 
 ## Additional shell for existing container
-Typing `contiker` as above will launch a new container. Sometimes it is useful to have multiple terminal sessions within a single container, e.g. to run a tunslip6 on one terminal and other commands on another one. To achieve this, start by running:
+Typing `contiker` as above will launch a new container. Sometimes it is useful to have multiple terminal sessions within a single container, e.g., to run a tunslip6 on one terminal and other commands on another one. To achieve this, start by running:
 
 ```bash
 $ docker ps
@@ -89,7 +89,7 @@ Or directly from the host (outside the container)
 $ contiker cooja
 ```
 
-It is also possible start a container to just run one command, e.g.:
+It is also possible to start a container to just run one command, e.g.:
 ```bash
 $ contiker bash -c ls
 ```
