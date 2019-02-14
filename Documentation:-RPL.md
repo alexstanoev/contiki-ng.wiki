@@ -65,7 +65,7 @@ Once a preferred parent is chosen, a node will then register itself through a DA
 
 After receiving a DAO-ACK, nodes know they are fully part of the network and reachable.
 Only then will they start advertising DIOs in turn, and let more nodes join, forming a multi-hop mesh network.
-* `RPL_CONF_LEAF_ONLY`: if this is set, the node will join but only as a leaf, i.e., it will not send any DIO and will never be selected as parent
+* `RPL_CONF_DEFAULT_LEAF_ONLY`: if this is set, the node will join but only as a leaf, i.e., it will not send any DIO and will never be selected as parent
 
 ## DAG maintenance
 
