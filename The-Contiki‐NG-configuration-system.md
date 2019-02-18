@@ -27,7 +27,7 @@ Regardless of the flag above, the `.h` file can specify their own implementation
 
 # Routing protocol
 In the IPv6 case, you can select one of the three routing configurations by setting `MAKE_ROUTING` as:
-* `MAKE_ROUTING_NONE`: No routing protocol.
+* `MAKE_ROUTING_NULLROUTING`: No routing protocol.
 * `MAKE_ROUTING_RPL_LITE` (default): The RPL-Lite implementation of RPL (see [doc:rpl]).
 * `MAKE_ROUTING_RPL_CLASSIC`: The RPL-Classic implementation of RPL (see [doc:rpl]).
 
