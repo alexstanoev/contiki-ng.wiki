@@ -31,9 +31,26 @@ $ pip install intelhex pyserial python-magic
 
 ### Install the ARM GCC toolchain
 
-An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK and Zoul.
+An ARM compiler is needed to compile for ARM-based platforms.
 
-You should download it from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads or you can grab an older version from launchpad.net.
+#### Using homebrew
+
+You can install the arm-gcc toolchain using homebrew.
+
+```bash
+# to tap the repository
+$ brew tap leojrfs/contiki-ng-arm
+# to install the toolchain
+$ brew install contiki-ng-arm-gcc-bin
+```
+
+This will automatically install the same version as the one currently installed in the [docker image](https://github.com/contiki-ng/contiki-ng/wiki/Docker) and used by our travis CI tests.
+
+The formula itself is hosted under [contiki-ng/homebrew-contiki-ng-arm](https://github.com/contiki-ng/homebrew-contiki-ng-arm)
+
+#### Manual Installation
+
+You should download the toolchain from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads or you can grab an older version from launchpad.net.
 
 ```bash
 $ wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-mac.tar.bz2
