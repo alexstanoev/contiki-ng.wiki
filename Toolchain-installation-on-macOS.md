@@ -39,7 +39,7 @@ You can install the arm-gcc toolchain using homebrew.
 
 ```bash
 # to tap the repository
-$ brew tap leojrfs/contiki-ng-arm
+$ brew tap contiki-ng/homebrew-contiki-ng-arm
 # to install the toolchain
 $ brew install contiki-ng-arm-gcc-bin
 ```
