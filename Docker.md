@@ -98,27 +98,28 @@ To run a CI test:
 ```bash
 $ contiker bash -c "make -C tests/14-rpl-lite 01-rpl-up-route.testlog"
 ```
-
-
 The user has `sudo` rights with no password (obviously sandboxed in the container).
-
-# On Windows
-
-Testing only on Windows 10. To get started, install Docker. On Windows for instance (see [install-windows-docker-ce] for details):
-1. Install VcXsrv v1.19.6.0 ([download-vcxsrv])
-2. Open PowerShell and set variable for DISPLAY
-```
-PS> Set-Variable -name DISPLAY <YOUR_LOCAL_IP:0.0>
-```
-3. Running your docker
-```
-PS> docker run --privileged --mount type=bind,source=/d/contiki-ng,destination=/
-home/user/contiki-ng -e DISPLAY=$DISPLAY -v /d/.X11-unix:/tmp/.X11-unix -v //dev/bus/usb:/dev/bus/usb -ti contiker/contiki-ng
-```
-`source=/d/contiki-ng` is your D:\contiki-ng directory on Windows contains contiki-ng repository.
 
 [tutorial:hello-world]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!
 [install-docker-ce]: https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce
+
+# On Windows
+## Prerequisites
+* [VcXsrv][download-vcxsrv]
+* [Docker for Windows][install-windows-docker-ce]; enable "Shared Drives" feature with a drive where you have contiki-ng local repository.
+
+## Limitations
+* Cannot use USB from a container as of writing (See: https://github.com/docker/for-win/issues/1018)
+* contiki-ng repository MUST NOT be cloned from a WSL environment (use [Git for Windows](https://gitforwindows.org/) or equivalent instead)
+
+## How to Run
+1. Start VcXsrv (run `XLaunch.exe`)
+1. Open `cmd.exe` (you can use PowerShell if you want)
+1. Hit the following command (replace `/c/Users/foobar/contiki-ng` with a location of contiki-ng local repository in your environment)
+```
+C:\> docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY="host.docker.internal:0.0" -ti contiker/contiki-ng
+```
+
 [install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
 [download-vcxsrv]:https://sourceforge.net/projects/vcxsrv/
 
