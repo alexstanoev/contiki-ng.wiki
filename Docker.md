@@ -119,6 +119,7 @@ The user has `sudo` rights with no password (obviously sandboxed in the containe
 ```
 C:\> docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY="host.docker.internal:0.0" -ti contiker/contiki-ng
 ```
+Tested with Windows 10, version 1809.
 
 [install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
 [download-vcxsrv]:https://sourceforge.net/projects/vcxsrv/
