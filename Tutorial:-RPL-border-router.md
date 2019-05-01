@@ -38,7 +38,7 @@ tun0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 [INFO: BR        ]   fe80::212:4b00:616:fcc
 ```
 
-This runs the program `tools/serial-io/unslip6`, which bridges the Contiki-NG border router to the host (here, Linux) via a tun interface (here, `tun0`). The default prefix is `fd00::1/64` (can be configured via the make `PREFIX` variable). Your host is assigned address `fd00::1`. The RPL border router, running on the node, has an auto-configured address which you can find out from the above logs. Let's try and ping it:
+This runs the program `tools/serial-io/tunslip6`, which bridges the Contiki-NG border router to the host (here, Linux) via a tun interface (here, `tun0`). The default prefix is `fd00::1/64` (can be configured via the make `PREFIX` variable). Your host is assigned address `fd00::1`. The RPL border router, running on the node, has an auto-configured address which you can find out from the above logs. Let's try and ping it:
 ```
 $ ping6  fd00::212:4b00:616:fcc
 PING fd00::212:4b00:616:fcc(fd00::212:4b00:616:fcc) 56 data bytes
