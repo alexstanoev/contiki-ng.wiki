@@ -55,7 +55,7 @@ With all of the above in mind, extra care needs to be taken when developing code
   * The circular linked list library (`circular-list.[ch]`),
   * The doubly-linked list library (`dbl-list.[ch]`),
   * The circular, doubly-linked list library (`dbl-circ-list.[ch]`).
-* Scheduling timers: The event timer (`etimer`) and callback timer (`ctimer`) libraries rely on list manipulation. For that reason, manipulating event and callback timers within an interrupt context is not safe.
+* Scheduling timers: The event timer (`etimer`), callback timer (`ctimer`) and trickle timer (`trickle-timer`) libraries rely on list manipulation. For that reason, manipulating event and callback timers within an interrupt context is not safe.
 * Watchdog timers should never be refreshed within an interrupt context: Calling `watchdog_periodic()` from inside an interrupt could result in a situation whereby a device never recovers from a firmware crash because its WDT is being refreshed frequently enough within an interrupt.
 
 [doc:processes]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events
