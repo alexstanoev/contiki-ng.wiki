@@ -27,7 +27,7 @@ Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resour
 ## Programming Contiki-NG
 
 * [Repository structure](https://github.com/contiki-ng/contiki-ng/wiki/Repository-structure)
-* [Processes and events](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
+* [Processes, events and interrupts](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
