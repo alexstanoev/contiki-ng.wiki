@@ -6,7 +6,7 @@ When a shared resource is only ever accessed from within the main thread context
 
 Things are more complicated when a shared resource can be accessed from within as well as from outside an interrupt context. In this case, developers need to make sure that the state of the resource remains consistent. To this end, Contiki-NG provides some fundamental synchronization primitives documented here.
 
-More details about Contiki-NG's multitasking model, process scheduler and contexts in [doc:multitasking]
+More details about Contiki-NG's multitasking model, process scheduler and contexts in [doc:multitasking].
 
 # Global Interrupt Manipulation
 Contiki-NG provides an API that allows enabling/disabling/restoring the global interrupt. Disabling the global interrupt should be avoided where possible, and in any case should only ever be done for very brief periods of time.
