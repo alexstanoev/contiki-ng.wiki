@@ -16,7 +16,7 @@ Since the Contiki-NG scheduler is cooperative, it will never force a context swi
 
 More information on how to implement processes and events can be found in [doc:processes].
 
-# The Contiki-NG scheduler and event dispatch
+# The Contiki-NG Scheduler and Event Dispatch
 
 The Contiki-NG model uses two types of events: Asynchronous and Synchronous.
 
@@ -25,6 +25,6 @@ The Contiki-NG model uses two types of events: Asynchronous and Synchronous.
 
 Contiki-NG also supports a polling mechanism. A _poll_ is a specific type of high-priority, asynchronous event dispatched to a single receiving process (cannot be broadcast).
 
-The kernel will schedule all polled processes before, as well as in-between dispatching an asynchronous event to a single receiving process. In the case of broadcast events, polling will happen 
+The kernel will schedule all polled processes before, as well as in-between asynchronous event dispatches. In the case of a broadcast event, polling will also happen between the dispatch of the event to two consecutive processes.
 
 [doc:processes]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events
