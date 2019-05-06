@@ -28,7 +28,8 @@ Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resour
 
 * [Repository structure](https://github.com/contiki-ng/contiki-ng/wiki/Repository-structure)
 * [Multitasking and scheduling](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multitasking-and-scheduling)
-* [Processes, events and interrupts](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
+* [Processes and events](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Processes-and-events)
+* [Synchronization primitives](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Synchronization-primitives)
 * [Timers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Timers)
 * [Memory management](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Memory-management)
 * [Packet buffers](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Packet-buffers)
