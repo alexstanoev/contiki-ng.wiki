@@ -87,6 +87,9 @@ The following steps really depend on your priorities. On most cases and dependin
 * A driver for your MCU's internal RNG, if it has one (API in [`os/lib/random.h`](https://github.com/contiki-ng/contiki-ng/tree/develop/os/lib/random.h)).
 * Drivers that will allow you to use external peripherals, for example SPI, I2C, ADC. A HAL is defined for SPI ([`os/dev/spi.h`](https://github.com/contiki-ng/contiki-ng/blob/develop/os/dev/spi.h)), but not for the rest (yet!).
 
+### Interrupt handlers
+If you are developing CPU code, you will almost certainly be required to implement hardware interrupt handlers. While doing so, please pay special attention to the fact that some Contiki-NG system and library functions are _not_ safe to run within an interrupt context. More details in [doc:multitasking-and-scheduling]. 
+
 ## Platform code
 If you are reading this, your CPU is either already supported by Contiki-NG, or you have already started adding support as per the instructions in the "[CPU code](#cpu-code)" section of this guide.
 
@@ -309,3 +312,4 @@ Feel free to ask your porting questions in the "Developers" room on [gitter](htt
 [wiki-contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing#new-platforms
 [doc:tsch]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-and-6TiSCH#porting-tsch-to-a-new-platform
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
+[doc:multitasking-and-scheduling]: https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Multitasking-and-scheduling#writing-interrupt-handlers
