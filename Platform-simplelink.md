@@ -9,6 +9,8 @@ microcontroller platform for wired and wireless devices, which provides a
 single software development environment for all SimpleLink devices. Currently,
 only the CC13xx and CC26xx device family is supported.
 
+**Please note, only Revision E for all CC13x2 and CC26x2 devices are currently supported. Support for Revision E is currently ongoing. Please refer to [the following E2E forum post](https://e2e.ti.com/support/wireless-connectivity/bluetooth/f/538/t/767769) to find out which revision your device is.**
+
 For the **CC13xx and CC26xx device family**, the following development boards
 are supported:
 
