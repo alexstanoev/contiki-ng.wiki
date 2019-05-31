@@ -9,7 +9,7 @@ microcontroller platform for wired and wireless devices, which provides a
 single software development environment for all SimpleLink devices. Currently,
 only the CC13xx and CC26xx device family is supported.
 
-**Please note, only Revision C for all CC13x2 and CC26x2 devices are currently supported. Support for Revision E is currently ongoing. Please refer to [the following E2E forum post](https://e2e.ti.com/support/wireless-connectivity/bluetooth/f/538/t/767769) to find out which revision your device is.**
+**Please note: Release v4.3 only supports Revision C for all CC13x2 and CC26x2 devices. For Revision E support you need to use branch `develop` as of 31th May 2019. Please refer to [the following E2E forum post](https://e2e.ti.com/support/wireless-connectivity/bluetooth/f/538/t/767769) to find out which revision your device is.**
 
 For the **CC13xx and CC26xx device family**, the following development boards
 are supported:
