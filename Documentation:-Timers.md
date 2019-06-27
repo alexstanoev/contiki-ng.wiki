@@ -4,7 +4,7 @@ All the timers build on the `clock` module, in charge of basic system time:
 * `timer`: a simple timer, without built-in notification (caller must check if expired). Safe from interrupt.
 * `stimer`: same as `timer`, but in seconds and with significantly longer wrapping period. Safe from interrupt.
 * `etimer`: schedules events to Contiki-NG processes. Unsafe from interrupt.
-* `etimer`: schedules calls to a callback function. Unsafe from interrupt.
+* `ctimer`: schedules calls to a callback function. Unsafe from interrupt.
 * `rtimer`: real-time task scheduling, with execution from ISR. Safe from interrupt.
 
 ## The Clock Module
