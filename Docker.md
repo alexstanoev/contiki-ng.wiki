@@ -110,7 +110,7 @@ The user has `sudo` rights with no password (obviously sandboxed in the containe
 
 ## Limitations
 * Cannot use USB from a container as of writing (See: https://github.com/docker/for-win/issues/1018)
-* contiki-ng repository MUST NOT be cloned from a WSL environment (use [Git for Windows](https://gitforwindows.org/) or equivalent instead)
+* contiki-ng repository MUST NOT be one which is cloned within a WSL environment and accessed by a path under `%LOCALAPPDATA%`. See [this post](https://devblogs.microsoft.com/commandline/do-not-change-linux-files-using-windows-apps-and-tools/) for this limitation.
 
 ## How to Run
 1. Start VcXsrv (run `XLaunch.exe`)
