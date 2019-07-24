@@ -121,8 +121,17 @@ C:\> docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng
 ```
 Tested with Windows 10, version 1809.
 
+You can run a Docker container from a WSL environment as well:
+1. Prepare `/etc/wsl.conf` to make WSL mount drives directly under `/` instead of under `/mnt` (see this [doc][wsl.conf] for further information)
+1. Place `contiki-ng` local repository somewhere other than under `%LOCALAPPDATA%`, for instance, `/c/Users/foobar/contiki-ng`
+1. Run the following command in a WSL shell
+```
+$ docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY=host.docker.internal:0.0 -ti contiker/contiki-ng
+```
+
 [install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
 [download-vcxsrv]:https://sourceforge.net/projects/vcxsrv/
+[wsl.conf]:https://docs.microsoft.com/en-us/windows/wsl/wsl-config#set-wsl-launch-settings 
 
 # On macOS
 
