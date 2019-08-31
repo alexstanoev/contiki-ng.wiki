@@ -1,4 +1,8 @@
-Contiki-NG's IPv6 stack supports multicast. We currently support three modes:
+Contiki-NG's IPv6 stack supports multicast. We currently support the following modes:
+
+* 'Multicast Protocol for Low-Power and Lossy Networks' (MPL)
+
+  This is an implementation of the algorithm described in [MPL (RFC 7731)][MPL]. MPL is routing-independent and therefore works with both storing and non-storing modes, both RPL-classic and RPL-lite.
 
 * 'Stateless Multicast RPL Forwarding' (SMRF)
 
@@ -23,7 +27,7 @@ Contiki-NG's IPv6 stack supports multicast. We currently support three modes:
    
   Trickle multicast is routing-independent and therefore works with both storing and non-storing modes, both RPL-classic and RPL-lite.
 
-More engines can (and hopefully will) be added in the future. The first addition is most likely going to be an updated implementation of [MPL (RFC 7731)][MPL].
+More engines can (and hopefully will) be added in the future.
 
 The Big Gotcha
 ==============
