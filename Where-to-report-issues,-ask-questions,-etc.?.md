@@ -10,7 +10,6 @@ A limitation of Gitter is that issues do not have their own thread, and that onl
 For confirmed issues, long-term feature request etc., consider opening a [Github issue](https://github.com/contiki-ng/contiki-ng/issues).
 This is suitable for:
 * Reporting issues;
-* Asking technical questions;
 * Keeping track of TODOs.
 
 When opening an issue:
