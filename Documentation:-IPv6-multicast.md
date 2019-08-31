@@ -27,6 +27,8 @@ Contiki-NG's IPv6 stack supports multicast. We currently support the following m
    
   Trickle multicast is routing-independent and therefore works with both storing and non-storing modes, both RPL-classic and RPL-lite.
 
+  This is basically an implementation of a very early version of the Internet Draft that eventually became [MPL (RFC 7731)][MPL]. It is retained since it has been tested much more extensively, but it will eventually be phased out in favour of the MPL engine.
+
 More engines can (and hopefully will) be added in the future.
 
 The Big Gotcha
