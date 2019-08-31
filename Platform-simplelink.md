@@ -198,6 +198,7 @@ commonly done using the `.upload` make target (e.g. `make
 hello-world.upload`), which automatically invokes `cc2538-bsl` with the
 correct arguments.
 
+This is currently only supported for the `x0` devices of the family (cc26x0, cc13x0), but not for the newer `x2` devices (e.g. cc1312r1 or cc1352p1).
 
 ### Device Enumeration
 
