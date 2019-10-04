@@ -1,5 +1,7 @@
 We have two forums for issues and questions: Gitter and Github, each with a different workflow.
 
+To ask generic "How do I?" questions, please use Gitter.
+
 # Gitter
 
 For informal, chat-like discussion, use the [Contiki-NG Gitter](https://gitter.im/contiki-ng). You'll be able to engage in live interactions, and might get your problem solved real quick! Join us in the `Developers` room for technical discussions as well as for more generic discussions about anything else related to Contiki-NG.
