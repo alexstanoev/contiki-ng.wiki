@@ -35,7 +35,7 @@ Then, it is a good idea to create an alias that will help start docker with all 
 On Linux, you can add the following to `~/.profile` or similar, for instance, to `~/.bashrc`:
 ```bash
 export CNG_PATH=<absolute-path-to-your-contiki-ng>
-alias contiker="docker run --privileged --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti contiker/contiki-ng"
+alias contiker="docker run --privileged --sysctl net.ipv6.conf.all.disable_ipv6=0 --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v /dev/bus/usb:/dev/bus/usb -ti contiker/contiki-ng"
 ```
 
 # Launching and Exiting
@@ -117,7 +117,7 @@ The user has `sudo` rights with no password (obviously sandboxed in the containe
 1. Open `cmd.exe` (you can use PowerShell if you want)
 1. Hit the following command (replace `/c/Users/foobar/contiki-ng` with a location of contiki-ng local repository in your environment)
 ```
-C:\> docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY="host.docker.internal:0.0" -ti contiker/contiki-ng
+C:\> docker run --privileged --sysctl net.ipv6.conf.all.disable_ipv6=0 --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY="host.docker.internal:0.0" -ti contiker/contiki-ng
 ```
 Tested with Windows 10, version 1809.
 
@@ -126,7 +126,7 @@ You can run a Docker container from a WSL environment as well:
 1. Place `contiki-ng` local repository somewhere other than under `%LOCALAPPDATA%`, for instance, `/c/Users/foobar/contiki-ng`
 1. Run the following command in a WSL shell
 ```
-$ docker run --privileged --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY=host.docker.internal:0.0 -ti contiker/contiki-ng
+$ docker run --privileged --sysctl net.ipv6.conf.all.disable_ipv6=0 --mount type=bind,source=/c/Users/foobar/contiki-ng,destination=/home/user/contiki-ng -e DISPLAY=host.docker.internal:0.0 -ti contiker/contiki-ng
 ```
 
 [install-windows-docker-ce]:https://docs.docker.com/docker-for-windows/install/
@@ -155,6 +155,7 @@ If you don't need to run `cooja` with its GUI, the setup procedure becomes simpl
 export CNG_PATH=<absolute-path-to-your-contiki-ng>
 alias contiker="docker run                                                           \
                --privileged                                                          \
+               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
                --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
                -ti contiker/contiki-ng"
 ```
@@ -164,6 +165,7 @@ alias contiker="docker run                                                      
 export CNG_PATH=<absolute-path-to-your-contiki-ng>
 alias contiker="docker run                                                           \
                --privileged                                                          \
+               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
                --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
                --device=/dev/ttyUSB0                                                 \
                --device=/dev/ttyUSB1                                                 \
@@ -205,6 +207,7 @@ contiker () {
         xauth add \${DISPLAY_NAME} . \${XAUTH_HEXKEY}
         $@"
     docker run --privileged                                                          \
+               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
                --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
                -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
                -ti contiker/contiki-ng                                               \
@@ -224,6 +227,7 @@ contiker () {
         xauth add \${DISPLAY_NAME} . \${XAUTH_HEXKEY}
         $@"
     docker run --privileged                                                          \
+               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
                --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
                -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
                --device=/dev/ttyUSB0                                                 \
