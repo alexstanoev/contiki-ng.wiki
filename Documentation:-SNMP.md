@@ -14,6 +14,9 @@ The SNMP implementation in Contiki-NG was designed to have a small code footprin
  - ```snmp-oid.{c,h}``` Contains the oid. It is responsible for encoding an oid from the struct into a buffer or vice versa.
  - ```snmp.{c,h}``` Contains the contiki process and the udp handler function.
 
+## Versions
+The current implementation of the SNMP engine only supports versions 1 and 2c of the protocol. The implementation only supports SNMP GET requests.
+
 ## Usage
 The SNMP module was implemented to be extremely easy to use without knowing the internals. The first step is to enable the module in the Makefile.
 ```
