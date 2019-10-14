@@ -51,6 +51,7 @@ Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resour
 * [6TiSCH scheduler Orchestra](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Orchestra)
 * [IPv6 over BLE with BLEach](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-IPv6-over-BLE)
 * [Communication security](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Communication-Security)
+* [SNMP](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-SNMP)
 
 ## Storage systems
 * [Coffee File System](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-Coffee)
