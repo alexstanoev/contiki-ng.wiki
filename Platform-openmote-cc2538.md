@@ -1,6 +1,12 @@
-OpenMote-CC2538 platform
-========================
-The OpenMote-CC2538 is based on TI's CC2538 SoC (System on Chip), featuring an ARM Cortex-M3 running at 16/32 MHz and with 32 kbytes of RAM and 256/512 kbytes of FLASH. It has the following key features:
+The OpenMote platform
+=====================
+The OpenMote platform is based on TI's CC2538 SoC (System on Chip), featuring an ARM Cortex-M3 running at 16/32 MHz and with 32 kbytes of RAM and 256/512 kbytes of FLASH.
+
+The OpenMote platform supports two boards:
+* The original OpenMote (`openmote-cc2538`)
+* The new OpenMote revision B (`openmote-b`). This board also features a sub-ghz radio, which is currently not supported. Support for this board was added in release 4.4 and is considered experimental.
+
+It has the following key features:
 
   * Standard Cortex M3 peripherals (NVIC, SCB, SysTick)
   * Sleep Timer (underpins rtimers)
@@ -30,7 +36,7 @@ To start using Contiki-NG with the OpenMote-CC2538, the following is required:
  * Software to upload images to the CC2538.
 
 Toolchain Installation
--------------------
+----------------------
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports.
 
 If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native mac OS](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)).
@@ -60,6 +66,10 @@ Build your First Examples
 -------------------------
 One can start with the platform-independent `examples/hello-world`.
 For a review of `make` targets see [doc:build-system].
+
+To build the example, run `make TARGET=openmote`. This will build for the default board `openmote-cc2538`. To switch between boards, use the `BOARD` variable. For example:
+
+`make TARGET=openmote BOARD=openmote-cc2538` or `make TARGET=openmote BOARD=openmote-b`
 
 If you want to upload the compiled firmware to a node via the serial boot loader you need first to either manually enable the boot loader.
 
@@ -139,7 +149,8 @@ Historically, the `-Os` flag has caused problems with some toolchains. If you ar
 
 Maintainers
 ===========
-The OpenMote-CC2538 is maintained by OpenMote Technologies.
-Main contributor: Pere Tuset <peretuset@openmote.com>
+The original OpenMote-CC2538 was developed by OpenMote Technologies. Main contributor: Pere Tuset <peretuset@openmote.com>
+
+Suipport for OpenMote B was developed by Anders Wallberg (@wallb)
 
 [doc:build-system]: https://github.com/contiki-ng/contiki-ng/wiki/The-Contiki%E2%80%90NG-build-system
