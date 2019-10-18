@@ -8,6 +8,7 @@ Online presence:
 * Gitter: https://gitter.im/contiki-ng
 * Twitter: https://twitter.com/contiki_ng
 * Web site: http://contiki-ng.org
+* Nightly testbed runs: http://contiki-ng.github.io
 
 Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resources/contiki-ng-cheat-sheet.pdf)!
 
