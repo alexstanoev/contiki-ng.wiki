@@ -44,7 +44,8 @@ $ wget https://hudson.eclipse.org/leshan/job/leshan/lastSuccessfulBuild/artifact
 $ java -jar ./leshan-server-demo.jar
 ```
 
-**On macos**
+**On macOS:**
+
 If you are running the Leshan server on macOS you may need to specify additional parameters:
 
 ```
