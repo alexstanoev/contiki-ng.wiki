@@ -21,9 +21,9 @@ When this process starts, it will create a virtual tunnel interface `tun0`. It w
 If you run the Leshan LWM2M server on the same computer things should just work. If you run the Leshan server in some other computer, or if you use a public server, then you will need to set the correct server address in the `example-ipso-objects` example as described above.
 
 ## For a wireless embedded device
-You can also use this example for instance on the TI Sensortag, as follows:
+You can also use this example on most Contiki-NG wireless embedded platforms, for instance on the TI Sensortag, as follows:
 ```bash
-$ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
+$ make TARGET=cc26x0-cc13x0 BOARD=sensortag/cc2650 example-ipso-objects
 ```
 
 Then, program your device with the firmware (see documentation of the platform you are using).
