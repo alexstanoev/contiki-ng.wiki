@@ -4,7 +4,7 @@ To make an application with LWM2M and IPSO Objects functionality you can start f
 Firstly, make sure that the `example-ipso-objects` example is configured with the correct server address. 
 By default, the example will assume the LWM2M server's address is `fd00::1`.
 
-In most cases you will not need to change this address (details later on in this page), but if you do need to change it , define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
+In most cases you will not need to change this address (details later on in this page), but if you do need to change it, define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
 ```c
 #define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
 ```
