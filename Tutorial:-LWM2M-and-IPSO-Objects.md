@@ -1,24 +1,56 @@
-To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/lwm2m-ipso-objects/example-ipso-objects.c`.
-Build this example for instance on the TI Sensortag, as follows:
+To make an application with LWM2M and IPSO Objects functionality you can start from the example: `examples/lwm2m-ipso-objects/example-ipso-objects.c`. You will also need a LWM2M server. You can run a Leshan LWM2M server on your computer, or you can use one that is publicly available.
+
+# Example IPSO objects LWM2M client
+Firstly, make sure that the `example-ipso-objects` example is configured with the correct server address. 
+By default, the example will assume the LWM2M server's address is `fd00::1`.
+
+In most cases you will not need to change this address (details later on in this page), but if you do need to change it , define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
+```c
+#define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
+```
+
+## For platform native
+You can now build this example for the native platform and run it:
+```bash
+$ make TARGET=native
+$ sudo ./example-ipso-objects.native 
+```
+
+When this process starts, it will create a virtual tunnel interface `tun0`. It will then register with the default LWM2M server address: `fd00::1`, which is the address of the `tun0` interface.
+
+If you run the Leshan LWM2M server on the same computer things should just work. If you run the Leshan server in some other computer, or if you use a public server, then you will need to set the correct server address in the `example-ipso-objects` example as described above.
+
+## For a wireless embedded device
+You can also use this example for instance on the TI Sensortag, as follows:
 ```bash
 $ make TARGET=srf06-cc26xx BOARD=sensortag/cc2650 example-ipso-objects
 ```
 
 Then, program your device with the firmware (see documentation of the platform you are using).
-After booting, your node will register with the default LWM2M server address: `fd00::1`.
-To set a different address, define `LWM2M_SERVER_ADDRESS` in the `project-conf.h` file:
-```c
-#define LWM2M_SERVER_ADDRESS "coap://[fd00::1]"
-```
-In order to get anything registered you will need to setup a 6LoWPAN network with a border-router on an prefix and interface address such as `fd00::1/64` (see [tutorial:rpl-br]).
-Then also make sure that your LWM2M server is started and is listening on this interface (the tun interface corresponding to the 6LoWPAN network).
+
+In order to get anything to happen you will need to setup a 6LoWPAN network with a border-router on a prefix and interface address, such as `fd00::1/64` (see [tutorial:rpl-br]).
+
+If you are running the LWM2M server on the same computer where you have the border router attached and if the border router's interface address is the default then things should again just work. If you have specified a different address for the `tun0` interface, then you will need to use that address as the server address in the `example-ipso-objects` example as described above.
+
 Another option is to set up a globally routable IPv6 network so that you can register with any IPv6 enabled LWM2M server.
 
-To setup a Leshan LWM2M server on the computer that runs the border router, try this:
+# LWM2M Server
+In all of the above scenarios, you will also need a LWM2M server. You can run one on your own computer or use one that is publicly available
+
+## On your computer
+Make sure that your LWM2M server is started and is listening on the address assigned to the `tun0` interface (the tun interface corresponding to the 6LoWPAN network). This will have been created by either the native LWM2M client process or by `tunslip6`). To setup and run a Leshan LWM2M server on your computer try this:
 ```bash
 $ wget https://hudson.eclipse.org/leshan/job/leshan/lastSuccessfulBuild/artifact/leshan-server-demo.jar
 $ java -jar ./leshan-server-demo.jar
 ```
+
+**On macos**
+If you are running the Leshan server on macOS you may need to specify additional parameters:
+
+```
+java -jar ./leshan-server-demo.jar -lh <tun0 IPv6 address> -slh <tun0 IPv6 address>
+```
+In the typical scenario discussed above, `<tun0 IPv6 address>` will be `fd00::1`
 
 To access the demo server go to http://localhost:8080 and you should see the registration page of the Leshan server.
 If everything is set up correctly, your device should show up on the Leshan server's device list.
