@@ -162,6 +162,8 @@ The Contiki-NG rtimer library provides scheduling and execution of real-time tas
 
 Unlike the other timer libraries in Contiki-NG, the real-time tasks pre-empt normal execution for the task to execute immediately. This sets some constraints for what can be done in real-time tasks because most functions do not handle preemption. Interrupt-safe functions such as `process_poll()` are always safe to use in real-time tasks but anything that might conflict with normal execution must be synchronized.
 
+**Contiki-NG currently supports only one active rtimer.** Among other things it means that if you use system functionality that has its own rtimer (for example, the TSCH stack), you will not be able to have rtimers at the application level.
+
 The API for the rtimer library is shown in the following table.
 
 | Function | Purpose |
