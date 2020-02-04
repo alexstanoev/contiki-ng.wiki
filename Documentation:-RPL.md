@@ -7,7 +7,7 @@ RPL supports different directions of traffic:
 * Downward routing: from the root to any node.
 * Any-to-any routing: where traffic flows between arbitrary pairs of nodes in the DODAG by routing upwards to their closest common ancestor (or the root in non-storing mode) in the DODAG, and then downward to the destination node.
 
-All upward routing is handled by having each node on the path toward the root forwarding traffic through a preferred parent. Downward routing can be handled with two different types of modes: non-storing and storing mode. For non-storing mode, IPv6 source routing is employed, which means that nodes do not have to store routing tables for nodes below them in the DODAG. On the other hand, packets can get large if many hops are along the path, whose addresses would then need to be embedded in the source routing header. For storing mode, routing tables are stored on each node, which can impose a significant memory footprint in large networks and be hard to maintain consistently, but there is on the other hand no need for potentially large source routing headers in the IPv6 packets.
+All upward routing is handled by having each node on the path toward the root forwarding traffic through a preferred parent. Downward routing can be handled with two different types of modes: non-storing and storing mode (see below).
 
 # Implementations
 
@@ -20,6 +20,47 @@ RPL Classic is the continuation of the original Contiki's RPL implementation: [C
 ## RPL Lite
 
 RPL Lite is Contiki-NG's default RPL implementation. It started as a major rewrite of the 2017 version of ContikiRPL, with a focus on the most important and stable functionality, as the community has experienced in many deployments and research experiments. RPL Lite removes support for storing mode in favor of non-storing mode, and removes the complexity of handling multiple instances and DODAGs. Through these changes, RPL Lite typically exhibits better performance and has a considerably smaller ROM footprint. On the flip side of these optimizations, it has a lower interoperability level with other implementations, which may use storing mode for instance.
+
+# Modes of operation (MOP)
+
+The different modes of operation refer to the different ways downward routing is done. However, they also have impact on TSCH Orchestra scheduling, on RAM usage on the nodes, and on packet sizes.
+
+## Storing mode
+
+For storing mode, routing tables are stored on each node, which can impose a significant memory footprint in large networks and be hard to maintain consistently, but there is on the other hand no need for potentially large source routing headers in the IPv6 packets.
+
+RPL-Lite does not support the storing mode. To enable the storing mode, select RPL-Classic in the Makefile:
+
+    MAKE_ROUTING = MAKE_ROUTING_RPL_CLASSIC
+
+The storing mode is the default for RPL-Classic. Alternatively, it can also be explicitly enabled with:
+
+    #define RPL_CONF_MOP RPL_MOP_STORING_NO_MULTICAST
+
+or, if multicast routing is desired, with:
+
+    #define RPL_CONF_MOP RPL_MOP_STORING_MULTICAST
+
+
+## Non-storing mode
+
+For non-storing mode, IPv6 source routing is employed, which means that nodes do not have to store routing tables for nodes below them in the DODAG. On the other hand, packets can get large if many hops are along the path, whose addresses would then need to be embedded in the source routing header. Note that packets traveling upwards are not affected - only downward packets get the extra headers!
+
+The DODAG root node still has to store the routing table of the whole network, so its memory usage will still be high in large networks.
+
+The Orchestra scheduler is also affected by the non-storing mode. The Orchestra rule `unicast_per_neighbor_rpl_storing` cannot be used in this mode, since it relies on routing information on each node.
+
+To enable the non-storing mode, either select RPL-Lite (where it is the default), or use this configuration:
+
+    #define RPL_CONF_MOP RPL_MOP_NON_STORING
+
+## Mode of operation 0 (MOP0)
+
+This mode disables all downward routing. To enable MOP0, explicitly turn off `RPL_CONF_WITH_STORING` and `RPL_CONF_WITH_NON_STORING`:
+
+    #define RPL_CONF_WITH_STORING           0
+    #define RPL_CONF_WITH_NON_STORING       0
+    #define RPL_CONF_MOP RPL_MOP_NO_DOWNWARD_ROUTES
 
 # RPL Lite: topology formation and configuration
 
