@@ -174,68 +174,44 @@ alias contiker="docker run                                                      
 
 ## With XQuartz
 
-In order to access the X server from a Docker container, you need to use TCP because neither of the Docker solutions can handle Unix domain sockets properly.
-The option "Allow connections from network clients" in "Security" tab of "X11 Preferences" is for this purpose.
-You can open "X11 Preferences" by clicking "Preferences..." in XQuartz menu.
-If you want to limit listening IP address, `socat` is an option.
+In order to access the X server from a Docker container, you need to use `socat` because neither of the Docker solutions can handle Unix domain sockets properly.
 Note that your host-based firewall may block connections on TCP Port 6000.
 
 1. install "Docker for Mac" or "Docker Toolbox on macOS"
-1. install XQuartz: `$ brew cask install xquartz`
-1. (option) install socat: `$ brew install socat`
+1. install XQuartz: `$ brew cask install xquartz` (may need reboot)
+1. install socat: `$ brew install socat`
+1. prepare `contiker` alias
 1. open XQuartz: `$ open -a XQuartz`
-1. (option) map TCP Port 6000 of 127.0.0.1 to `/tmp/.X11-unix/X0`:
+1. map TCP Port 6000 of 127.0.0.1 to the Unix-domain socket for XQuartz:
     ```bash
-    $ socat TCP-LISTEN:6000,reuseaddr,fork,range=127.0.0.1/32 UNIX-CLIENT:/tmp/.X11-unix/X0
+    $ socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\"
     ```
-1. prepare `contiker` function
 1. run contiker: `$ contiker bash`
 
-`contiker` alias is a bit complex compared to one for a Linux system.
-Actually, we make `contiker` function instead of alias.
 Put the following lines into `~/.profile` or similar below the `CNG_PATH` definition.
 
 ### for "Docker for Mac"
 ```bash
 export CNG_PATH=<absolute-path-to-your-contiki-ng>
-contiker () {
-    COMMAND_STRING="
-        cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
-        DISPLAY_NAME=host.docker.internal:0
-        export DISPLAY=\${DISPLAY_NAME}.0
-        XAUTH_HEXKEY=`xauth list | head -n 1 | awk '{print $3}'`
-        xauth add \${DISPLAY_NAME} . \${XAUTH_HEXKEY}
-        $@"
-    docker run --privileged                                                          \
-               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
-               --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
-               -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
-               -ti contiker/contiki-ng                                               \
-               bash -c "${COMMAND_STRING}"
-}
+alias contiker="docker run --privileged \
+  --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng \
+  --sysctl net.ipv6.conf.all.disable_ipv6=0 \
+  -e DISPLAY=docker.for.mac.host.internal:0 \
+  -ti contiker/contiki-ng"
 ```
 
 ### for "Docker Toolbox on macOS"
 ```bash
 export CNG_PATH=<absolute-path-to-your-contiki-ng>
-contiker () {
-    COMMAND_STRING="
-        cp \${HOME}/dot.Xauthority \${HOME}/.Xauthority
-        DISPLAY_NAME=`ifconfig vboxnet0 | awk '$1=="inet"{print $2}'`:0
-        export DISPLAY=\${DISPLAY_NAME}.0
-        XAUTH_HEXKEY=`xauth list | head -n 1 | awk '{print $3}'`
-        xauth add \${DISPLAY_NAME} . \${XAUTH_HEXKEY}
-        $@"
-    docker run --privileged                                                          \
-               --sysctl net.ipv6.conf.all.disable_ipv6=0                             \
-               --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng  \
-               -v ~/.Xauthority:/home/user/dot.Xauthority:ro                         \
-               --device=/dev/ttyUSB0                                                 \
-               --device=/dev/ttyUSB1                                                 \
-               -ti contiker/contiki-ng                                               \
-               bash -c "${COMMAND_STRING}"
-}
+alias contiker="docker run --privileged \
+  --mount type=bind,source=$CNG_PATH,destination=/home/user/contiki-ng \
+  --sysctl net.ipv6.conf.all.disable_ipv6=0 \
+  --device=/dev/ttyUSB0 \
+  --device=/dev/ttyUSB1 \
+  -e DISPLAY=docker.for.mac.host.internal:0 \
+  -ti contiker/contiki-ng"
 ```
+
 You need to enable USB devices in VirtualBox; start Virtualbox, and edit the settings for the machine running Docker to allow USB devices. You may want to download Oracle VM VirtualBox Extension Pack for USB 2.0 and USB 3.0 drivers.
 
 # Running out-of-tree-tests
