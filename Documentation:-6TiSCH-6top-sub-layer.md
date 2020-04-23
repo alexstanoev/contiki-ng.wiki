@@ -11,9 +11,9 @@ This is a Contiki-NG implementation of 6top, developed by:
 - Lijo Thomas, CDAC, lijo@cdac.in
 - Yasuyuki Tanaka
 
-It supports 6P (6top Protocol) of [draft-10](https://tools.ietf.org/html/draft-ietf-6tisch-6top-protocol-10)
+It supports [IETF RFC 8480](https://tools.ietf.org/html/rfc8480)
 except for concurrent 6P transactions described in [Section
-3.4.3](https://tools.ietf.org/html/draft-ietf-6tisch-6top-protocol-10#section-3.4.3).
+3.4.3](https://tools.ietf.org/html/rfc8480#section-3.4.3).
 
 # Code Structure
 
@@ -39,7 +39,7 @@ At this moment, allocated 6P neighbor states never be deleted automatically sinc
 way to decide to delete them. 6P neighbor state consists of SeqNum to be used
 for a next request (defined in sixp-nbr.c as `next_seqno`).
 
-Once the number of 6P neighbor states reaches to the `SIXTOP_6P_MAX_NEIGHBORS`,
+Once the number of 6P neighbor states reaches to the `NBR_TABLE_MAX_NEIGHBORS`,
 a transaction with a new neighbor may fail due to failure in allocating a 6P
 neighbor state or schedule generation inconsistency.
 
