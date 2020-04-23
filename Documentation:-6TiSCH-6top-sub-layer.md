@@ -90,4 +90,4 @@ SF can send a 6P packet by `sixp_output()`.
 # References
 
 1. [IETF 6TiSCH Working Group](https://datatracker.ietf.org/wg/6tisch)
-2. [6top Protocol (6P)](https://tools.ietf.org/html/draft-ietf-6tisch-6top-protocol)
+2. [6top Protocol (6P)](https://tools.ietf.org/html/rfc8480)
