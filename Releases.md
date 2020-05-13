@@ -1,4 +1,5 @@
 Release details:
+* Contiki-NG 4.4, October 2019: [githib:release-4.4].
 * Contiki-NG 4.3, May 2019: [githib:release-4.3].
 * Contiki-NG 4.2, November 2018: [githib:release-4.2].
 * Contiki-NG 4.1, May 2018: [githib:release-4.1].
