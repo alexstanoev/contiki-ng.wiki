@@ -14,3 +14,4 @@ For information about what is expected in next releases, see our roadmap [doc:ro
 [githib:release-4.1]: https://github.com/contiki-ng/contiki-ng/releases/tag/release%2Fv4.1
 [githib:release-4.2]: https://github.com/contiki-ng/contiki-ng/releases/tag/release%2Fv4.2
 [githib:release-4.3]: https://github.com/contiki-ng/contiki-ng/releases/tag/release%2Fv4.3
+[githib:release-4.4]: https://github.com/contiki-ng/contiki-ng/releases/tag/release%2Fv4.4
