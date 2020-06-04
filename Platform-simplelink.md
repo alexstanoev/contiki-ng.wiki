@@ -391,6 +391,13 @@ depending on what power constraints are set. When there are no events in the
 Contiki-NG event queue, the Power driver will put the CPU into the lowest
 possible power state.
 
+Because this platform's low-power operation is handled inside TI-provided drivers,
+the Contiki-NG energest module has no immediate way of determining the CPU's
+power state with accuracy. More specifically, it is impossible to distinguish
+between `ENERGEST_TYPE_LPM` and `ENERGEST_TYPE_DEEP_LPM`. When using the energest
+module for this platform, the value of `ENERGEST_TYPE_DEEP_LPM` will always be
+zero; this is expected behaviour. All time spent by the CPU in any low-power mode
+will be captured under `ENERGEST_TYPE_LPM`.
 
 # SimpleLink Software Environment
 
