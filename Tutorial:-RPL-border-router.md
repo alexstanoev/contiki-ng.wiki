@@ -1,3 +1,5 @@
+> _See [tutorial:cooja-border-router] instead if you want connect to a network of nodes simulated in Cooja._
+
 This tutorial assumes you have already run [tutorials:rpl].
 We will now set up a node as border router, acting not only as DAG root but also as Internet access point for all nodes in the network.
 
@@ -107,3 +109,5 @@ Projects with this module can be compiled to either a native border router (use 
 If you take a closer look to `examples/rpl-border-router`, it basically uses the border router module, with a Web server on top for servicing the list of routes over HTTP.
 
 [tutorials:rpl]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL
+
+[tutorial:cooja-border-router]: https://github.com/contiki-ng/contiki-ng/wiki/Cooja:-simulating-a-border-router
