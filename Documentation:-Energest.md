@@ -1,4 +1,6 @@
-The [Energest](https://dl.acm.org/citation.cfm?id=1278979) module provides a lightweight, software-based energy estimation for resource-constrained IoT devices. By tracking the time various hardware components such as the radio is turned on, and by knowing the power consumption of the component, it is possible to estimate the energy consumption.
+> See also: getting started with the Simple Energest system service at [tutorial:simple-energest]
+
+The [Energest](https://dl.acm.org/citation.cfm?id=1278979) module can be used to implement lightweight, software-based energy estimation approach for resource-constrained IoT devices. By tracking the time various hardware components such as the radio is turned on, and by knowing the power consumption of the component, it is possible to estimate the energy consumption.
 
 ## The Energest Module
 
@@ -71,6 +73,9 @@ By default, the Energest module will use the [the Rtimer Library](https://github
 
 ## Using the Energest Module
 
-For an example how to use Energest from an application, see [tutorial:energest].
+For an example how to use the Contiki-NG system service called use Simple Energest, see [tutorial:simple-energest].
 
+If need more features than the Simple Energest can provide, see [tutorial:energest] for an example how to directly use Energest from an application.
+
+[tutorial:simple-energest]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
 [tutorial:energest]: https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring
