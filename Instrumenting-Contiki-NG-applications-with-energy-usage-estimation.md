@@ -124,7 +124,7 @@ Let's assume that you have a `COOJA.testlog` file formatted like this:
 ```
 
 Here is a Python code that parses the log output, computes the summary metrics for each node and prints them:
-```
+```python
 INPUT_FILE = "COOJA.testlog"
 
 # From Z1 node datasheet
