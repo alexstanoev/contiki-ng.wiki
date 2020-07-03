@@ -1,6 +1,6 @@
 > See also: documentation of the Energest API at [doc:energest].
 
-Contiki-NG includes [Energest](https://dl.acm.org/citation.cfm?id=1278979) module for a lightweight, software-based energy usage estimation. The Energest module accounts the time a system has spent in various states. Using this information together with a system's hardward power consumption model, the developer can estimate the energy consumption of the system.
+Contiki-NG includes [Energest](https://dl.acm.org/citation.cfm?id=1278979) module which can be used to implement lightweight, software-based energy estimation approach for resource-constrained IoT devices. The Energest module accounts the time a system has spent in various states. Using this information together with a system's hardware power consumption model, the developer can estimate the energy consumption of the system.
 
 ## Using the Energest Module
 
@@ -48,7 +48,7 @@ The rest of the fields follow the same template.
 
 ## Platform's current consumption model
 
-In order to convert these ticks into useful values, a platform-specific current consumption model is necessary. In short, if you know how much the platform is consuming in each state, you can use the energest output to convert the ticks to useful numbers.
+In order to convert these ticks into useful values, a platform-specific current consumption model is necessary. In short, if you know how much the platform is consuming in each state, you can use the Energest output to convert the ticks to useful numbers.
 
 Luckily, the Zolertia Z1 platform provides current consumption values of its main components in its [datasheet](http://zolertia.sourceforge.net/wiki/images/e/e8/Z1_RevC_Datasheet.pdf). (Caveat: datasheet values not always are trustworthy, it is better to do your own measurements!)
 
@@ -69,7 +69,7 @@ Let's assume that these variable are already known:
 * `ticks` - the number of ticks spent in a state
 * `RTIMER_ARCH_SECOND` - the number of ticks per second
 * `current_mA` - the current consumption in that state in mA
-* `voltage` - the voltage provided by the system to the componet (radio or CPU)
+* `voltage` - the voltage provided by the system to the component (radio or CPU)
 * `period_sec` - the duration of the accounting period in seconds
 * `period_ticks` - the duration of the accounting period in period_ticks
 
@@ -97,7 +97,7 @@ or, alternatively:
 
 Total values for the whole system can be obtained by simply summing the values of all tracked states.
 
-*Tip*: that despite the name "Enegest", the most useful metric is in fact the **charge consuption**.
+*Tip*: that despite the name "Energest", the most useful metric is in fact the **charge consumption**.
 The energy consumption depends on the voltage, which may change over time (for example, when the battery
 discharges) and depends on platform-specific design decisions not under control of Contiki-NG application
 developer (for example, the operating voltage, which may be different from the voltage provided by the battery).
