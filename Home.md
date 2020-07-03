@@ -78,7 +78,8 @@ Basics:
 * [Logging](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Logging)
 * [NG shell](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell)
 * [RAM and ROM usage](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage)
-* [Energy monitoring](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
+* [Simple energy usage estimation](https://github.com/contiki-ng/contiki-ng/wiki/Instrumenting-Contiki-NG-applications-with-energy-usage-estimation)
+* [Custom Energest application](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Energy-monitoring)
 * [Timers and events](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Timers-and-events)
 
 Networking:
