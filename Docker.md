@@ -216,14 +216,17 @@ alias contiker="docker run --privileged \
 You need to enable USB devices in VirtualBox; start Virtualbox, and edit the settings for the machine running Docker to allow USB devices. You may want to download Oracle VM VirtualBox Extension Pack for USB 2.0 and USB 3.0 drivers.
 
 # Using a different docker image
-On occasion, changes to the Contiki-NG source code base require corresponding changes to the docker image, for example to include a new package dependency. For that reason, when a user wants to use a specific Contiki-NG version then they can download the corresponding correct docker image:
+On occasion, changes to the Contiki-NG source code base require corresponding changes to the docker image, for example to include a new package dependency. This has caused issues in the past when we were distributing a single docker image based on the latest version of branch `develop`.
 
-* `contiker/contiki-ng:latest`: As discussed above, this is the default image and it is expected to work with the latest git version of branch `develop`. Note: This is bugged until [contiki-ng/contiki-ng#1334](https://github.com/contiki-ng/contiki-ng/issues/1334) has been resolved.
-* `contiker/contiki-ng:master`: This is an image that corresponds to the latest version of branch `master`. Typically this will also correspond to the most recent Contiki-NG version.
+As of release v4.5 (#1108), we host multiple docker container images on DockerHub, as [`contiker/contiki-ng`](https://hub.docker.com/r/contiker/contiki-ng). When a user wants to use a specific Contiki-NG version then they can download the corresponding correct docker image:
+
+* `contiker/contiki-ng:latest`: This is the default image. Under all circumstances, this image is expected to be identical to `contiker/contiki-ng:develop` and to work with the latest git version of branch `develop`. Note: This is bugged until [contiki-ng/contiki-ng#1334](https://github.com/contiki-ng/contiki-ng/issues/1334) has been resolved.
+* `contiker/contiki-ng:master`: This is an image that corresponds to the latest version of branch `master`. Typically this will also correspond to the most recent Contiki-NG release.
 * `contiker/contiki-ng:develop`: This is an image that corresponds to the latest version of branch `develop`.
 * `contiker/contiki-ng:XXXXXXX`: This is an image that was created from `tools/docker/Dockerfile` version XXXXXXX. For example `contiker/contiki-ng:f823e6a1` was created by [`tools/docker/Dockerfile` version f823e6a1](https://github.com/contiki-ng/contiki-ng/blob/f823e6a1a041d0a408700b8eb2945011d26d86a2/tools/docker/Dockerfile). One such image is automatically pushed to dockerhub every time there is a git version change for directory `tools/docker`.
 
-This allows users who wish to use a specific Contiki-NG git version to download the correct corresponding container image. Let's assume you wish to use git version NNNNNN. To determine the corresponding tag and pull the correct container image, you can do something like this:
+Images tagged with a hash allow users who wish to use a specific Contiki-NG git version (after #1108) to download the correct corresponding container image. Let's assume you wish to use git version NNNNNN. To determine the corresponding tag and pull the correct container image, you can do something like this:
+
 ```
 $ git checkout NNNNNN
 [...]
@@ -233,6 +236,8 @@ $ docker pull contiker/contiki-ng:YYYYYYYY
 ```
 
 Note that in the general case NNNNNN and YYYYYYYY will be different.
+
+The configuration of each individual docker image can be viewed by inspecting the version of `tools/docker/Dockerfile` that was used to create the image.
 
 # Running out-of-tree-tests
 If you want to run the entire test suite inside docker, you will need to take additional steps in order for `out-of-tree-tests` to work.
