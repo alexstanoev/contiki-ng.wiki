@@ -87,6 +87,7 @@ Networking:
 * [RPL basics](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL)
 * [RPL with border router](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RPL-border-router)
 * [TSCH and 6TiSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-TSCH-and-6TiSCH)
+* [Switching from CSMA to TSCH](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Switching-to-TSCH)
 * [CoAP](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-CoAP)
 * [LWM2M, IPSO objects, and NAT64](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-LWM2M-and-IPSO-Objects)
 * [LWM2M Queue Mode](https://github.com/contiki-ng/contiki-ng/wiki/LWM2M-and-IPSO-Objects-with-Queue-Mode)
