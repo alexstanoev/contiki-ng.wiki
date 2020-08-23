@@ -2,7 +2,7 @@ By default, Contiki-NG examples use the CSMA always-on MAC protocol. This tutori
 
 We assume that you are familiar with the basics on Contiki-NG application development, having followed the [Hello world](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!) and [Contiki-NG shell](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell) tutorials. This tutorial is an alternative version of the [IPv6 ping](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping) tutorial that uses CSMA instead of TSCH.
 
-# Configuration
+## Configuration
 
 Navigate to an example application. Here I'm going to use the "Hello world" example.
 
@@ -124,11 +124,9 @@ There are several quick ways how to significantly reduce memory usage. Here they
 
 For more https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage
 
-# See also 
+## See also 
 
 * [Contiki-NG TSCH example applications](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-example-applications)
 * [Contiki-NG hello world tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Hello,-World!)
 * [Contiki-NG shell tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-Shell)
 * [IPv6 ping tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-IPv6-ping)
-
-# Instructions
