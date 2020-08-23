@@ -12,10 +12,9 @@ As you have modified the Makefile, you need to clean:
 $ make distclean
 ```
 
-Compile your example again. Depending on the platform you are using, enabling TSCH and the shell might result in a too large RAM or ROM footprint. Read this tutorial to mitigate the issue: [tutorial:ram-rom-usage]. Now program two nodes, and pick one that you will use as coordinator. From the shell, set the node as coordinator:
+Compile your example again. Depending on the platform you are using, enabling TSCH and the shell might result in a too large RAM or ROM footprint. Read this tutorial to mitigate the issue: [tutorial:ram-rom-usage]. Now program two nodes, and pick one that you will use as coordinator. From the shell, set the node as RPL root; doing that will also automatically set it as TSCH coordinator, while the opposite is not true:
 ```
-> tsch-set-coordinator 1
-Setting as TSCH coordinator (non-secured)
+> rpl-set-root 1
 ```
 
 The node will create a TSCH network and start advertising it through Enhanced Beacons (EBs). The other node should be scanning on all active channels. Once it receives an EB, it should join the network. Note that this can take a while, depending on the EB period (see `TSCH_EB_PERIOD` and `TSCH_MAX_EB_PERIOD`) and the channel hopping sequence (see `TSCH_DEFAULT_HOPPING_SEQUENCE` and `TSCH_JOIN_HOPPING_SEQUENCE`). In the default settings, it can take up to a few minutes.
@@ -51,7 +50,7 @@ When starting a node as coordinator via `tsch-set-coordinator`, use the second (
 Setting as TSCH coordinator (secured)
 ```
 
-After joining, try `tsch-status` and check that the PAN is secured:
+After joining, try `tsch-status` and check that the PAN is secured. This is an example output on a non-root node:
 ```
 > tsch-status
 TSCH status:
