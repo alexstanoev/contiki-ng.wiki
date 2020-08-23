@@ -107,7 +107,8 @@ make: *** [../../arch/cpu/arm/cortex-m/Makefile.cortex-m:26: build/simplelink/la
 rm hello-world.o build/simplelink/launchpad/cc1310/obj/startup_cc13xx_cc26xx_gcc.o
 ```
 
-There are two quick ways how to reduce memory usage:
+There are several quick ways how to significantly reduce memory usage. Here they are listed in order of preference; for more detailed coverage, see [this tutorial](https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage).
+
 1) Reduce IP buffer size. By default, up to 1280 bytes long packets (IPv6 MTU) are supported, as required by the IPv6 protocol specification. In low-power wireless networks, this is usually an overkill. If you are confident that the devices will never generate more than a couple hundred bytes long IPv6 packets, reduce `UIP_CONF_BUFFER_SIZE`. For example, add to `project-conf.h`:
 ```
 #define UIP_CONF_BUFFER_SIZE 200
@@ -116,6 +117,12 @@ There are two quick ways how to reduce memory usage:
 ```
 #define NBR_TABLE_CONF_MAX_NEIGHBORS 12
 ```
+3) Reduce the queue size on each neighbor. The default is 8 packets, and the number has to be a power of 2, so there is not much room for manoeuvre. We recommend leaving this setting as is or even increasing to 16 for better network performance. Still, to reduce it, add to `project-conf.h`:
+```
+#define QUEUEBUF_CONF_NUM 4
+```
+
+For more https://github.com/contiki-ng/contiki-ng/wiki/Tutorial:-RAM-and-ROM-usage
 
 # See also 
 
