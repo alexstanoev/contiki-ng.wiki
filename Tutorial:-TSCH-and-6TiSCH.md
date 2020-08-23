@@ -1,4 +1,4 @@
-This tutorial will guide you through using TSCH and 6TiSCH (see [doc:tsch]). We will start from the `hello-world` example with the shell enabled (see [tutorial:shell]) and with MAC logs set to the maximum level (`LOG_CONF_LEVEL_MAC` set to `LOG_LEVEL_DBG`, see [tutorial:logging]).
+This tutorial will guide you through using TSCH and 6TiSCH (see [doc:tsch]). We will start from the `hello-world` example with the shell enabled (see [tutorial:shell]) and with MAC logs set to the maximum level (`LOG_CONF_LEVEL_MAC` set to `LOG_LEVEL_DBG`, see [tutorial:logging]). For existing examples using TSCH, see [Contiki-NG TSCH example applications](https://github.com/contiki-ng/contiki-ng/wiki/Documentation:-TSCH-example-applications).
 
 To enable TSCH, all you need to do is to set it as the MAC layer in the project Makefile:
 ```
