@@ -8,7 +8,7 @@ which defines how to run a basic RPL+TSCH network.
 It was developed by:
 * Simon Duquennoy, SICS, simon.duquennoy@ri.se, github user: [simonduq](https://github.com/simonduq)
 * Beshr Al Nahas, SICS (now Chalmers University), beshr@chalmers.se, github user: [beshrns](https://github.com/beshrns)
-* Atis Elsts, Univ. Bristol, atis.elsts@bristol.ac.uk, github user: [atiselsts](https://github.com/atiselsts)
+* Atis Elsts, Univ. Bristol (now EDI), atis.elsts@edi.lv, github user: [atiselsts](https://github.com/atiselsts)
 
 This implementation is presented in depth and evaluated in our paper: [*TSCH and 6TiSCH for Contiki-NG: Challenges, Design and Evaluation*](http://www.simonduquennoy.net/papers/duquennoy17tsch.pdf), IEEE DCOSS'17.
 The scheduler Orchestra is detailed in [*Orchestra: Robust Mesh Networks Through Autonomously Scheduled TSCH*](http://www.simonduquennoy.net/papers/duquennoy15orchestra.pdf), ACM SenSys'15.
@@ -42,7 +42,9 @@ This implementation includes:
   * Orchestra: an autonomous scheduler for TSCH+RPL networks
   * A drift compensation mechanism
 
-It has been tested on the following platforms:
+# Platforms
+
+The implemenation has been tested on the following platforms:
   * NXP JN516x (`jn516x`)
   * Tmote Sky (`sky`)
   * CC2538DK (`cc2538dk`)
