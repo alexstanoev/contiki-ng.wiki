@@ -5,7 +5,7 @@ Time Slotted Channel Hopping (TSCH) is a MAC layer of [IEEE 802.15.4-2015][ieee8
 This is a Contiki-NG implementation of TSCH and the 6TiSCH so-called "minimal configuration",
 which defines how to run a basic RPL+TSCH network.
 
-It was developped by:
+It was developed by:
 * Simon Duquennoy, SICS, simon.duquennoy@ri.se, github user: [simonduq](https://github.com/simonduq)
 * Beshr Al Nahas, SICS (now Chalmers University), beshr@chalmers.se, github user: [beshrns](https://github.com/beshrns)
 * Atis Elsts, Univ. Bristol, atis.elsts@bristol.ac.uk, github user: [atiselsts](https://github.com/atiselsts)
@@ -46,11 +46,14 @@ It has been tested on the following platforms:
   * NXP JN516x (`jn516x`)
   * Tmote Sky (`sky`)
   * CC2538DK (`cc2538dk`)
+  * Zolertia Z1 (`z1`)
   * Zolertia Zoul CC2538 (`zoul`)
   * Zolertia Zoul CC1200 (`zoul`, sub-GHz, with timeslots ranging between 5.8 and 31.5ms)
   * OpenMote-CC2538 (`openmote-cc2538`)
-  * CC2650 (`srf06-cc26xx`)
-  * CC1310 (`srf06-cc26xx`, sub-GHz, with 40ms timeslots)
+  * CC2650 (both `srf06-cc26xx` and `simplelink`)
+  * CC2652R1 (`simplelink`)
+  * CC1310 (both `srf06-cc26xx` and `simplelink`, sub-GHz, with 40ms timeslots)
+  * CC1312R1 (`simplelink`, sub-GHz, with 40ms timeslots)
   * Cooja mote (`cooja`)
 
 This implementation was present at the ETSI Plugtest
@@ -95,7 +98,7 @@ To use TSCH, first make sure your platform supports it.
 Currently, `jn516x`, `sky`, `cc2538dk`, `zoul`, `openmote-cc2538`, `srf06-cc26xx`, and `cooja` are the supported platforms.
 To add your own, we refer the reader to the next section.
 
-To enable TSCH in your application, simple add the TSCH module from your makefile with:
+To enable TSCH in your application, simple add the TSCH module from your Makefile with:
 ```
 MAKE_MAC = MAKE_MAC_TSCH
 ```
