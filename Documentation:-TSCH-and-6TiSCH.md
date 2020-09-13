@@ -62,7 +62,7 @@ This implementation was present at the ETSI Plugtest
 events in Prague in July 2015 and July 2017, and did successfully inter-operate with all
 four implementations it was tested against.
 
-This implementation can run with any network layer. In the IPv6+RPL case, `tsch-rpl.[ch]`, handles consistency between the RPL and TSCH topologies.
+This implementation can run with any network layer. In the IPv6+RPL case, `tsch-rpl.[ch]`, handles consistency between the RPL and TSCH topologies. However, some platforms (specifically, Tmote Sky) do not have sufficient ROM to support both TSCH and RPL, and others may require non-default parameters (reduced number of neighbors, routes, queue size) to fit in RAM.
 
 # Code structure
 
