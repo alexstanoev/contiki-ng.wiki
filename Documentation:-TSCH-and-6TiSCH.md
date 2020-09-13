@@ -223,8 +223,6 @@ Which shows eight consecutive failed attempts (`st 2`, and transmission count in
 
 1. [IEEE 802.15.4-2015][ieee802.15.4-2015]
 2. [IETF 6TiSCH Working Group][ietf-6tisch-wg]
-3. [A test procedure for Contiki-NG timers in TSCH][tsch-sync-test]
 
 [ieee802.15.4-2015]: https://standards.ieee.org/findstds/standard/802.15.4-2015.html
 [ietf-6tisch-wg]: https://datatracker.ietf.org/wg/6tisch
-[tsch-sync-test]: https://github.com/abbypjoby/Contiki-NG-Synchronisation-Test
