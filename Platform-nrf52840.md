@@ -19,6 +19,7 @@ The following features have been implemented:
 * DK/Dongle LED and Button driver
 * Bootloader and DFU upload support
 * Real Time Transfer (RTT) I/O support
+* Native USB support
 
 Note that this port does not support BLE.
 
@@ -76,17 +77,27 @@ an application you need to invoke GNU make as follows:
 In addition to this port supports the following variables which can be
 set on the compilation command line:
 
-* `NRF52_USE_RTT={0|1}`
-  Enables RealTime Terminal I/O. See VCOM and RTT for details. By default,
-  RTT is disabled and IO is done using Virtual COM port.
+* `NRF52_USE_RTT={0|1}`  
+  Enables RealTime Terminal I/O. See VCOM and RTT for details.  
+  By default, RTT is disabled and IO is done using Virtual COM port.
 
-* `NRF52_UPLOAD_SN=<serial number>`
-  Allows to choose a particular DK by its serial number (printed on the
-  label). This is useful if you have more than one DK connected to your
-  PC and whish to flash a particular device using the `.upload` target. 
+* `NRF52840_NATIVE_USB={0|1}`  
+  Enables the native USB port of the nRF52840 SoC.  
+  This will redirect I/O and SLIP to the native USB port (labelled nRF USB on the DK).  
+  Using the native USB port provides a performance increase when acting as a border router.  
+  By default, this is disabled for `BOARD=dk` and enabled for `BOARD=dongle`.
 
-* `BOARD={dk|dongle}`
-  Allows to specify if the nRF52840 DK or Dongle is used. <br>
+* `NRF52840_USB_DFU_TRIGGER={0|1}`  
+  Enables the Nordic DFU trigger interface to allow for automatic reboot by `nrfutil` to the dongle's bootloader when programming.  
+  Only available and enabled by default for `BOARD=dongle`.
+
+* `NRF52_UPLOAD_SN=<serial number>`  
+  Allows to choose a particular DK by its serial number (printed on the label).  
+  This is useful if you have more than one DK connected to your
+  PC and wish to flash a particular device using the `.upload` target. 
+
+* `BOARD={dk|dongle}`  
+  Allows to specify if the nRF52840 DK or Dongle is used.  
   Dongle images are built with a bootloader-specific linker file and should be flashed using the `.dfu-upload` target.
 
 Compilation Targets
@@ -112,10 +123,17 @@ as make target, e.g.:
 
     make TARGET=nrf52840 BOARD=dongle hello-world.dfu-upload PORT=/dev/ttyACM0
 
-Where `PORT` is the name of the USB CDC-ACM port that the dongle bootloader is on. <br>
-The bootloader can be activated by pressing the RESET button once, until the red LED begins to pulse.
+Where `PORT` is the name of the USB CDC-ACM port that the dongle is on.  
+If `NRF52840_USB_DFU_TRIGGER` has not been disabled, the dongle will reboot to bootloader automatically.  
+Otherwise the bootloader can be activated by pressing the RESET button once, until the red LED begins to pulse.
 
-Note: The nRF52480 Dongle port does not yet support native USB serial emulation. To obtain serial output from the dongle, attach a USB to Serial converter to pins 0.29 (TX ->) and 0.31 (RX <-).
+Notes when using the nRF dongle: 
+* If `NRF52840_NATIVE_USB` is disabled, the serial output from the dongle can be accessed by attaching a USB to Serial converter to pins 0.29 (TX ->) and 0.31 (RX <-).
+* If `nrfutil` returns a permission error when attempting to perform a DFU trigger the following udev rules might be required:
+```
+# Set /dev/bus/usb/*/* as read-write for all users (0666) for Nordic Semiconductor devices
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1915", MODE="0666"
+``` 
 
 To remove all build results invoke:
 
