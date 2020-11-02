@@ -1,3 +1,5 @@
+This page shows you how to create a virtual machine image provisioned with all tools required to use the Contiki-NG ecosystem.
+
 # Instructions
 
 * Install a virtualization platform such as [VirtualBox](https://www.virtualbox.org)
@@ -56,6 +58,28 @@ If you want to enable the VirtualBox GUI, edit the `tools/vagrant/Vagrantfile`, 
   #   vb.memory = "1024"
   # end
 ```
+
+# Provision a VM with a desktop environment
+This assumes that you have already completed the instructions above to provision a gui-less image.
+
+* Edit `tools/vagrant/Vagrantfile` and uncomment the following lines:
+
+```
+  # config.vm.provider "virtualbox" do |vb|
+  #   # Display the VirtualBox GUI when booting the machine
+  #   vb.gui = true
+[...]
+  # end
+```
+Within the commented block there is also a `  #   vb.memory = "1024"`. Leave that one commented.
+
+* Run `sudo ./contiki-ng/tools/vagrant/bootstrap-vbox-with-x.sh`.
+
+This will install VirtualBox guest additions, X and the Xfce desktop environment.
+
+* Start the image. This will now show the VirtualBox GUI.
+* Login using username 'vagrant' and password 'vagrant'
+* `sudo startx`
 
 # Making local modifications to your Vagrant image
 
