@@ -129,7 +129,7 @@ Otherwise the bootloader can be activated by pressing the RESET button once, unt
 
 Notes when using the nRF dongle: 
 * If `NRF52840_NATIVE_USB` is disabled, the serial output from the dongle can be accessed by attaching a USB to Serial converter to pins 0.29 (TX ->) and 0.31 (RX <-).
-* If `nrfutil` returns a permission error when attempting to perform a DFU trigger the following udev rules might be required:
+* If `nrfutil` returns an error such as `LIBUSB_ERROR_ACCESS` when attempting to perform a DFU trigger the following udev rules might be required:
 ```
 # Set /dev/bus/usb/*/* as read-write for all users (0666) for Nordic Semiconductor devices
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1915", MODE="0666"
