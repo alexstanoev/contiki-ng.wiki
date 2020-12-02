@@ -30,22 +30,28 @@ An ARM compiler is needed to compile for ARM-based platforms such as CC2538DK an
 You should download it from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads or you can grab an older version from launchpad.net.
 
 ```bash
-$ wget https://launchpad.net/gcc-arm-embedded/5.0/5-2015-q4-major/+download/gcc-arm-none-eabi-5_2-2015q4-20151219-linux.tar.bz2
-$ tar xjf gcc-arm-none-eabi-5_2-2015q4-20151219-linux.tar.bz2
+$ wget https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu-rm/9-2020q2/gcc-arm-none-eabi-9-2020-q2-update-x86_64-linux.tar.bz2
+$ tar -xjf gcc-arm-none-eabi-9-2020-q2-update-x86_64-linux.tar.bz2
 ```
 
-This will create a directory named `gcc-arm-none-eabi-5_2-2015q4` in your current working dir. Add `<working-directory>/gcc-arm-none-eabi-5_2-2015q4/bin` to your path.
+This will create a directory named `gcc-arm-none-eabi-9-2020-q2-update` in your current working dir. Add `<working-directory>/gcc-arm-none-eabi-9-2020-q2-update/bin` to your path.
 
 You can also try using the latest version, but be prepared to get compilation warnings and/or errors.
 
 ### Install MSP430 compiler
 
-A compiler for MSP430 is needed to use the MSPSim emulator in Cooja. It is possible to install a GCC compiler for MSP430 from the Ubuntu package repository but that version is too old to support the full memory of newer versions of MSP430. The preferred version of MSP430 gcc is 4.7.2. Instructions to compile MSP430 GCC 4.7.2 can be found [here](https://github.com/tecip-nes/contiki-tres/wiki/Building-the-latest-version-of-mspgcc). Currently the instructions do not seem to be updated for newer versions of Ubuntu but it is possible to compile in an older version of Ubuntu and copy the binaries. Binaries for 32-bit Ubuntu can be downloaded and installed following [this script](https://github.com/contiki-ng/contiki-ng/blob/develop/tools/docker/Dockerfile#L50).
+A compiler for MSP430 is needed to use the MSPSim emulator in Cooja. It is possible to install a GCC compiler for MSP430 from the Ubuntu package repository (`sudo apt install gcc-msp430`) but that version is too old to support the full memory of newer versions of MSP430. 
 
-If there is no need to use the full memory of newer MSP430 CPUs, an older version of MSP430 GCC can be installed from the package repositories:
-```bash
-$ sudo apt install gcc-msp430
+The preferred version of MSP430 gcc is 4.7.2. To install it on `/usr/local` if you're using 64-bit Linux, run:
+
 ```
+$ wget -nv http://simonduq.github.io/resources/mspgcc-4.7.2-compiled.tar.bz2 && \
+  tar xjf mspgcc*.tar.bz2 -C /tmp/ && \
+  cp -f -r /tmp/msp430/* /usr/local/ && \
+  rm -rf /tmp/msp430 mspgcc*.tar.bz2
+```
+
+If desired, instructions to compile MSP430 GCC 4.7.2 from source can be found [here](https://github.com/tecip-nes/contiki-tres/wiki/Building-the-latest-version-of-mspgcc). Currently the instructions do not seem to be updated for newer versions of Ubuntu but it is possible to compile in an older version of Ubuntu and copy the binaries. Binaries for 32-bit Ubuntu can be downloaded and installed following [this script](https://github.com/contiki-ng/contiki-ng/blob/develop/tools/docker/Dockerfile#L50).
 
 ### Installing JN compiler
 See the JN page for instruction on setting up the JN compiler:
