@@ -36,7 +36,6 @@ $ tar -xjf gcc-arm-none-eabi-9-2020-q2-update-x86_64-linux.tar.bz2
 
 This will create a directory named `gcc-arm-none-eabi-9-2020-q2-update` in your current working dir. Add `<working-directory>/gcc-arm-none-eabi-9-2020-q2-update/bin` to your path.
 
-You can also try using the latest version, but be prepared to get compilation warnings and/or errors.
 
 ### Install MSP430 compiler
 
