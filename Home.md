@@ -6,6 +6,7 @@ Online presence:
 * GitHub repository: https://github.com/contiki-ng/contiki-ng
 * Documentation: https://github.com/contiki-ng/contiki-ng/wiki
 * Gitter: https://gitter.im/contiki-ng
+* Contiki-NG tag on Stack Overflow: https://stackoverflow.com/questions/tagged/contiki-ng
 * Twitter: https://twitter.com/contiki_ng
 * Web site: http://contiki-ng.org
 * Nightly testbed runs: https://contiki-ng.github.io/testbed
