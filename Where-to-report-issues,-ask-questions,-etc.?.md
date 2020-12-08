@@ -1,21 +1,32 @@
-We have two forums for issues and questions: Gitter and Github, each with a different workflow.
+There are multiple ways to engage with the Contiki-NG community:
 
-To ask generic "How do I?" questions, please use Gitter.
+* ["Developers" room on Gitter](https://gitter.im/contiki-ng)
+* ["Contiki-NG" tag on Stack Overflow](https://stackoverflow.com/questions/tagged/contiki-ng)
+* [Github issues](https://github.com/contiki-ng/contiki-ng/issues)
 
 # Gitter
 
-For informal, chat-like discussion, use the [Contiki-NG Gitter](https://gitter.im/contiki-ng). You'll be able to engage in live interactions, and might get your problem solved real quick! Join us in the `Developers` room for technical discussions as well as for more generic discussions about anything else related to Contiki-NG.
+For informal, chat-like discussions use the [Contiki-NG Gitter](https://gitter.im/contiki-ng). You'll be able to engage in live interactions, and might get your problem solved real quick! Join us in the `Developers` room for technical discussions as well as for more generic discussions about anything else related to Contiki-NG.
+
+Please note: The `Developers` room on Gitter is for discussions specific to the Contiki-NG project. It is _not_ the right place for discussions about the original Contiki OS, which is a separate project.
+
+# Stack Overflow
+
+To ask longer, more detailed questions please use the [Contiki-NG tag on Stack Overflow](https://stackoverflow.com/questions/tagged/contiki-ng).
+
+It may take longer to answer your question and to resolve your issues, but answers will be available for other users who may have the same question in the future.
+
 
 # Github issues
 
-A limitation of Gitter is that issues do not have their own thread, and that only recent messages receive attention.
-For confirmed issues, long-term feature request etc., consider opening a [Github issue](https://github.com/contiki-ng/contiki-ng/issues).
-This is suitable for:
+Please do _not_ open Github issues for generic "How do I?" and/or other technical questions. In most cases those will remain unanswered and will be closed without explanation.
+
+Please _do_ open a [Github issue](https://github.com/contiki-ng/contiki-ng/issues) for:
+
 * Reporting issues;
 * Keeping track of TODOs.
 
 When opening an issue:
 * Check if a similar issue wasn't already opened (and maybe resolved);
 * Polish your message, use punctuation, proof-read the text, etc.;
-* For issues, provide enough information for the reader to be able reproduce the problem;
-* For questions, provide enough context, i.e. do not assume the reader already knows what protocol you are talking about.
+* For bug reports, please provide enough information for the reader to be able reproduce the problem;
