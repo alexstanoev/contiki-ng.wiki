@@ -12,7 +12,7 @@ only the CC13xx and CC26xx device family is supported.
 **Please note:**
 
   * **Release v4.3 only supports Revision C for all CC13x2 and CC26x2 devices. For Revision E support you need to use branch `develop` as of 31th May 2019. Please refer to [the following E2E forum post](https://e2e.ti.com/support/wireless-connectivity/bluetooth/f/538/t/767769) to find out which revision your device is.**
-  * **The radio driver used by the SimpleLink platform does not support all the features needed by TSCH. You will not be able to use TSCH with this platform unless the driver gets extended with the remaining features.**
+  * **TSCH support is present on this platform since Contiki-NG release 4.6 (November 2020).** It has been successfully tested on most boards supported by this platform, including CC2650, CC2652R1, CC1310, and CC1312R1 launchpads. However, note that not all board and configurations have been tested and some problems have been reported, for example, TSCH on CC1352P1 currently has problems in the 2.4 GHz mode, and in the sub-GHz mode it fails to interoperate with other devices, e.g. CC1312R1.
 
 For the **CC13xx and CC26xx device family**, the following development boards
 are supported:
