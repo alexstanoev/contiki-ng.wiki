@@ -33,6 +33,7 @@ Prerequisites and Setup
 In order to compile for the nRF52840 platforms you'll need:
 
 * An ARM compatible toolchain
+
 The toolchain used to build Contiki-NG is arm-gcc, also used by other arm-based Contiki-NG ports.
 
 If you use the docker image or the vagrant image, this will be pre-installed for you. Otherwise, depending on your system, please follow the respective installation instructions ([native Linux](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-Linux) / [native mac OS](https://github.com/contiki-ng/contiki-ng/wiki/Toolchain-installation-on-macOS)).
@@ -77,7 +78,7 @@ an application you need to invoke GNU make as follows:
 In addition to this port supports the following variables which can be
 set on the compilation command line:
 
-* `NRF52_USE_RTT={0|1}`  
+* `NRF52840_USE_RTT={0|1}`  
   Enables RealTime Terminal I/O. See VCOM and RTT for details.  
   By default, RTT is disabled and IO is done using Virtual COM port.
 
@@ -142,7 +143,7 @@ To remove all build results invoke:
 Virtual COM and Real Time Transfer
 ==================================
 By default, the nRF52840 port uses a Virtual COM port to output logs. Once
-the DK is plugged in a `/tty/ACM<n>` or `/ttyUSB<n>` device should appear in
+the DK is plugged in a `/ttyACM<n>` or `/ttyUSB<n>` device should appear in
 your filesystem. A terminal emulator, such as picocom or minicom, can be 
 used to connect to the device. Default serial port speed is 115200 bps. 
 
@@ -154,10 +155,10 @@ In addition to Virtual COM the port supports SEGGER's Real Time Transfer
 for low overhead I/O support. This allows for outputting debugging information
 at much higher rate with significantly lower overhead than regular I/O.
 
-To compile an application with RTT rather that VCOM set `NRF52_USE_RTT` to 1 on
+To compile an application with RTT rather that VCOM set `NRF52840_USE_RTT` to 1 on
 the compilation command line:
 
-    make TARGET=nrf52840 NRF52_USE_RTT=1 hello-world
+    make TARGET=nrf52840 NRF52840_USE_RTT=1 hello-world
 
 You can then connect to the device terminal using `JLinkRTTClient`. Note that
 a JLlink gdb or commander must be connected to the target for the RTT to work.
