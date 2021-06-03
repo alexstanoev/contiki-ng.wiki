@@ -1,4 +1,6 @@
-> See also: documentation of the Energest API at [doc:energest].
+> See also: the documentation of the Energest API at [doc:energest].
+
+> See also: the performance benchmark and visualization example at [examples/benchmarks/result-visualization/run-analysis.py](https://github.com/contiki-ng/contiki-ng/blob/develop/examples/benchmarks/result-visualization/run-analysis.py)
 
 Contiki-NG includes [Energest](https://dl.acm.org/citation.cfm?id=1278979) module which can be used to implement lightweight, software-based energy estimation approach for resource-constrained IoT devices. The Energest module accounts the time a system has spent in various states. Using this information together with a system's hardware power consumption model, the developer can estimate the energy consumption of the system.
 
@@ -110,6 +112,8 @@ typically report this metric. A millicoulumb (mC) is simply a milliampere second
 
 
 ## Code example
+
+One code example that interprets the Simple Energest output can be found in https://github.com/contiki-ng/contiki-ng/blob/develop/examples/benchmarks/result-visualization/run-analysis.py Here we show how to construct another one.
 
 Let's assume that you have a `COOJA.testlog` file formatted like this:
 
