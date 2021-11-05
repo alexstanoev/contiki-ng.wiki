@@ -12,7 +12,7 @@ only the CC13xx and CC26xx device family is supported.
 **Please note:**
 
   * **Release v4.3 only supports Revision C for all CC13x2 and CC26x2 devices. For Revision E support you need to use branch `develop` as of 31th May 2019. Please refer to [the following E2E forum post](https://e2e.ti.com/support/wireless-connectivity/bluetooth/f/538/t/767769) to find out which revision your device is.**
-  * **TSCH support is present on this platform since Contiki-NG release 4.6 (November 2020).** It has been successfully tested on most boards supported by this platform, including CC2650, CC2652R1, CC1310, and CC1312R1 launchpads. However, note that not all board and configurations have been tested and some problems have been reported, for example, TSCH on CC1352P1 currently has problems in the 2.4 GHz mode, and in the sub-GHz mode it fails to interoperate with other devices, e.g. CC1312R1.
+  * **TSCH support is present on this platform since Contiki-NG release 4.6 (November 2020).** It has been successfully tested on most boards supported by this platform, including CC2650, CC2652R1, CC1310, and CC1312R1 LaunchPads. However, note that not all board and configurations have been tested and some problems have been reported, for example, TSCH on CC1352P1 currently has problems in the 2.4 GHz mode, and in the sub-GHz mode it fails to interoperate with other devices, e.g. CC1312R1.
 
 For the **CC13xx and CC26xx device family**, the following development boards
 are supported:
@@ -90,7 +90,7 @@ To use the port you need:
 
 * Contiki can automatically upload firmware to the nodes over serial with the
   included [cc2538-bsl script][cc2538-bsl]. Note that uploading over serial
-  doesn't work for the Sensortag, you can use TI's [Uniflash][uniflash] in
+  does not work for the Sensortag, you can use TI's [Uniflash][uniflash] in
   this case.
 
 * A toolchain to build firmware:
@@ -99,17 +99,17 @@ To use the port you need:
 
     * TI's [Code Composer Studio][ccs] can be used to build and debug
       Contiki-NG applications for the SimpleLink platform, which is especially
-      useful when developing on Windows. Refer to [Setup Contiki-NG in Code
-      Composer Studio](#setup-contiki-ng-in-Code-Composer-Studio) for more
+      useful when developing on Windows. Refer to [Set up Contiki-NG in Code
+      Composer Studio](#set-up-contiki-ng-in-Code-Composer-Studio) for more
       details.
 
-* The *SRecord* package for manipualting EPROM load files.
+* The *SRecord* package for manipulating EPROM load files.
     * **For Windows**, see the [srecord homepage][srecord].
     * **For Linux**, install via apt-get,
 
             $ sudo apt-get install srecord
 
-    * **For OS X**, install via homebrew,
+    * **For OS X**, install via Homebrew,
 
             $ brew install srecord
 
@@ -124,17 +124,17 @@ below useful:
 
 # Examples
 
-To build an example with the the SimpleLink platform, you need to set
-`TARGET=simplelink`. In addition, you need to set the `BOARD=` variable to the
+To build an example with the SimpleLink platform, you need to set
+`TARGET=simplelink`. In addition, you need to set the `BOARD` variable to the
 board name corresponding to the device you are using. For example, using the
 CC1310 LaunchPad would yield the following command `make TARGET=simplelink
 BOARD=launchpad/cc1310`.
 
-You can view all available boards by calling `make TARGET=simplelink boards`.
-The `BOARD=` variable defaults to `srf06/cc26x0` (which is the SmartRF06 EB +
+You can view all available boards by running `make TARGET=simplelink boards`.
+The `BOARD` variable defaults to `srf06/cc26x0` (which is the SmartRF06 EB +
 CC26X0EM) if not specified. Currently, the following boards are supported:
 
-| Board                                       | `BOARD=`             |
+| Board                                       | `BOARD`             |
 |:------------------------------------------- |:-------------------- |
 | [CC1310 LaunchPad][cc1310-lp]               | `launchpad/cc1310`   |
 | [CC1312R1 LaunchPad][cc1312r1-lp]           | `launchpad/cc1312r1` |
@@ -150,11 +150,10 @@ CC26X0EM) if not specified. Currently, the following boards are supported:
 | [Srf06EB+CC26x0EM][srf06-eb]                | `srf06/cc26x0`       |
 
 If you want to switch between building for one platform to the other, make
-certain to `make clean` before building for the new one, or you will get
+certain to run `make clean` before building for the new one, or you will get
 linker errors.
 
-To generate an assembly listing of the compiled firmware, run `make
-$(CONTIKI_PROJECT).lst`. This may be useful for debugging or optimizing your
+To generate an assembly listing of the compiled firmware, supposing `BUILD_DIR_BOARD = <build-dir-board>` and `CONTIKI_PROJECT = <contiki-project>` in the respective Makefiles, run `make TARGET=simplelink BOARD=<board> <build-dir-board>/<contiki-project>.lst`. For example, considering the CC2650 SensorTag and the `hello-world` project, you can run `make TARGET=simplelink BOARD=sensortag/cc2650 build/simplelink/sensortag/cc2650/hello-world.lst`. This may be useful for debugging or optimizing your
 application code. To intersperse the C source code within the assembly
 listing, you must instruct the compiler to include debugging information by
 adding `CFLAGS += -g` to the project Makefile and rebuild by running `make
@@ -176,7 +175,7 @@ In general terms, there are two possible ways to program your device:
 
 ## Over JTAG
 
-The build process will output firmware in multiple formats, a `*.bin` file, a
+The build process will output firmware in multiple formats: a `*.bin` file, a
 `*.elf` file and an Intel HEX file (`*.hex`). The correct file to upload to
 your device depends on the tool you use to do the programming. More
 information in the corresponding subsection.
@@ -194,7 +193,7 @@ use:
 
 Under some circumstances, the device can also be programmed through its ROM
 bootloader, using the [`cc2538-bsl`][cc2538-bsl] script under tools. This is
-commonly done using the `.upload` make target (e.g. `make
+commonly done using `make <contiki-project>.upload` (e.g. `make
 hello-world.upload`), which automatically invokes `cc2538-bsl` with the
 correct arguments.
 
@@ -202,18 +201,18 @@ This is currently only supported for the `x0` devices of the family (cc26x0, cc1
 
 ### Device Enumeration
 
-LaunchPads and Sensortags uses an XDS110 debugger, while the SmartRF06 EB uses
+LaunchPads and Sensortags use an XDS110 debugger, while the SmartRF06 EB uses
 an XDS100v3 debugger. If you are using a SmartRF06 EB, make sure the "Enable
 UART" jumper is set.
 
 **On Windows**, you can view connected devices with Device Manager. Open up Device
-Manager and navigate to the **Ports (COM & LPT)** tab and expand. You should
+Manager and expand **Ports (COM & LPT)**. You should
 observe various XDS debugger connections, depending on which boards are
 connected.
 
 For an XDS110 debugger, two COM ports are available: an Application/User UART
 port and an Auxiliary Data port. For any serial connections, use the
-Application/User UART port COM port.
+Application/User UART port.
 
 For an XDS100v3 debugger, only a single USB Serial port is available. Use this
 port for any serial connections.
@@ -259,48 +258,44 @@ met:
 > device programmed with factory firmware.
 
 For newly-bought hardware, you need to use the JTAG to first erase the device
-using either [SmartRF Flash Programmer 2][srf-fp] or [Uniflash][uniflash] (see
-the previous subsection).
+using either [SmartRF Flash Programmer 2][srf-fp] or [UniFlash][uniFlash] (see
+the relevant subsection).
 
-After reset, the device will either execute the firmware on its flash, or will
-enter bootloader mode so it can be programmed. This is dictated by the
+After reset, the device will either execute the firmware on its flash or enter bootloader mode so it can be programmed. This is dictated by the
 following logic:
 
 * If the flash is empty, the device will enter bootloader mode and can be
-  programmed using the ROM bootloader
+  programmed using the ROM bootloader.
 * If the flash contains a firmware image:
     * If the firmware is configured to lock the bootloader (which is the case
       e.g. for factory images), the device will execute the firmware and will
-      not enter ROM bootloader mode
+      not enter ROM bootloader mode.
     * If the firmware is configured to unlock the bootloader, and if a
       specific (configurable) DIO pin is high/low (also configurable), the
       device will enter bootloader mode and can be programmed using the ROM
-      bootloader
+      bootloader.
 
 To enable/unlock the bootloader backdoor in your image, define
-`CCFG_CONF_ROM_BOOTLOADER_ENABLE` to 1 in your application's `project-conf.h`.
+`CCFG_CONF_ROM_BOOTLOADER_ENABLE` as 1 in your application's `project-conf.h`.
 The correct DIO and high/low state required to enter bootloader mode will be
 automatically configured for you, depending on your device.
 
 With the above in mind, force your device into bootloader mode by keeping the
 correct user button pressed, and then pressing and releasing the reset button.
-On the SmartRF06EB, you enter the boot loader by resetting the EM (EM RESET
+On the SmartRF06EB, you enter the bootloader by resetting the EM (EM RESET
 button) while holding the `select` button. For the LaunchPad, you enter the
 bootloader by resetting the chip while holding `BTN_1`. It is possible to
 change the pin that will trigger bootloader mode by changing
-`CCFG_CONF_BL_PIN_NUMBER` your application's `project-conf.h`.
+`CCFG_CONF_BL_PIN_NUMBER` in your application's `project-conf.h`.
 
 Remember that the device will always enter bootloader mode if you erase its
 flash contents.
 
-If your device has correctly entered bootloader mode, you can now program it
-using the `.upload` target:
-
-    $ make hello-world.upload
+If your device has correctly entered bootloader mode, you can now program it.
 
 The serial uploader script will automatically pick the first available serial
-port. If this is not the port where your node is connected, you can force the
-script to use a specific port by defining the `PORT` argument eg:
+port. If this is not the port where your node is connected to, you can force the
+script to use a specific port by defining the `PORT` argument, e.g.:
 
     $ make PORT=/dev/ttyACM0 hello-world.upload
 
@@ -315,10 +310,10 @@ Some common causes why the device has not entered bootloader mode:
 
 * The device's flash contains an image that was built with
   `CCFG_CONF_ROM_BOOTLOADER_ENABLE` defined as 0. In this case, you will need
-  to use SmartRF Flash Programmer 2 of Uniflash to erase flash.
+  to use SmartRF Flash Programmer 2 or UniFlash to erase flash.
 * You programmed the device with firmware meant for a different device (e.g.
-  you programmed a launchpad with an image built for a sensortag). In this
-  case, you will also need to use SmartRF Flash Programmer 2 of UniFlash to
+  you programmed a LaunchPad with an image built for a Sensortag). In this
+  case, you will also need to use SmartRF Flash Programmer 2 or UniFlash to
   erase flash.
 * You reset the device without keeping the correct button pressed. Simply try
   again.
@@ -350,8 +345,7 @@ encryption.
 
 # Border Router over UART
 
-The platform code can be used as a border router (SLIP over UART) by using the
-example `examples/rpl-border-router`. The example is expected to work
+The platform code can be used as a border router (SLIP over UART) via the `rpl-border-router` example. This example is expected to work
 off-the-shelf, without any modifications required.
 
 
@@ -367,13 +361,13 @@ without any modifications required.
 # 2.4 GHz vs Sub-1 GHz operation
 
 The platform supports both modes of operation, provided the chip also has the
-respective capability. 2.4 GHz mode is sometimes called IEEE mode while Sub-1
+relevant capability. 2.4 GHz mode is sometimes called IEEE mode while Sub-1
 GHz mode is sometimes called Prop mode, based on the respective RF commands
 used in the corresponding implementation.
 
 If you specify nothing, the platform will default to Sub-1 GHz mode for CC13xx
 devices and 2.4 GHz mode for CC26xx devices. To force either mode, you need to
-set `RF_CONF_MODE` to the respective `RF_MODE_*` in your application's
+set `RF_CONF_MODE` to the relevant `RF_MODE_*` in your application's
 `project-conf.h`.
 
     // For 2.4 GHz (IEEE) Mode
@@ -403,7 +397,7 @@ will be captured under `ENERGEST_TYPE_LPM`.
 
 The SimpleLink software environment is a collection of drivers (TI Drivers)
 and plugins, which are common across different SimpleLink device families. At
-the core of the SimpleLink platform is a Real-Time Operating System (RTOS),
+the core of the SimpleLink platform, there is a Real-Time Operating System (RTOS),
 which provides services such as timing and scheduling tasks.
 
 For Contiki-NG, the NoRTOS kernel is used. NoRTOS is a single-threaded RTOS
@@ -420,17 +414,17 @@ drivers, such as communication stacks and graphics libraries.
 
 The SimpleLink software environment is packaged together in a Software
 Development Kit (SDK). SimpleLink SDKs can be downloaded for each SimpleLink
-device family, and are updated by TI in a quarterly maner. However, Contiki-NG
+device family, and are updated by TI in a quarterly manner. However, Contiki-NG
 provides a Core SDK, which is a SimpleLink SDK common for all CC13xx and
-CC26xx devices. The Core SDK is provided as a git submodule.
+CC26xx devices. The Core SDK is provided as a `git` submodule.
 
 
 ## Override Core SDK
 
 By default, the Core SDK will be used by the build system when building.
 However, you can override the Core SDK with a locally installed SimpleLink SDK
-by overriding the `CORE_SDK=` environment variable. The variable must point to
-the full path of the installed SimpleLink SDK.
+by overriding the `CORE_SDK` environment variable. The variable must point to
+the full path of the installed SimpleLink SDK, as in the following example:
 
 ```bash
 $ make CORE_SDK=/opt/ti/simplelink_cc26x2_sdk_2_30_00_34 TARGET=simplelink BOARD=launchpad/cc26x2r1
@@ -515,15 +509,15 @@ to the software implementation of this platform, please post an issue to the
 Contiki-NG repository.
 
 
-# Setup Contiki-NG in Code Composer Studio
+# Set up Contiki-NG in Code Composer Studio
 
 Before anything else, make sure you have cloned out the Contiki-NG repository
-and have at least checked out the `coresdk_cc13xx_cc26xx` submodule.
+and at least checked out the `coresdk_cc13xx_cc26xx` and `CMSIS` submodules.
 
 ```bash
 $ git clone https://github.com/contiki-ng/contiki-ng.git
 $ cd contiki-ng
-$ git submodule update --init arch/cpu/simplelink-cc13xx-cc26xx/lib/coresdk_cc13xx_cc26xx
+$ git submodule update --init arch/cpu/simplelink-cc13xx-cc26xx/lib/coresdk_cc13xx_cc26xx arch/cpu/arm/CMSIS
 ```
 
 Download the necessary software:
@@ -531,7 +525,7 @@ Download the necessary software:
 * TI's [Code Composer Studio][ccs] (CCS) with support for CC13xx/CC26xx
   devices installed.
 * The ARM GCC add-on in CCS. In CCS:
-    * Navigate to View &rarr; CCS App Center.
+    * View &rarr; CCS App Center.
     * Search for `ARM GCC` and click *Select*.
 * If you are using **Windows**:
     * Install [Git for Windows][git4win].
@@ -553,109 +547,149 @@ In CCS, do the following steps:
       your device.
     * Name the project to your liking.
     * Make sure the **Compiler version** is set to *GNU compiler*.
-    * Select the *Empty project* template.
+    * Select the *Empty Project* template.
     * Click *Finish*.
 
 2. Add a path variable for Contiki-NG. This is only for convenience, as this
    allows us to refer to the Contiki-NG source folder later. In CCS:
-    * In the Project View, right click project &rarr; Properties.
-    * Navigate to Resource &rarr; Linked Resource.
+    * In Project Explorer, right click the project &rarr; Properties.
+    * Resource &rarr; Linked Resources.
     * Click *New*.
     * Set **Name** to `CONTIKI_ROOT`.
     * Set **Location** to the path of the Contiki-NG repository. You can click
-      *Folder* and manually navigate to the folder.
+      *Folder* and manually select the relevant folder.
 
 3. Add Contiki-NG source folders to the project. This allows you to browse
    Contiki-NG source files in CCS without copying them into the project
    folder. In CCS:
-    * In the Project View, right click project &rarr; New &rarr; Folder.
+    * In Project Explorer, right click the project &rarr; New &rarr; Folder.
     * Set **Folder name** to `contiki-ng`.
     * Click *Advanced*.
     * Select *Link to alternate location (Linked Folder)*.
     * In the textbox, write `${CONTIKI_ROOT}`.
     * Click *Finish*.
-    * **Click «No»** if CCS asks to include *.cfg* files, as CCS is
-      interpreting them as XDCTools configuro files.
+    * Click **No** if CCS asks to include *.cfg* files, as CCS is
+      interpreting them as XDCTools configuration files.
 
-4. **Windows only**: Add Git for Windows to the PATH environment variable in
-   the CCS project, as the Contiki-NG build system needs other shell tools
-   such as git and make. In CCS:
-    * In the Project View, right click project &rarr; Properties.
-    * Navigate to CCS Build &rarr; Environment.
+4. **Windows only**: Add Git for Windows and SRecord to the PATH environment variable 
+   in the CCS project. The Contiki-NG build system needs other shell tools
+   such as `git` and `make` from Git for Windows and the `srec_cat` tool from the        SRecord package. In CCS:
+    * In Project Explorer, right click the project &rarr; Properties.
+    * CCS Build &rarr; Environment.
     * If the `PATH` variable does not exist, click *Add*, set **Name** to
       `PATH` and **Value** to `${Path}`.
     * Select the `PATH` variable and click *Edit*.
-    * Prepend the absolute path of both the `/bin` and `/usr/bin` folder from
-      the Git for Windows installation to the `PATH` variable.
-        * Make sure to use backslashes `\` and separate paths with `;`.
+    * Prepend the absolute path of both the `bin` and `usr\bin` folders from
+      the Git for Windows installation and the absolute path of the SRecord                 folder from the SRecord package extraction to the `PATH` variable.
+        * Separate paths with `;`.
         * For example, if the installation path for Git for Windows is
-          `C:\Program Files\Git`, then prepend `C:\Program
-          Files\Git\bin;C:\Program Files\Git\usr\bin;` to the `PATH` variable.
-    * Click *Ok*.
+          `C:\Git` and the extraction path for SRecord is `C:\SRecord`, then prepend           `C:\Git\bin;C:\Git\usr\bin;C:\SRecord;` to the `PATH` variable.
+    * Click *OK*.
 
-5. Adjust build settings to correctly invoke the Contiki-NG makefile. In CCS:
-    * In the Project View, right click project &rarr; Properties.
-    * Make sure advanced settings are selected in the bottom left corner.
-    * Navigate to CCS Build &rarr; Builder.
+5. Adjust build settings to correctly invoke the Contiki-NG Makefile. In CCS:
+    * In Project Explorer, right click the project &rarr; Properties.
+    * Make sure *Show advanced settings* (in the bottom left corner) is clicked.
+    * CCS Build &rarr; Builder.
     * Unselect *Generate Makefiles automatically*.
-    * Under *Build location*, set **Build location** to the project directory
+    * Under *Build location*, set **Build directory** to the project directory
       of your application.
         * For building a Contiki-NG example, use the source directory of the
-          example. E.g. `${CONTIKI_ROOT}/examples/hello-world`.
+          example (e.g. `${CONTIKI_ROOT}/examples/hello-world`).
         * For building your own applications, put the application sources and
           the Makefile into your project directory, not in the Contiki-NG
           directory.
     * Under *Make build targets*;
         * Unselect **Build on resource save (Auto build)**.
-        * Select **Build (Incremental build)** and set it to the generated
-          *.elf* file, which is the `CONTIKI_PROJECT` variable set in the
-          project Makefile. E.g. `hello-world.elf` for the `hello-world`
-          example.
+        * Select **Build (Incremental build)** and set it to `<contiki-project>`               (e.g. `hello-world`) assigned in the project Makefile.
         * Select **Clean** and set it to `clean`.
-    * Note that there is no need to do hex conversion, which requires the
-      *srecord* command.
 
-6. Add `TARGET` and `BOARD` variables, and add debug symbols.
+6. Add the `TARGET` and `BOARD` variables, and add debug symbols:
     * In the project Makefile, add the following lines:
-        * Set `TARGET` to `simplelink`.
-        * Set `BOARD` to the device you want to compile for.
+        * Set `TARGET` to `simplelink`, i.e.:
+
+            ```
+            TARGET = simplelink
+            ```
+        * Set `BOARD` to the device you want to compile for, e.g.:
+
+            ```
+            BOARD = launchpad/cc1310
+            ```
         * Add the compile flag `-g` to `CFLAGS` to enable debug symbols.
 
-            ```Makefile
-            TARGET = simplelink
-            BOARD = launchpad/cc1310
+            ```
             CFLAGS += -g
             ```
-    * Note that both the `TARGET` and `BOARD` variables can also be defined in
-      CCS just as the `PATH` variable, but enabling debug symbols must be done
-      in the Makefile.
 
 7. Build the project. In CCS:
-    * In the Project View, right click project &rarr; Build Project.
-    * CCS should now be able to build the *.elf* file.
+    * In Project Explorer, right click the project &rarr; Build Project.
     * If something goes wrong, it is usually due to tools not being found.
       Check the `PATH` environment variable in that case.
 
 8. Create and configure a debug session. In CCS:
-    * Start of by creating a default debug session.
-        * In the Project View, right click project &rarr; Debug As &rarr; Code
+    * Start by creating a default debug session.
+        * In Project Explorer, right click the project &rarr; Debug As &rarr; Code
           Composer Debug Session.
-        * This is expected to fail, because the executable filepath guessed by CCS
-          is wrong.
-    * Set the correct executable path.
-        * In the Project View, right click project &rarr; Properties.
-        * Navigate to Run/Debug Settings.
+        * This is expected to fail, because the path of the executable file guessed             by CCS is wrong.
+    * Set the correct path.
+        * In Project Explorer, right click the project &rarr; Properties.
+        * Select *Run/Debug Settings*.
         * Select the newly created launch session with the same name as the
           project and click *Edit*.
-        * Navigate to Program.
-        * Set **Program** to the **absolute path** of the generated *.elf*
-          file. It is recommended to click *File System* and navigate to the
-          *.elf* file manually to make sure the path is correct.
+        * Under *Program*, set **Program** to the absolute path of the generated               `*.elf` file. It is recommended to click *File System* and select the
+          `*.elf` file manually to make sure the path is correct.
     * Start debugging.
-        * In the Project View, right click project &rarr; Debug As &rarr; Code
+        * In Project Explorer, right click the project &rarr; Debug As &rarr; Code
           Composer Debug Session.
-        * The debug session should start as intended, and shjould be able to
+        * The debug session should start as intended, and you should be able to
           step through the source code.
+
+9. In order to view the serial output of the device connected to `PORT`, via Terminal    in CCS:
+    * View &rarr; Terminal.
+    * Open a Terminal by clicking the designated icon.
+    * Set **Choose terminal** to `Serial Terminal` and **Serial port** to the right         `PORT`.
+    * Click *OK*.
+    * **Note:** You will most likely see that the new line character (`\n`) in the         output is interpreted as `LF` instead of `CRLF`. This misinterpretation is a         known problem for which no solution has been provided so far. An indirect             solution for this problem is to insert a carriage return character (`\r`)             before a new line one. One way to do so is to modify `contiki-ng/arch/cpu/simplelink-cc13xx-cc26xx/dev/dbg-arch.c` as follows:
+
+      ```
+      75    75           return 0;
+      76    76         }
+      77    77
+            78    +    /* Find the number of new line characters in the sequence. */
+            79    +    size_t n = 0;
+            80    +    for(size_t i = 0; i < max_len; i++)
+            81    +      if(*(seq + i) == '\n')
+            82    +        ++n;
+            83    +
+            84    +    if(n > 0) {
+            85    +      /*
+            86    +       * Create the second sequence by inserting a carriage return character
+            87    +       * before any new line one in the first sequence.
+            88    +       */
+            89    +      unsigned char ch, seq2[max_len + n];
+            90    +      size_t j = 0;
+            91    +      for(size_t i = 0; i < max_len; i++) {
+            92    +        ch = *(seq + i);
+            93    +        if(ch != '\n')
+            94    +          seq2[j] = ch;
+            95    +        else {
+            96    +          seq2[j] = '\r';
+            97    +          seq2[++j] = '\n';
+            98    +        }
+            99    +        ++j;
+           100    +      }
+           101    +      num_bytes = (int)uart0_write((const unsigned char *)seq2, max_len + n);
+           102    +    }
+           103    +    else
+      78          -    num_bytes = (int)uart0_write(seq, max_len);
+           104    +      num_bytes = (int)uart0_write(seq, max_len);
+           105    +    
+      79   106         return (num_bytes > 0)
+      80   107                ? num_bytes
+      81   108                : 0;
+      ```
+
+      Note that the above modification results in increased stack memory usage which, in turn, increases the probability of stack memory overflow. There might be alternative solutions, especially direct ones that might be provided by the Eclipse/CCS community in the future.
 
 
 [ti-simplelink-overview]: https://www.ti.com/wireless-connectivity/simplelink-solutions/overview/overview.html
