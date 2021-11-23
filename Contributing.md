@@ -19,7 +19,7 @@ Please adhere to the following guidelines:
 * Make sure your pull request has one single focus.
 * Identify the right target branch (see next section).
 * Rebase on the latest version of the target branch and clean up the code (e.g. no dead or commented-out code) and the commit history. "git rebase -i" is useful for this purpose.
-* For new features, Travis tests are mandatory. For bug fixes, they are strongly encouraged.
+* For new features, GitHub Action tests are mandatory. For bug fixes, they are strongly encouraged.
 * For new protocols, platforms, or major modules, we will ask for documentation, as a wiki page.
 * Doxygen comments are strongly encouraged.
 * Ensure that all contributed files have a valid copyright statement, open-source license, and follow the required code style and naming conventions (see [doc:code-style]). Adhere to ISO C99 in all C language source files.
@@ -44,14 +44,14 @@ In most cases, one or two approvals is regarded as enough for merging.
 
 Passing all continuous integration tests is a strict requirement before merging.
 
-# Travis continuous integration
+# GitHub Actions continuous integration
 
-[Travis](https://travis-ci.org/) is a service that runs continuous integration.
-All pull requests to Contiki-NG are run in Travis.
+All pull requests to Contiki-NG are automatically executed through our GitHub Actions CI workflow.
+
 A box with information about the state of you pull request should show up at the bottom of the PR.
 
-Note that you can also enable Travis on your Contiki-NG clone -- testing should work out-of-the-box.
-At Travis you then get an overview of the state of each of your branches.
+Note that you can also enable GitHub Actions on your Contiki-NG clone -- testing should work out-of-the-box.
+You then get an overview of the state of each of your branches.
 
 If the test fails it is likely that something is wrong with your code.
 Please look carefully at the log and try to fix the problem in your branch.
@@ -63,7 +63,7 @@ For new platforms we have the following requirements:
 * There must be at least one person willing and committed to maintain it.
 * The hardware must be commercially available or publicly usable (e.g. in a testbed).
 * The port must demonstrate a certain degree of completeness and maturity. Common sense applies here.
-* The port must provide compile regression tests by extending the existing Travis integration testing framework.
+* The port must provide compile regression tests by extending the existing CI testing framework.
 * The port must be accompanied with documentation as a wiki page (e.g. [doc:platform-zoul]).
 
 [github:about-pull-requests]: https://help.github.com/articles/about-pull-requests/
