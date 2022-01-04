@@ -1,7 +1,7 @@
 This page, intended for protocol developers, describes the different types of buffers used in Contiki-NG.
 The focus is on the 6LoWPAN stack, but all information about Packetbuf and Queuebuf also applies to NullNet.
 
-# Uip buffer
+# uIP buffer
 
 At the network layer and above, packet payloads are stored in `uip_buf`.
 
@@ -49,6 +49,6 @@ When enabled, the `queuebuf` module will be initialised automatically by Contiki
 #define QUEUEBUF_CONF_ENABLED 0
 ```
 
-Keep in mind that some Contiki-NG features strictly need the `queuebuf` module (e.g. CSMA, TSCH, 6LoWPAN fragmentation support), so you should only try to disable it if you do need any of this functionality.
+Keep in mind that some Contiki-NG modules require the `queuebuf` module (e.g., CSMA, TSCH, and 6LoWPAN fragmentation support), so you should disable it only if you do not need any of this functionality.
 
 [doxygen:packetbuf]: https://contiki-ng.readthedocs.io/en/latest/_api/group__packetbuf.html
