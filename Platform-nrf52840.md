@@ -147,6 +147,15 @@ the DK is plugged in a `/ttyACM<n>` or `/ttyUSB<n>` device should appear in
 your filesystem. A terminal emulator, such as picocom or minicom, can be 
 used to connect to the device. Default serial port speed is 115200 bps. 
 
+When using the Virtual COM port, 
+USB Mass Storage support must be disabled on the on-board J-Link debugger as it causes issues with serial communication ([#1365](https://github.com/contiki-ng/contiki-ng/issues/1365#issuecomment-1042915533)):
+
+```
+$ JLinkExe
+J-Link>MSDDisable
+J-Link>exit
+```
+
 To connect to serial port using picocom invoke:
 
     picocom -fh -b 115200 --imap lfcrlf /dev/ttyACM0 
