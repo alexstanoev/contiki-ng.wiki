@@ -125,7 +125,7 @@ Reboot the system after all configurations have been made.
 ## Clone Contiki-NG
 
 ```bash
-$ git clone git@github.com:contiki-ng/contiki-ng.git
+$ git clone https://github.com/contiki-ng/contiki-ng.git
 $ cd contiki-ng
 $ git submodule update --init --recursive
 ```
