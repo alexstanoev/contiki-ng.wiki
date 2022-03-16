@@ -62,16 +62,16 @@ Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resour
 ## The Contiki-NG platforms
 
 * [cc2538dk: TI cc2538 development kit](https://github.com/contiki-ng/contiki-ng/wiki/Platform-cc2538dk)
+* [cc26x0-cc13x0 / srf06-cc26xx: TI cc26x0 and cc13x0 platforms](https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx)
 * [cooja: Cooja native motes platform](https://github.com/contiki-ng/contiki-ng/wiki/Platform-cooja)
 * [jn516x: NXP jn516x series](https://github.com/contiki-ng/contiki-ng/wiki/Platform-jn516x)
 * [native: Contiki-NG as a native process](https://github.com/contiki-ng/contiki-ng/wiki/Platform-native)
+* [nrf52840: Nordic Semiconductor nRF52840](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52840)
 * [nrf52dk: Nordic Semiconductor nRF52 development kit](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52dk)
 * [openmote-cc2538: OpenMote cc2538](https://github.com/contiki-ng/contiki-ng/wiki/Platform-openmote-cc2538)
 * [simplelink: TI SimpleLink MCU Platform](https://github.com/contiki-ng/contiki-ng/wiki/Platform-simplelink)
 * [sky: Tmote Sky / TelosB](https://github.com/contiki-ng/contiki-ng/wiki/Platform-sky)
-* [cc26x0-cc13x0 / srf06-cc26xx: TI cc26x0 and cc13x0 platforms](https://github.com/contiki-ng/contiki-ng/wiki/Platform-srf06-cc26xx)
 * [zoul: Zolertia Zoul platforms: Firefly, RE-mote and Orion](https://github.com/contiki-ng/contiki-ng/wiki/Platform-zoul)
-* [nrf52840: Nordic Semiconductor nRF52840](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52840)
 # Tutorials
 
 Basics:
