@@ -67,6 +67,7 @@ Also feel free to download our [cheat sheet](https://contiki-ng.github.io/resour
 * [jn516x: NXP jn516x series](https://github.com/contiki-ng/contiki-ng/wiki/Platform-jn516x)
 * [native: Contiki-NG as a native process](https://github.com/contiki-ng/contiki-ng/wiki/Platform-native)
 * [nrf52840: Nordic Semiconductor nRF52840](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52840)
+* [nrf: Nordic Semiconductor nRF5340 and nRF52840 (using nRF MDK)](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf)
 * [nrf52dk: Nordic Semiconductor nRF52 development kit](https://github.com/contiki-ng/contiki-ng/wiki/Platform-nrf52dk)
 * [openmote-cc2538: OpenMote cc2538](https://github.com/contiki-ng/contiki-ng/wiki/Platform-openmote-cc2538)
 * [simplelink: TI SimpleLink MCU Platform](https://github.com/contiki-ng/contiki-ng/wiki/Platform-simplelink)
