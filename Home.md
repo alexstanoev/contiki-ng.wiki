@@ -23,7 +23,7 @@ Text:
 Bibtex:
 
     @article{Contik-NG,
-      title = {The Contiki-NG open source operating system for next generation IoT devices},
+      title = {The Contiki-NG open source operating system for next generation {IoT} devices},
       author = {George Oikonomou and Simon Duquennoy and Atis Elsts and Joakim Eriksson and Yasuyuki Tanaka and Nicolas Tsiftes},
       journal = {SoftwareX},
       volume = {18},
