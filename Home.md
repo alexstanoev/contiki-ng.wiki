@@ -129,7 +129,7 @@ Simulation:
 * [Contributing](https://github.com/contiki-ng/contiki-ng/wiki/Contributing)
 * [Code style](https://github.com/contiki-ng/contiki-ng/wiki/Code-style)
 * [Development cycle](https://github.com/contiki-ng/contiki-ng/wiki/Development-cycle)
-* [Releases](https://github.com/contiki-ng/contiki-ng/wiki/Releases)
+* [Releases](https://github.com/contiki-ng/contiki-ng/releases)
 * [Roadmap](https://github.com/contiki-ng/contiki-ng/wiki/Roadmap)
 * [Issue and PR labels](https://github.com/contiki-ng/contiki-ng/wiki/Issue-and-Pull-Request-Labels)
 * [Where to report issues, ask questions, etc.?](https://github.com/contiki-ng/contiki-ng/wiki/Where-to-report-issues,-ask-questions,-etc.%3F)
