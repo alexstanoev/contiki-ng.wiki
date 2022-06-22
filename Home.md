@@ -20,10 +20,10 @@ If you are publishing academic work and you wish to cite Contiki-NG, here is how
 Text:
 > George Oikonomou, Simon Duquennoy, Atis Elsts, Joakim Eriksson, Yasuyuki Tanaka, Nicolas Tsiftes, "The Contiki-NG open source operating system for next generation IoT devices", SoftwareX, 18, 2022, https://doi.org/10.1016/j.softx.2022.101089.
 
-Bibtex:
+BibTeX:
 
     @article{Contiki-NG,
-      title = {The Contiki-NG open source operating system for next generation {IoT} devices},
+      title = {The {Contiki-NG} open source operating system for next generation {IoT} devices},
       author = {George Oikonomou and Simon Duquennoy and Atis Elsts and Joakim Eriksson and Yasuyuki Tanaka and Nicolas Tsiftes},
       journal = {SoftwareX},
       volume = {18},
