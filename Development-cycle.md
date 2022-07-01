@@ -32,3 +32,8 @@ In summary, here is the meaning/naming convention used for the various tags and 
 [doc:contributing]: https://github.com/contiki-ng/contiki-ng/wiki/Contributing
 [doc:releases]: https://github.com/contiki-ng/contiki-ng/wiki/Releases
 [gitflow]: https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
+
+Example:
+
+    git tag -a develop/v4.8 -m "feature-freeze for release v4.8"
+    git push origin develop/v4.8
