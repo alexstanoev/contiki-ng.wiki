@@ -37,3 +37,6 @@ Example:
 
     git tag -a develop/v4.8 -m "feature-freeze for release v4.8"
     git push origin develop/v4.8
+
+
+Note: -s on the tag creation will create a signed tag.
