@@ -19,6 +19,8 @@ In case a *hot fix* (i.e. one that avoids a critical fault) is needed between re
 When the hot fix is ready, it is merged into `master` (in turned merged back to `develop`), and a new minor version is released.
 Changelogs are kept at [doc:releases].
 
+(JE: Add not on how we handle minor fixed while testing for the release - e.g. we target the release branch when fix should go into the release).
+
 # Branches and tags at a glance
 
 In summary, here is the meaning/naming convention used for the various tags and branches:
