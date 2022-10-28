@@ -1,1 +1,2 @@
-[Contiki-NG home](https://github.com/contiki-ng/contiki-ng/wiki)
+* [Documentation](https://docs.contiki-ng.org/en/develop/)
+* [API Documentation](https://docs.contiki-ng.org/en/develop/_api/index.html)

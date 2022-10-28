@@ -1,1 +1,0 @@
-To contribute to the Contiki-NG documentation: Draft your documentation updates and place them at any publicly available location (e.g. a wiki under your github space, or any file with content written using markdown). Then submit your contribution as a new [Contiki-NG issue](https://github.com/contiki-ng/contiki-ng/issues) with a link to your new page.
